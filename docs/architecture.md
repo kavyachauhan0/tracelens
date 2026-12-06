@@ -33,7 +33,7 @@ This is process isolation plus a restricted language and DuckDB configuration, n
 
 ## Failure handling
 
-Tool failures become observations with summaries. The planner sees the failed query and can change it; duplicate queries become visible errors. Tool errors, tool calls, steps, provider requests and wall time all have caps. Schema mismatches get one repair attempt. Provider failure follows bounded exponential retries and optional Gemini-to-Groq fallback; SDK-level Groq retries are disabled so attempt counters are accurate.
+Tool failures become observations with summaries. The planner sees the failed query and can change it; duplicate queries become visible errors. Tool errors, tool calls, steps, provider requests and wall time all have caps. The planner sees the remaining budget. Provider attempts are reserved for report writing and critic review: hitting an analysis limit stops tools but still produces an inconclusive partial report from accepted existing evidence when the reserved calls are available. Rejected or still-pending claims remain withheld. Schema mismatches get one repair attempt. Known daily-quota exhaustion is shown as an actionable message and is not retried. Transient provider failure follows bounded exponential retries and optional Gemini-to-Groq fallback; SDK-level Groq retries are disabled so attempt counters are accurate.
 
 If a critic response omits a claim, duplicates its verdict, fails validation, or is unavailable, that claim is withheld. Pending evidence gets one extra investigation round by default. Rejected claims never become displayed findings. An overall interruption is recorded as a trace step even if its tool did not return before the deadline.
 

@@ -23,6 +23,24 @@ class LLMProviderError(Exception):
     fix — network error, auth failure, content filtered, etc.
     app/llm_client.py catches this to decide whether to fall back."""
 
+    def __init__(self, message: str, *, retryable: bool = True, category: str = "provider_error"):
+        super().__init__(message)
+        self.retryable = retryable
+        self.category = category
+
+
+def _provider_error(provider: str, exc: Exception) -> LLMProviderError:
+    message = str(exc)
+    text = message.lower()
+    daily_quota = ("429" in text or "resource_exhausted" in text) and any(
+        marker in text for marker in ("per day", "per_day", "perday", "daily", "requests/day"))
+    if daily_quota:
+        return LLMProviderError(
+            f"{provider} free daily request quota is exhausted. Wait for the provider's quota reset "
+            "or configure another free provider. Any completed analyses are available in the Evidence tab.",
+            retryable=False, category="daily_quota_exhausted")
+    return LLMProviderError(f"{provider} API call failed: {message}")
+
 
 class LLMProvider(ABC):
     name: str
@@ -279,7 +297,7 @@ class GeminiProvider(LLMProvider):
             # Deliberately broad — without a live account to verify
             # google-genai's exact exception hierarchy, catching narrowly
             # risks letting real failures crash the agent loop uncaught.
-            raise LLMProviderError(f"Gemini API call failed: {exc}") from exc
+            raise _provider_error("Gemini", exc) from exc
 
         if not response.text:
             raise LLMProviderError("Gemini returned an empty response (commonly means content-filtered).")
@@ -327,7 +345,7 @@ class GroqProvider(LLMProvider):
                 response_format={"type": "json_object"},
             )
         except Exception as exc:
-            raise LLMProviderError(f"Groq API call failed: {exc}") from exc
+            raise _provider_error("Groq", exc) from exc
 
         content = response.choices[0].message.content if response.choices else None
         if not content:

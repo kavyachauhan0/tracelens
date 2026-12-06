@@ -178,6 +178,7 @@ function handleEvent(event) {
     case "MAPPED_QUESTION": addActivity("QUESTION MAPPED", `${event.objective.objective} Metric: ${event.objective.target_metric_column || "not selected"}.`); break;
     case "GENERATING_HYPOTHESES": case "HYPOTHESIS_UPDATE": renderHypotheses(event.hypotheses); break;
     case "PROGRESS": progress(event.stage,event.percent); break;
+    case "REPORT_STARTED": addActivity("REPORTING EXISTING EVIDENCE",event.note); break;
     case "TOOL_CALL": addActivity(`${event.step_id} · ${event.tool}`,event.reasoning); break;
     case "TOOL_RESULT": evidence.push(event); renderEvidence(); addActivity(`${event.step_id} · ${event.success ? "RESULT" : "TOOL ERROR"}`,event.summary); break;
     case "TRACE_STEP": $("stat-steps").textContent = `${event.step_id.replace("s","")} / ${config.max_steps}`; break;
@@ -185,8 +186,9 @@ function handleEvent(event) {
     case "FINISHED":
       report = event.report;
       const inconclusive = event.status !== "finished" || report?.conclusion === "inconclusive";
-      progress(event.status === "failed" ? (event.reason || "Investigation failed") : inconclusive ? "Investigation inconclusive — see limitations" : "Investigation complete",100,true);
-      $("workspace-state").textContent = inconclusive ? "Inconclusive" : "Complete";
+      const partial = inconclusive && Boolean(report?.supporting_evidence?.length);
+      progress(event.status === "failed" ? (event.reason || "Investigation failed") : partial ? "Investigation stopped — reviewed partial findings below" : inconclusive ? "Investigation inconclusive — see limitations" : "Investigation complete",100,true);
+      $("workspace-state").textContent = partial ? "Partial findings" : inconclusive ? "Inconclusive" : "Complete";
       if (report) renderReport(report,event.metrics);
       addActivity("FINISHED",event.reason || event.status); setBusy(false); switchTab("report"); loadHistory(); break;
   }

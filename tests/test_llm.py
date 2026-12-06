@@ -15,6 +15,7 @@ from app.config import Settings
 from app.llm_client import LLMClient, StructuredOutputError
 from app.llm_providers import LLMProvider, LLMProviderError, MockLLMProvider, _extract_iteration, _find_first_json_object
 from app.llm_providers import GeminiProvider, _gemini_compatible_schema
+from app.llm_providers import _provider_error
 from app.llm_schemas import AgentDecisionEnvelope
 from types import SimpleNamespace
 
@@ -189,3 +190,26 @@ async def test_gemini_next_action_union_uses_json_schema_api():
     raw = await provider.complete_json(system_prompt="test", user_prompt="test", json_schema=schema, schema_name="AgentDecision")
     decision = AgentDecisionEnvelope.model_validate_json(raw).decision
     assert decision.tool_parameters["query"] == "SELECT 1"
+
+
+async def test_daily_quota_is_actionable_and_not_retried():
+    error = _provider_error("Gemini", RuntimeError(
+        "429 RESOURCE_EXHAUSTED: Generate content requests per day limit exceeded on Free Tier; quotaValue: 20"))
+    assert not error.retryable and error.category == "daily_quota_exhausted"
+    assert "Evidence tab" in str(error) and "quotaValue" not in str(error)
+    class QuotaProvider(LLMProvider):
+        name = "quota"
+        calls = 0
+        async def complete_json(self, **kwargs):
+            self.calls += 1
+            raise error
+    provider = QuotaProvider()
+    with pytest.raises(LLMProviderError, match="daily request quota"):
+        await LLMClient(_fast_settings(llm_max_retries=4), primary=provider).get_structured(
+            system_prompt="", user_prompt="", schema=Greeting)
+    assert provider.calls == 1
+
+
+def test_short_rate_limit_remains_retryable():
+    error = _provider_error("Gemini", RuntimeError("429: rate limit reached; retry in 2 seconds"))
+    assert error.retryable

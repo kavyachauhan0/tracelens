@@ -73,7 +73,7 @@ For real investigation, configure a free provider key in `.env`, set `LLM_PROVID
 - `run_python` accepts a **restricted Python subset**, not arbitrary Python/pandas. `data['column']` is an immutable tuple. Comprehensions, arithmetic, approved builtins and selected `math`/`statistics` functions are allowed. Assign a JSON-compatible value to `result`. General attributes, arbitrary imports, loops, classes, mutation, dynamic calls, filesystem and network APIs are unavailable.
 - Existing `run_analysis` and `generate_plot` remain available. Analytical queries use the isolated SQL path; fixed trusted statistics/plotting code runs in the service. Correlation and anomalies use at most 5,000 values; group comparisons return the top 20 groups and charts the first 500 groups. The trace reports caps/sampling.
 - Every displayed finding comes from a canonical claim with successful analytical step IDs. Failed queries, empty results, profile calls and plots cannot serve as analytical evidence. Tool success never automatically supports a hypothesis. Only an explicit cited revision can change its status.
-- With the critic enabled, only accepted claims are retained. Missing/invalid reviews withhold claims. Follow-up is limited, rejected claims are removed, and exhausted budgets produce an explicitly inconclusive report without speculative claims.
+- With the critic enabled, only accepted claims are retained. Missing/invalid reviews withhold claims. Follow-up is limited, rejected claims are removed, and analysis limits produce an explicitly inconclusive report that retains accepted cited partial findings, using reserved report/critic calls. No new analysis or speculative claims are added at the boundary.
 
 Citations guarantee provenance, not truth. The model can still misread numbers or overlook a confounder; the critic reduces opportunities for this but does not prove causality. The displayed confidence labels are conservative categories, not calibrated probabilities. A supported hypothesis means the investigator judged the cited evidence supportive; it is not an independently proven causal fact.
 
@@ -100,7 +100,7 @@ This is a **mock structural benchmark**, not real-model accuracy. The critic did
 
 The older `python -m app.evaluation` sample-file smoke benchmark remains available. Its word-overlap/keyword metrics are legacy proxies; prefer the planted-data ablation for comparisons.
 
-Latest local verification: **112 offline tests passed**, plus a headless Chromium UI check, one successful live Gemini investigation, and a network-disabled Docker smoke check under 512 MB / one CPU. The Docker check exercises HTTP/SSE/history/trace plus SQL and restricted Python workers. See [verification details](docs/verification.md).
+Latest local verification: **121 offline tests passed**, plus a headless Chromium UI check, one successful live Gemini investigation, and a network-disabled Docker smoke check under 512 MB / one CPU. The Docker check exercises HTTP/SSE/history/trace plus SQL and restricted Python workers. See [verification details](docs/verification.md).
 
 ## Free deployment and practical limits
 
@@ -109,3 +109,5 @@ Use the included `render.yaml` for a single **Render free web service**. The Doc
 Render's free service sleeps after 15 idle minutes and uses ephemeral storage. Uploads and history disappear on restart/redeploy/spindown; download the trace and report before leaving. Free plans have quotas and are suitable for a portfolio demo, not an uptime promise. See [Render's current free-tier documentation](https://render.com/docs/free). Vertex AI is not required for this project.
 
 The application intentionally supports **one active investigation and one server worker**. It is a shared portfolio workspace, not a multi-user product. It has a shared access password, bounded uploads and retained histories, but no per-user authorization, distributed jobs, or durable free cloud storage. The restricted-language sandbox is not a general-purpose hostile-code hosting platform; Linux adds CPU/address-space limits, while Windows relies on language validation and the parent wall timeout. Do not remove the AST restrictions to run arbitrary generated code.
+
+A [budget-exhaustion regression](eval/results/budget-regression/results.md) documents the fix for empty reports after successful analyses. The exact live retest reached the configured Gemini project's free daily quota, so a new real-model report could not be verified in that retest.

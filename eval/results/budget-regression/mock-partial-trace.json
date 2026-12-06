@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "investigation_id": "5b05874fa5e440ac982de8a7a7c164a2",
+  "question": "How does total_amount vary by region, and could order mix explain the difference?",
+  "dataset_ids": [
+    "b31379d12bb54b07a05f918cb8872b82"
+  ],
+  "status": "budget_exceeded",
+  "finish_reason": "Step budget exhausted before an explicit finish",
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across region.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "b31379d12bb54b07a05f918cb8872b82",
+            "metric_col": "total_amount",
+            "group_col": "region",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "total_amount broken down by region across 5 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "North",
+              "n": 167,
+              "mean": 635.8584431137721,
+              "median": 276.2
+            },
+            {
+              "group": "East",
+              "n": 142,
+              "mean": 549.8850704225351,
+              "median": 272.61
+            },
+            {
+              "group": "Central",
+              "n": 71,
+              "mean": 538.3632394366197,
+              "median": 236.1
+            },
+            {
+              "group": "South",
+              "n": 118,
+              "mean": 516.6630508474575,
+              "median": 261.71500000000003
+            },
+            {
+              "group": "West",
+              "n": 102,
+              "mean": 495.5786274509804,
+              "median": 223.64499999999998
+            }
+          ],
+          "group_column": "region",
+          "metric_column": "total_amount",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T16:41:10.198718+00:00"
+    }
+  ],
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "5b05874fa5e440ac982de8a7a7c164a2",
+      "provider": "mock",
+      "critic_enabled": true,
+      "timestamp": "2026-12-06T16:41:08.884121+00:00"
+    },
+    {
+      "event": "PROFILED_DATA",
+      "row_count": 600,
+      "timestamp": "2026-12-06T16:41:08.951905+00:00"
+    },
+    {
+      "event": "MAPPED_QUESTION",
+      "objective": {
+        "objective": "Identify drivers of change in total_amount",
+        "target_metric_column": "total_amount",
+        "time_column": "order_date",
+        "comparison_period": null,
+        "candidate_dimension_columns": [
+          "region",
+          "customer_id",
+          "product_category",
+          "quantity",
+          "payment_method"
+        ],
+        "needs_clarification": false,
+        "clarification_message": null
+      },
+      "timestamp": "2026-12-06T16:41:08.959537+00:00"
+    },
+    {
+      "event": "GENERATING_HYPOTHESES",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "description": "The change is concentrated in a subset of customer_id",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on customer_id"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h2",
+          "description": "The change is concentrated in a subset of product_category",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on product_category"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h3",
+          "description": "The change is concentrated in a subset of quantity",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on quantity"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        }
+      ],
+      "timestamp": "2026-12-06T16:41:08.961220+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 90,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T16:41:08.961266+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "b31379d12bb54b07a05f918cb8872b82",
+          "metric_col": "total_amount",
+          "group_col": "region",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across region.",
+      "timestamp": "2026-12-06T16:41:08.973520+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "total_amount broken down by region across 5 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "North",
+            "n": 167,
+            "mean": 635.8584431137721,
+            "median": 276.2
+          },
+          {
+            "group": "East",
+            "n": 142,
+            "mean": 549.8850704225351,
+            "median": 272.61
+          },
+          {
+            "group": "Central",
+            "n": 71,
+            "mean": 538.3632394366197,
+            "median": 236.1
+          },
+          {
+            "group": "South",
+            "n": 118,
+            "mean": 516.6630508474575,
+            "median": 261.71500000000003
+          },
+          {
+            "group": "West",
+            "n": 102,
+            "mean": 495.5786274509804,
+            "median": 223.64499999999998
+          }
+        ],
+        "group_column": "region",
+        "metric_column": "total_amount",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T16:41:10.198701+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across region.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "b31379d12bb54b07a05f918cb8872b82",
+            "metric_col": "total_amount",
+            "group_col": "region",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "total_amount broken down by region across 5 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "North",
+              "n": 167,
+              "mean": 635.8584431137721,
+              "median": 276.2
+            },
+            {
+              "group": "East",
+              "n": 142,
+              "mean": 549.8850704225351,
+              "median": 272.61
+            },
+            {
+              "group": "Central",
+              "n": 71,
+              "mean": 538.3632394366197,
+              "median": 236.1
+            },
+            {
+              "group": "South",
+              "n": 118,
+              "mean": 516.6630508474575,
+              "median": 261.71500000000003
+            },
+            {
+              "group": "West",
+              "n": 102,
+              "mean": 495.5786274509804,
+              "median": 223.64499999999998
+            }
+          ],
+          "group_column": "region",
+          "metric_column": "total_amount",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T16:41:10.198718+00:00"
+    },
+    {
+      "event": "REPORT_STARTED",
+      "reason": "Step budget exhausted before an explicit finish",
+      "note": "Analysis stopped. Writing and reviewing a partial report from existing evidence; no further tools will run.",
+      "timestamp": "2026-12-06T16:41:10.198767+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 95,
+      "stage": "Writing and reviewing findings",
+      "timestamp": "2026-12-06T16:41:10.198773+00:00"
+    },
+    {
+      "event": "CRITIC_REVIEW",
+      "reviews": [
+        {
+          "claim_id": "c1",
+          "verdict": "accept",
+          "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+          "requested_analysis": ""
+        }
+      ],
+      "enabled": true,
+      "timestamp": "2026-12-06T16:41:10.203602+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "5b05874fa5e440ac982de8a7a7c164a2",
+      "status": "budget_exceeded",
+      "reason": "Step budget exhausted before an explicit finish",
+      "report": {
+        "question": "How does total_amount vary by region, and could order mix explain the difference?",
+        "confirmed_findings": [
+          "Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "region",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [
+          "The change is concentrated in a subset of customer_id",
+          "The change is concentrated in a subset of product_category",
+          "The change is concentrated in a subset of quantity"
+        ],
+        "limitations": [
+          "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+          "Only selected dimensions were compared; time effects and confounding were not tested.",
+          "Associations and group differences do not establish causation; unmeasured confounders may remain.",
+          "Investigation is inconclusive: Step budget exhausted before an explicit finish."
+        ],
+        "answer": "Inconclusive. Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison. [s1]",
+        "confidence": "low",
+        "conclusion": "inconclusive",
+        "ranked_causes": [
+          {
+            "id": "c1",
+            "claim": "Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "region",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          }
+        ],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "b31379d12bb54b07a05f918cb8872b82",
+                "metric_col": "total_amount",
+                "group_col": "region",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ]
+      },
+      "metrics": {
+        "llm_calls": 5,
+        "by_provider": {
+          "mock": 5
+        },
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0
+      },
+      "timestamp": "2026-12-06T16:41:10.203667+00:00"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "description": "The change is concentrated in a subset of customer_id",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on customer_id"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h2",
+      "description": "The change is concentrated in a subset of product_category",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on product_category"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h3",
+      "description": "The change is concentrated in a subset of quantity",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on quantity"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    }
+  ],
+  "metrics": {
+    "llm_calls": 5,
+    "by_provider": {
+      "mock": 5
+    },
+    "steps": 1,
+    "tool_calls": 1,
+    "tool_errors": 0
+  },
+  "report": {
+    "question": "How does total_amount vary by region, and could order mix explain the difference?",
+    "confirmed_findings": [
+      "Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "region",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [
+      "The change is concentrated in a subset of customer_id",
+      "The change is concentrated in a subset of product_category",
+      "The change is concentrated in a subset of quantity"
+    ],
+    "limitations": [
+      "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+      "Only selected dimensions were compared; time effects and confounding were not tested.",
+      "Associations and group differences do not establish causation; unmeasured confounders may remain.",
+      "Investigation is inconclusive: Step budget exhausted before an explicit finish."
+    ],
+    "answer": "Inconclusive. Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison. [s1]",
+    "confidence": "low",
+    "conclusion": "inconclusive",
+    "ranked_causes": [
+      {
+        "id": "c1",
+        "claim": "Mean total_amount by region: North = 635.86 (n=167), West = 495.58 (n=102). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "region",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      }
+    ],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "b31379d12bb54b07a05f918cb8872b82",
+            "metric_col": "total_amount",
+            "group_col": "region",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": [
+      {
+        "claim_id": "c1",
+        "verdict": "accept",
+        "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+        "requested_analysis": ""
+      }
+    ]
+  }
+}

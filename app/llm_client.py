@@ -21,7 +21,7 @@ import asyncio
 from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
-from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential_jitter
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential_jitter
 
 from app.config import Settings, get_settings
 from app.llm_providers import LLMProvider, LLMProviderError, MockLLMProvider
@@ -161,7 +161,7 @@ class LLMClient:
         retrying_call = retry(
             stop=stop_after_attempt(settings.llm_max_retries),
             wait=wait_exponential_jitter(initial=settings.llm_retry_min_wait_seconds, max=settings.llm_retry_max_wait_seconds),
-            retry=retry_if_exception_type(LLMProviderError),
+            retry=retry_if_exception(lambda exc: isinstance(exc, LLMProviderError) and exc.retryable),
             reraise=True,  # re-raise the underlying LLMProviderError, not tenacity's RetryError,
             # so _call_with_fallback's `except LLMProviderError` above actually catches it.
         )(counted_call)

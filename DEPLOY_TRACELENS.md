@@ -2,7 +2,7 @@
 
 Deploy the whole app as one Render free web service. Render runs its own copy of the code and Docker image, so your laptop can be switched off afterward. You do not need to run Docker Desktop, Uvicorn, VS Code, a tunnel, or a separate frontend on your laptop to keep the deployed app available.
 
-The local checks have passed: 112 tests, a live Gemini investigation, and a Docker smoke check under 512 MB RAM / one CPU. The actual Render URL still needs the final check after you deploy it.
+The local checks have passed: 121 tests, a live Gemini investigation, and a Docker smoke check under 512 MB RAM / one CPU. The actual Render URL still needs the final check after you deploy it.
 
 ## 1. Install dependencies locally
 
@@ -130,3 +130,9 @@ git push
 ```
 
 With automatic deployments enabled for the connected branch, Render rebuilds the hosted app after a push. It uses the GitHub copy of the code; your laptop does not have to stay online after the push.
+
+## If a sample returns no findings
+
+The earlier action-budget path discarded successful analyses when the model did not choose `final`. This has been fixed: the planner sees its remaining budget, and reserved calls generate a reviewed partial report at an analysis limit. Refresh the page and start a new investigation; old history entries do not change. If your local Uvicorn process was not started with `--reload`, stop it with Ctrl+C and run the startup command in step 3 again. No increase to MAX_ITERATIONS is required for this fix.
+
+The follow-up Gemini retest also encountered the project's free daily quota of 20 requests. This is the limit reported by that project during the test, not a universal quota guarantee for all users/models. Once a daily quota is exhausted, wait for the provider's reset or deliberately configure another free provider; repeating the same request cannot restore the daily allowance. Daily-quota errors now show a short message and are not retried. The current critic-enabled flow makes multiple provider calls per investigation, so a small daily quota supports only a few investigations. No paid billing upgrade is required to wait for the free reset.

@@ -28,7 +28,7 @@ Take breaks. Focus on data flow and invariants; you do not need to memorize CSS 
 6. **Replan.** The next prompt includes that observation. A query error does not mean a hypothesis is wrong. A successfully executed query does not mean a hypothesis is right. The model must explicitly revise status and cite successful evidence.
 7. **Draft.** On a final decision, the model proposes claims. `grounded_report` removes claims with unknown/failed/empty evidence references, then derives displayed findings and the answer from retained claims. Free-form uncited answer text is not shown.
 8. **Critic.** One batch request includes only each claim plus its cited evidence and tool inputs. `reject` removes a claim; `needs_more_evidence` goes back to the loop at most once by default; `accept` retains it. A missing review withholds the claim.
-9. **Finish.** The report includes confidence, limitations, unresolved/refuted hypotheses and tool inputs. The loop writes a JSON trace and the API persists events/report to SQLite. If a limit expires first, the answer is explicitly inconclusive.
+9. **Finish.** The report includes confidence, limitations, unresolved/refuted hypotheses and tool inputs. The loop writes a JSON trace and the API persists events/report to SQLite. If an analysis limit expires first, the answer is explicitly inconclusive, but reserved calls let the reporter and critic preserve supported partial findings. A hard time or exhausted provider limit can still prevent a fresh report; earlier accepted claims survive if available.
 
 The trace contains short action rationales and evidence, not hidden model reasoning. Replaying a trace shows decisions and results; it does not rerun the analyses.
 

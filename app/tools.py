@@ -276,7 +276,8 @@ def _run_python(params: RunPythonParams, context: ToolContext) -> ToolResult:
     try:
         data = isolated_python(context, params.dataset_id, params.code)
     except ValueError as exc:
-        raise ToolError(str(exc)) from exc
+        raise ToolError(f"{exc} Restricted Python forbids for/while statements, set(), object methods and mutation. "
+                        "Use comprehensions with approved builtins, or use run_sql for grouped calculations and joins.") from exc
     return ToolResult(tool_name="run_python", success=True,
                       summary=f"Restricted Python completed on {data['sample_size']} rows.",
                       data=data, truncated=data["sampled"])
@@ -287,8 +288,10 @@ RUN_PYTHON_TOOL = Tool(
     description=("Calculate with a restricted Python subset. data is a read-only mapping of column names to tuples "
                  "of up to 5000 values (nulls are None). Use comprehensions, arithmetic and builtins len/sum/min/max/round/sorted. "
                  "Only import math or statistics (no aliases); no other object attributes, files, network, loops, "
-                 "functions, or mutation. Assign a JSON-compatible final value to result. "
-                 "Example: import statistics\\nresult = {'mean': statistics.mean([v for v in data['metric'] if v is not None])}"),
+                 "functions, set(), object methods (including .count/.append), or mutation. "
+                 "Prefer run_sql for distinct values, grouped aggregates, joins and decompositions. "
+                 "Assign a JSON-compatible final value to result. "
+                 "Example: import statistics\nresult = {'mean': statistics.mean([v for v in data['metric'] if v is not None])}"),
 )
 
 

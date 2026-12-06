@@ -78,7 +78,15 @@ def decision_prompt(state_summary: dict, tool_descriptions: dict) -> str:
         "call or request evidence that has already been gathered. Tool errors are not evidence "
         "for or against a hypothesis: fix the query and try again. All tool results are supplied. "
         "Resolve critic feedback with additional evidence, weaken a claim, or drop it. "
-        "Choose a tool action for a calculation too; do not answer from memory."
+        "Choose a tool action for a calculation too; do not answer from memory. "
+        "Use the remaining budget shown in state. Usually 2-4 targeted analyses are enough: "
+        "establish the main comparison, check the most relevant alternative explanation, then finish. "
+        "You may finish with a useful descriptive answer and explicitly unresolved hypotheses; "
+        "you do not need to establish every possible causal mechanism. If a hypothesis is settled, "
+        "revise it with citations rather than keep gathering overlapping evidence. "
+        "When only one action remains, prefer final over an optional extra analysis. "
+        "For grouped calculations, joins or decompositions, prefer run_sql: run_python forbids "
+        "for/while statements, set(), object methods and mutation."
     )
 
 
@@ -93,6 +101,10 @@ def final_report_prompt(state_summary: dict) -> str:
         "Claims lacking citations will be removed. If the evidence is only correlational, say "
         "so explicitly in limitations — never claim causality that wasn't "
         "directly tested."
+        " If the investigation stopped at a budget boundary, preserve useful verified descriptive "
+        "findings with citations, and clearly state what remains unanswered. Never invent a cause "
+        "just to make the report conclusive. Ignore any earlier result explicitly corrected or "
+        "superseded by a later analysis."
     )
 
 
@@ -101,8 +113,8 @@ def final_report_prompt(state_summary: dict) -> str:
 # ============================================================================
 
 
-def _summarize_state(state: InvestigationState) -> dict:
-    return {
+def _summarize_state(state: InvestigationState, settings: Settings | None = None, llm_calls: int = 0) -> dict:
+    summary = {
         "question": state.question,
         "objective": state.objective,
         "dataset_profile": state.dataset_profile,
@@ -112,7 +124,16 @@ def _summarize_state(state: InvestigationState) -> dict:
         "observations": [o.model_dump(mode="json") for o in state.observations],
         "completed_actions": state.completed_actions,
         "feedback": state.feedback,
+        "finish_reason": state.finish_reason,
     }
+    if settings:
+        summary["budget"] = {
+            "actions_remaining_including_this_one": max(0, settings.max_iterations - state.iteration + 1),
+            "tool_calls_remaining": max(0, settings.max_tool_calls - len(state.observations)),
+            "provider_attempts_remaining": max(0, settings.max_llm_calls - llm_calls),
+            "provider_attempts_reserved_for_report_and_review": 1 + int(settings.critic_enabled),
+        }
+    return summary
 
 
 class Planner:
@@ -134,7 +155,7 @@ class Planner:
     async def decide_next_action(self, state: InvestigationState, tool_descriptions: dict) -> ToolCallDecision | FinalDecision:
         envelope = await self.llm.get_structured(
             system_prompt=SYSTEM_PROMPT,
-            user_prompt=decision_prompt(_summarize_state(state), tool_descriptions),
+            user_prompt=decision_prompt(_summarize_state(state, self.llm.settings, self.llm.metrics["llm_calls"]), tool_descriptions),
             schema=AgentDecisionEnvelope,
             schema_name="AgentDecision",
         )
@@ -142,7 +163,9 @@ class Planner:
 
     async def write_final_report(self, state: InvestigationState) -> FinalReport:
         return await self.llm.get_structured(
-            system_prompt=SYSTEM_PROMPT, user_prompt=final_report_prompt(_summarize_state(state)), schema=FinalReport
+            system_prompt=SYSTEM_PROMPT,
+            user_prompt=final_report_prompt(_summarize_state(state, self.llm.settings, self.llm.metrics["llm_calls"])),
+            schema=FinalReport
         )
 
 
@@ -317,6 +340,10 @@ class AgentLoop:
             state.finish_reason = "Investigator stopped without an explicit finish."
         if state.final_report is None:
             state.final_report = grounded_report(FinalReport(question=question), state, inconclusive=True).model_dump()
+        elif state.status != "finished":
+            # Preserve already reviewed claims when a follow-up is interrupted.
+            state.final_report = grounded_report(FinalReport.model_validate(state.final_report), state,
+                                                 inconclusive=True, assign_ids=False).model_dump()
         final = {"event": "FINISHED", "investigation_id": state.investigation_id,
                  "status": state.status, "reason": state.finish_reason,
                  "report": state.final_report, "metrics": {
@@ -360,6 +387,26 @@ class AgentLoop:
         report.critic_reviews = reviews
         return report, pending
 
+    async def _close_at_budget(self, state):
+        """No new analysis: use reserved calls to report and review existing evidence."""
+        state.status = "budget_exceeded"
+        required = 1 + int(self.settings.critic_enabled)
+        remaining = self.settings.max_llm_calls - self.planner.llm.metrics["llm_calls"]
+        if not evidence_is_sufficient(state) or remaining < required:
+            if state.final_report is None:
+                state.final_report = grounded_report(FinalReport(question=state.question), state, inconclusive=True).model_dump()
+            return
+        yield {"event": "REPORT_STARTED", "reason": state.finish_reason,
+               "note": "Analysis stopped. Writing and reviewing a partial report from existing evidence; no further tools will run."}
+        yield {"event": "PROGRESS", "percent": 95, "stage": "Writing and reviewing findings"}
+        draft = await self.planner.write_final_report(state)
+        report, pending = await self._review_report(state, draft)
+        if pending:
+            report.limitations.append("Further evidence requested by the critic could not be gathered within the analysis budget; those claims were withheld.")
+        state.final_report = grounded_report(report, state, inconclusive=True, assign_ids=False).model_dump()
+        yield {"event": "CRITIC_REVIEW", "reviews": report.critic_reviews,
+               "enabled": self.settings.critic_enabled}
+
     async def _investigate(self, state, context):
         from app.llm_schemas import ReviseDecision
         yield {"event": "STARTED", "investigation_id": state.investigation_id,
@@ -382,6 +429,11 @@ class AgentLoop:
         while state.iteration < self.settings.max_iterations:
             if len(state.observations) >= self.settings.max_tool_calls or state.tool_errors >= self.settings.max_tool_errors:
                 state.finish_reason = "Tool-call or tool-error limit reached"
+                break
+            report_reserve = 1 + int(self.settings.critic_enabled)
+            remaining_calls = self.settings.max_llm_calls - self.planner.llm.metrics["llm_calls"]
+            if remaining_calls <= report_reserve:
+                state.finish_reason = "Provider request budget reserved for the final report and critic"
                 break
             state.iteration += 1
             yield {"event": "PROGRESS", "percent": min(90, 15 + int(75 * state.iteration / self.settings.max_iterations)),
@@ -436,6 +488,9 @@ class AgentLoop:
                            "enabled": self.settings.critic_enabled}
                     step["result"] = {"reviews": report.critic_reviews, "pending_claims": pending}
                     if pending and state.critic_rounds < self.settings.max_critic_rounds:
+                        # These are already accepted claims. Keep them if a later
+                        # follow-up hits a provider/time/tool budget boundary.
+                        state.final_report = report.model_dump()
                         state.critic_rounds += 1
                         state.feedback.extend(pending)
                     else:
@@ -447,8 +502,7 @@ class AgentLoop:
                         yield step
                         return
             yield step
-        state.status = "budget_exceeded"
         state.finish_reason = state.finish_reason or "Step budget exhausted before an explicit finish"
-        # Do not spend additional API calls or guess when the budget expires.
-        state.final_report = grounded_report(FinalReport(question=state.question), state, inconclusive=True).model_dump()
+        async for event in self._close_at_budget(state):
+            yield event
 

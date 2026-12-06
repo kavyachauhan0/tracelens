@@ -192,7 +192,9 @@ async def test_budget_trace_and_hypothesis_revision(context):
     events = await run_script(context,ScriptProvider(),max_iterations=1)
     assert events[-1]["status"] == "budget_exceeded"
     assert events[-1]["report"]["conclusion"] == "inconclusive"
-    assert not events[-1]["report"]["confirmed_findings"]
+    assert events[-1]["report"]["confirmed_findings"] == ["The mean is 9.75 (n=4)."]
+    assert events[-1]["report"]["confidence"] == "low"
+    assert any(e["event"] == "REPORT_STARTED" for e in events)
 
 
 @pytest.mark.parametrize("verdict,expected",[("accept",1),("reject",0),("needs_more_evidence",0)])
@@ -247,3 +249,65 @@ async def test_demo_handles_numeric_only_csv(context, tmp_path):
     events=[e async for e in loop.run("numbers","What is the average measurement?",context)]
     assert events[-1]["status"]=="finished"
     assert "2.5" in events[-1]["report"]["answer"]
+
+
+class NeverFinishProvider(ScriptProvider):
+    """Reproduces the real failure: valid analyses, but no final decision."""
+    async def complete_json(self, **kwargs):
+        if kwargs["schema_name"] == "AgentDecision":
+            self.inputs.append((kwargs["schema_name"], kwargs["system_prompt"], kwargs["user_prompt"]))
+            self.actions += 1
+            return json.dumps({"decision": {"type": "tool_call", "tool_name": "run_sql",
+                "tool_parameters": {"dataset_id": "odd", "query":
+                    f"SELECT AVG(metric) AS mean, COUNT(*) AS n FROM dataset_odd WHERE metric > {-self.actions}"}}})
+        return await super().complete_json(**kwargs)
+
+
+@pytest.mark.parametrize("verdict,expected", [("accept", 1), ("reject", 0), ("needs_more_evidence", 0)])
+async def test_step_limit_reviews_existing_evidence_instead_of_dropping_it(context, verdict, expected):
+    provider = NeverFinishProvider(critic_verdicts=[verdict])
+    events = await run_script(context, provider, max_iterations=2)
+    final = events[-1]
+    assert final["status"] == "budget_exceeded"
+    assert final["report"]["conclusion"] == "inconclusive"
+    assert final["report"]["confidence"] == "low"
+    assert len(final["report"]["supporting_evidence"]) == expected
+    assert final["metrics"]["tool_calls"] == 2
+    assert sum(name == "FinalReport" for name,_,_ in provider.inputs) == 1
+    assert sum(name == "CriticResponse" for name,_,_ in provider.inputs) == 1
+    assert all(e["event"] != "TOOL_CALL" for e in events[next(i for i,e in enumerate(events) if e["event"] == "REPORT_STARTED") + 1:])
+    prompts = [p for name,_,p in provider.inputs if name == "AgentDecision"]
+    assert '"actions_remaining_including_this_one": 1' in prompts[-1]
+
+
+async def test_provider_budget_reserves_calls_for_report_and_critic(context):
+    provider = NeverFinishProvider()
+    events = await run_script(context, provider, max_iterations=10, max_llm_calls=6)
+    final = events[-1]
+    assert final["status"] == "budget_exceeded"
+    assert final["metrics"]["llm_calls"] == 6
+    assert final["metrics"]["tool_calls"] == 2
+    assert final["report"]["confirmed_findings"] == ["The mean is 9.75 (n=4)."]
+    assert "reserved" in final["reason"]
+
+
+async def test_tool_limit_still_produces_reviewed_partial_report(context):
+    events = await run_script(context, NeverFinishProvider(), max_tool_calls=1)
+    assert events[-1]["status"] == "budget_exceeded"
+    assert events[-1]["metrics"]["tool_calls"] == 1
+    assert events[-1]["report"]["supporting_evidence"][0]["evidence_ids"] == ["s1"]
+
+
+async def test_error_limit_without_evidence_does_not_invent_a_report(context):
+    provider = ScriptProvider(bad_sql=True)
+    events = await run_script(context, provider, max_tool_errors=1)
+    assert events[-1]["status"] == "budget_exceeded"
+    assert not events[-1]["report"]["supporting_evidence"]
+    assert not any(name in {"FinalReport", "CriticResponse"} for name,_,_ in provider.inputs)
+
+
+async def test_budget_report_with_critic_disabled_keeps_citation_checks(context):
+    provider = NeverFinishProvider()
+    events = await run_script(context, provider, max_iterations=1, critic_enabled=False)
+    assert events[-1]["report"]["supporting_evidence"][0]["evidence_ids"] == ["s1"]
+    assert not any(name == "CriticResponse" for name,_,_ in provider.inputs)
