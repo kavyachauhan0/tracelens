@@ -1,0 +1,327 @@
+"""
+Every LLM backend this project can call, in one file. A provider's only
+job is: given a system prompt, a user prompt, and a JSON Schema, return raw
+JSON text attempting to match that schema. It does NOT validate against a
+Pydantic model (that's app/llm_client.py's job, shared across every
+provider so validation + repair-retry logic isn't duplicated three times)
+and it does NOT know anything about datasets, tools, or the agent loop.
+
+Three implementations: MockLLMProvider (default — zero dependencies,
+network-free, derives every response from the real DatasetProfile embedded
+in the prompt so it's a meaningful generality check, not a rubber stamp),
+GeminiProvider (primary real backend), GroqProvider (fallback).
+"""
+
+import asyncio
+import json
+import re
+from abc import ABC, abstractmethod
+
+
+class LLMProviderError(Exception):
+    """Raised when a provider call fails in a way its own retries couldn't
+    fix — network error, auth failure, content filtered, etc.
+    app/llm_client.py catches this to decide whether to fall back."""
+
+
+class LLMProvider(ABC):
+    name: str
+
+    @abstractmethod
+    async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
+        """Return raw JSON text attempting to match json_schema. Must raise
+        LLMProviderError rather than return malformed JSON on a hard
+        failure — silently returning garbage is exactly what the guardrail
+        layer above this exists to catch."""
+        raise NotImplementedError
+
+
+def _gemini_compatible_schema(value):
+    """Remove JSON Schema keywords unsupported by Gemini Developer API."""
+    unsupported = {"additionalProperties", "discriminator"}
+    if isinstance(value, dict):
+        return {
+            key: _gemini_compatible_schema(item)
+            for key, item in value.items()
+            if key not in unsupported
+        }
+    if isinstance(value, list):
+        return [_gemini_compatible_schema(item) for item in value]
+    return value
+
+
+# ============================================================================
+# Mock provider — default, zero dependencies, network-free
+# ============================================================================
+
+
+def _find_first_json_object(text: str, *, required_key: str | None = None) -> dict | None:
+    """Decode actual JSON, including braces inside quoted CSV headers."""
+    decoder = json.JSONDecoder()
+    for i, ch in enumerate(text):
+        if ch == "{":
+            try:
+                parsed, _ = decoder.raw_decode(text[i:])
+            except json.JSONDecodeError:
+                continue
+            if isinstance(parsed, dict):
+                if required_key is None or required_key in parsed:
+                    return parsed
+                nested = _find_nested_object(parsed, required_key)
+                if nested is not None:
+                    return nested
+    return None
+
+
+def _find_nested_object(value: dict, required_key: str) -> dict | None:
+    for nested in value.values():
+        if isinstance(nested, dict):
+            if required_key in nested:
+                return nested
+            found = _find_nested_object(nested, required_key)
+            if found is not None:
+                return found
+        elif isinstance(nested, list):
+            for item in nested:
+                if isinstance(item, dict):
+                    found = _find_nested_object(item, required_key)
+                    if found is not None:
+                        return found
+    return None
+
+
+def _extract_iteration(text: str) -> int:
+    match = re.search(r'"?iteration"?\s*[:=]\s*(\d+)', text, re.IGNORECASE)
+    return int(match.group(1)) if match else 0
+
+
+def _default_for_json_type(json_type: str | None):
+    return {"string": "", "integer": 0, "number": 0.0, "boolean": False, "array": [], "object": {}}.get(json_type)
+
+
+class MockLLMProvider(LLMProvider):
+    """Deterministic stand-in for a real LLM — see module docstring. Used
+    as the default provider so the whole app, its tests, and the
+    evaluation harness never need an API key or network call."""
+
+    name = "mock"
+
+    async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
+        combined = f"{system_prompt}\n{user_prompt}"
+        profile = _find_first_json_object(combined, required_key="columns")
+
+        if schema_name == "QuestionMapping":
+            try:
+                question = json.loads(user_prompt.splitlines()[0].removeprefix("Question: "))
+            except (ValueError, IndexError):
+                question = ""
+            return json.dumps(self._question_mapping(profile, question))
+        if schema_name == "HypothesesResponse":
+            return json.dumps(self._hypotheses(profile))
+        if schema_name == "AgentDecision":
+            return json.dumps({"decision": self._agent_decision(profile, _extract_iteration(combined), combined)})
+        if schema_name == "FinalReport":
+            return json.dumps(self._final_report(combined))
+        if schema_name == "CriticResponse":
+            batch = _find_first_json_object(user_prompt, required_key="claims") or {}
+            return json.dumps({"reviews": [{
+                "claim_id": item["claim"]["id"],
+                "verdict": "reject" if item["claim"].get("kind") == "cause" else "accept",
+                "reason": "Demo rule rejects causal claims from observational data." if item["claim"].get("kind") == "cause"
+                          else "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            } for item in batch.get("claims", [])]})
+        return json.dumps(self._empty_from_schema(json_schema))
+
+    def _question_mapping(self, profile: dict | None, question: str = "") -> dict:
+        empty = {
+            "objective": "Investigate the question", "target_metric_column": None, "time_column": None,
+            "comparison_period": None, "candidate_dimension_columns": [], "needs_clarification": True,
+            "clarification_message": "No dataset profile was found in the prompt.",
+        }
+        if not profile:
+            return empty
+        columns = profile.get("columns", [])
+        numeric = [c["name"] for c in columns if c.get("role") == "numeric_measure"]
+        datetime_cols = [c["name"] for c in columns if c.get("role") == "datetime"]
+        categorical = [c["name"] for c in columns if c.get("role") == "categorical_dimension"]
+        numeric.sort(key=lambda name: name.lower() not in question.lower())
+        categorical.sort(key=lambda name: name.lower() not in question.lower())
+
+        if not numeric:
+            return {
+                **empty, "time_column": datetime_cols[0] if datetime_cols else None,
+                "candidate_dimension_columns": categorical[:5],
+                "clarification_message": "No numeric column in this dataset looks like the metric the question refers to.",
+            }
+        return {
+            "objective": f"Identify drivers of change in {numeric[0]}", "target_metric_column": numeric[0],
+            "time_column": datetime_cols[0] if datetime_cols else None, "comparison_period": None,
+            "candidate_dimension_columns": categorical[:5], "needs_clarification": False, "clarification_message": None,
+        }
+
+    def _hypotheses(self, profile: dict | None) -> dict:
+        columns = (profile or {}).get("columns", [])
+        categorical = [c["name"] for c in columns if c.get("role") == "categorical_dimension"][:3] or ["an unexamined segment"]
+        return {"hypotheses": [
+            {"description": f"The change is concentrated in a subset of {dim}", "required_evidence": [f"group-by breakdown on {dim}"]}
+            for dim in categorical
+        ]}
+
+    def _agent_decision(self, profile: dict | None, iteration: int, prompt: str) -> dict:
+        columns = (profile or {}).get("columns", [])
+        numeric = [c["name"] for c in columns if c.get("role") == "numeric_measure"]
+        categorical = [c["name"] for c in columns if c.get("role") == "categorical_dimension"]
+        dataset_id = (profile or {}).get("dataset_id")
+        if not dataset_id:
+            dataset_ids = re.findall(r'"dataset_id"\s*:\s*"([^"]+)"', prompt)
+            dataset_id = next((value for value in dataset_ids if value != "unknown"), "unknown")
+
+        if not numeric or dataset_id == "unknown":
+            return {"type": "final", "reasoning": "The available profile is insufficient for another valid scripted action."}
+
+        state = _find_first_json_object(prompt, required_key="observations") or {}
+        objective = state.get("objective", {})
+        numeric.sort(key=lambda name: name != objective.get("target_metric_column"))
+        preferred = objective.get("candidate_dimension_columns", [])
+        categorical.sort(key=lambda name: preferred.index(name) if name in preferred else len(preferred))
+        observations = state.get("observations", [])
+        if not categorical and not observations:
+            metric = numeric[0].replace('"', '""')
+            return {"type": "tool_call", "reasoning": "Demo policy: calculate a descriptive mean.",
+                    "tool_name": "run_sql", "tool_parameters": {"dataset_id": dataset_id,
+                    "query": f'SELECT AVG("{metric}") AS mean, COUNT(*) AS n FROM "dataset_{dataset_id}"'}}
+        for dimension in categorical[:2]:
+            done = any(o.get("parameters", {}).get("parameters", {}).get("group_col") == dimension for o in observations)
+            if not done:
+                return {"type": "tool_call", "reasoning": f"Demo policy: compare the measured values across {dimension}.",
+                        "tool_name": "run_analysis", "tool_parameters": {"tool_name": "compare_groups", "parameters": {
+                            "dataset_id": dataset_id, "metric_col": numeric[0], "group_col": dimension}},
+                        "target_hypothesis_ids": ["h1"]}
+        return {"type": "final", "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."}
+
+    def _final_report(self, combined: str) -> dict:
+        state = _find_first_json_object(combined, required_key="observations") or {}
+        claims = []
+        for observation in state.get("observations", []):
+            data = observation.get("data") or {}
+            groups = data.get("groups", [])
+            if observation.get("success") and data.get("rows"):
+                claims.append({"claim": "Observed aggregate result: " + json.dumps(data["rows"]),
+                               "evidence_ids": [observation["step_id"]], "kind": "observation"})
+            if observation.get("success") and len(groups) >= 2:
+                first, last = groups[0], groups[-1]
+                metric, dimension = data.get("metric_column"), data.get("group_column")
+                claims.append({"claim": f"Mean {metric} by {dimension}: {first['group']} = {first['mean']:.2f} (n={first['n']}), "
+                                        f"{last['group']} = {last['mean']:.2f} (n={last['n']}). This is a descriptive comparison.",
+                               "evidence_ids": [observation["step_id"]], "kind": "association", "factor": dimension})
+        return {"question": state.get("question", "Dataset question"), "supporting_evidence": claims,
+                "limitations": ["Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+                                "Only selected dimensions were compared; time effects and confounding were not tested."]}
+
+    @staticmethod
+    def _empty_from_schema(json_schema: dict) -> dict:
+        required, props = json_schema.get("required", []), json_schema.get("properties", {})
+        return {key: _default_for_json_type(props.get(key, {}).get("type")) for key in required}
+
+
+# ============================================================================
+# Gemini — primary real provider
+#
+# Uses the `google-genai` SDK (`from google import genai`) against the
+# STABLE generateContent API, not the newer Beta "Interactions API".
+# response_schema accepts a plain JSON Schema dict, keeping this provider
+# schema-agnostic like the others.
+#
+# MODEL NAMES ON THE FREE TIER CHANGE EVERY FEW MONTHS — not hypothetical,
+# it happened once already while this file was being written
+# (gemini-2.5-flash, still in most tutorials, is being retired).
+# gemini-3-flash-preview (this file's default) is current as of this
+# build; check https://ai.google.dev/gemini-api/docs/pricing before
+# relying on it and set GEMINI_MODEL in .env if it's moved on again.
+# ============================================================================
+
+
+class GeminiProvider(LLMProvider):
+    name = "gemini"
+
+    def __init__(self, api_key: str, model: str):
+        if not api_key:
+            raise LLMProviderError("GEMINI_API_KEY is not set.")
+        try:
+            from google import genai
+        except ImportError as exc:
+            raise LLMProviderError("The 'google-genai' package isn't installed. Run: pip install google-genai") from exc
+        self._client = genai.Client(api_key=api_key, http_options={"timeout": 35000})
+        self._model = model
+
+    async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
+        try:
+            # google-genai's client is synchronous; run off-thread so this
+            # provider is awaitable like the others.
+            response = await asyncio.to_thread(
+                self._client.models.generate_content,
+                model=self._model,
+                contents=f"{system_prompt}\n\n{user_prompt}",
+                config={
+                    "response_mime_type": "application/json",
+                    "response_schema": _gemini_compatible_schema(json_schema),
+                },
+            )
+        except Exception as exc:
+            # Deliberately broad — without a live account to verify
+            # google-genai's exact exception hierarchy, catching narrowly
+            # risks letting real failures crash the agent loop uncaught.
+            raise LLMProviderError(f"Gemini API call failed: {exc}") from exc
+
+        if not response.text:
+            raise LLMProviderError("Gemini returned an empty response (commonly means content-filtered).")
+        return response.text
+
+
+# ============================================================================
+# Groq — fallback provider, used when Gemini's retries are exhausted
+#
+# OpenAI-compatible API; the official `groq` package mirrors `openai`'s
+# client design. Uses "strict": false (best-effort) structured output
+# rather than Groq's constrained-decoding strict mode, because strict mode
+# requires every schema field to be `required` and our schemas have
+# genuinely optional fields (e.g. QuestionMapping.comparison_period). Not a
+# gap: app/llm_client.py Pydantic-validates every provider's output the
+# same way regardless of which mode produced it.
+# ============================================================================
+
+
+class GroqProvider(LLMProvider):
+    name = "groq"
+
+    def __init__(self, api_key: str, model: str):
+        if not api_key:
+            raise LLMProviderError("GROQ_API_KEY is not set.")
+        try:
+            from groq import Groq
+        except ImportError as exc:
+            raise LLMProviderError("The 'groq' package isn't installed. Run: pip install groq") from exc
+        self._client = Groq(api_key=api_key, timeout=35, max_retries=0)
+        self._model = model
+
+    async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
+        try:
+            response = await asyncio.to_thread(
+                self._client.chat.completions.create,
+                model=self._model,
+                messages=[
+                    {"role": "system", "content": f"{system_prompt}\nReturn only JSON matching this schema: {json.dumps(json_schema)}\nDo not call native tools; describe the next action in JSON."},
+                    {"role": "user", "content": user_prompt},
+                ],
+                # Some Groq-hosted reasoning models emit native tool calls even
+                # when the application is using structured JSON, so use the
+                # provider's simpler JSON mode and validate with Pydantic below.
+                response_format={"type": "json_object"},
+            )
+        except Exception as exc:
+            raise LLMProviderError(f"Groq API call failed: {exc}") from exc
+
+        content = response.choices[0].message.content if response.choices else None
+        if not content:
+            raise LLMProviderError("Groq returned an empty response.")
+        return content

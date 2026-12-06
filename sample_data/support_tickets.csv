@@ -1,0 +1,501 @@
+ticket_id,created_at,agent_name,priority,category,status,resolution_time_hours,customer_satisfaction_score,channel
+80001,2025-06-24 06:00:00,Agent E,High,Account,In Progress,,,Chat
+80002,2025-03-16 01:00:00,Agent E,Urgent,Technical,Closed,6.6,3.0,Email
+80003,2025-02-15 19:00:00,Agent H,Medium,Account,In Progress,,,Email
+80004,2025-07-20 07:00:00,Agent H,Medium,Shipping,Closed,20.2,2.0,Chat
+80005,2025-07-28 22:00:00,Agent K,Medium,Technical,In Progress,,,Chat
+80006,2025-02-23 05:00:00,Agent C,Low,Shipping,In Progress,,,Email
+80007,2025-02-20 13:00:00,Agent D,Low,General,Closed,55.4,2.0,Chat
+80008,2025-06-10 00:00:00,Agent B,Medium,Shipping,In Progress,,,Chat
+80009,2025-02-07 00:00:00,Agent H,Low,Technical,Resolved,53.8,1.0,Phone
+80010,2025-07-07 16:00:00,Agent G,High,Account,Closed,20.1,4.0,Email
+80011,2025-08-12 06:00:00,Agent E,Medium,General,In Progress,,,Email
+80012,2025-07-08 17:00:00,Agent I,Medium,Account,In Progress,,,Social Media
+80013,2025-03-21 10:00:00,Agent E,Low,Billing,Resolved,63.3,2.0,Chat
+80014,2025-03-12 21:00:00,Agent C,Urgent,Billing,In Progress,,,Email
+80015,2025-06-23 22:00:00,Agent G,Low,Shipping,In Progress,,,Phone
+80016,2025-02-13 22:00:00,Agent F,Low,Technical,Open,,,Email
+80017,2025-05-24 22:00:00,Agent E,Low,Technical,Resolved,51.6,2.0,Phone
+80018,2025-05-06 05:00:00,Agent F,Medium,Technical,Resolved,32.4,2.0,Phone
+80019,2025-07-07 08:00:00,Agent K,Urgent,Shipping,Open,,,Social Media
+80020,2025-03-15 12:00:00,Agent C,Low,Technical,Closed,9.2,1.0,Social Media
+80021,2025-07-11 02:00:00,Agent D,High,Shipping,Closed,11.6,4.0,Email
+80022,2025-06-27 20:00:00,Agent G,Low,Shipping,Open,,,Phone
+80023,2025-03-23 03:00:00,Agent A,Medium,General,Resolved,15.8,3.0,Email
+80024,2025-04-16 21:00:00,Agent B,Low,General,Closed,75.5,5.0,Chat
+80025,2025-02-14 20:00:00,Agent G,Medium,Technical,Resolved,36.1,1.0,Chat
+80026,2025-05-06 08:00:00,Agent G,Medium,Account,Resolved,29.6,5.0,Email
+80027,2025-03-27 17:00:00,Agent H,Medium,Billing,Resolved,23.2,4.0,Email
+80028,2025-02-24 19:00:00,Agent B,Low,General,In Progress,,,Email
+80029,2025-05-29 13:00:00,Agent K,High,Technical,Closed,16.8,4.0,Email
+80030,2025-05-31 04:00:00,Agent F,Urgent,Account,Closed,2.7,4.0,Email
+80031,2025-02-19 01:00:00,Agent B,Medium,Shipping,Closed,29.9,2.0,Social Media
+80032,2025-03-11 23:00:00,Agent D,Medium,Billing,In Progress,,,Chat
+80033,2025-02-18 08:00:00,Agent C,High,Shipping,Resolved,2.7,5.0,Phone
+80034,2025-06-23 14:00:00,Agent F,Low,Billing,In Progress,,,Phone
+80035,2025-04-12 23:00:00,Agent F,High,Technical,Resolved,9.9,1.0,Phone
+80036,2025-02-15 22:00:00,Agent F,Low,Technical,Resolved,45.4,4.0,Email
+80037,2025-03-13 05:00:00,Agent F,High,Technical,Closed,9.6,5.0,Phone
+80038,2025-08-24 22:00:00,Agent K,Low,Account,In Progress,,,Phone
+80039,2025-03-26 16:00:00,Agent L,Low,General,Closed,84.9,1.0,Phone
+80040,2025-06-24 18:00:00,Agent F,Medium,Technical,In Progress,,,Social Media
+80041,2025-05-10 08:00:00,Agent L,Medium,Account,Open,,,Chat
+80042,2025-03-11 03:00:00,Agent J,High,Shipping,Closed,21.6,5.0,Chat
+80043,2025-04-06 13:00:00,Agent J,Urgent,Shipping,Closed,3.1,4.0,Phone
+80044,2025-02-03 23:00:00,Agent C,Low,Billing,Resolved,82.8,2.0,Chat
+80045,2025-07-07 20:00:00,Agent F,Low,General,Resolved,48.1,4.0,Phone
+80046,2025-04-12 05:00:00,Agent E,Medium,Billing,In Progress,,,Email
+80047,2025-05-16 20:00:00,Agent B,Medium,Account,In Progress,,,Email
+80048,2025-03-05 02:00:00,Agent A,Medium,Account,Resolved,33.7,2.0,Chat
+80049,2025-07-24 02:00:00,Agent H,High,Shipping,Resolved,11.7,3.0,Email
+80050,2025-03-18 20:00:00,Agent F,High,Billing,Closed,9.0,1.0,Social Media
+80051,2025-05-30 22:00:00,Agent J,Low,Billing,In Progress,,,Email
+80052,2025-08-03 06:00:00,Agent I,Medium,Shipping,Closed,40.8,2.0,Phone
+80053,2025-06-30 18:00:00,Agent B,Medium,Billing,Closed,29.8,3.0,Email
+80054,2025-06-07 16:00:00,Agent K,Medium,Technical,In Progress,,,Social Media
+80055,2025-08-06 11:00:00,Agent F,Low,Shipping,Open,,,Email
+80056,2025-03-10 01:00:00,Agent G,Medium,Account,Resolved,41.9,3.0,Email
+80057,2025-08-22 08:00:00,Agent L,Medium,Billing,Closed,44.7,4.0,Email
+80058,2025-05-28 21:00:00,Agent H,Low,Technical,Closed,35.2,1.0,Chat
+80059,2025-04-28 01:00:00,Agent A,High,General,Closed,8.8,3.0,Social Media
+80060,2025-03-26 17:00:00,Agent C,Low,Technical,Resolved,55.3,4.0,Social Media
+80061,2025-07-07 10:00:00,Agent F,Medium,Billing,In Progress,,,Email
+80062,2025-08-25 00:00:00,Agent A,Medium,Billing,Resolved,43.8,5.0,Chat
+80063,2025-06-25 22:00:00,Agent C,High,Technical,In Progress,,,Email
+80064,2025-02-07 21:00:00,Agent J,Low,General,Closed,42.9,5.0,Chat
+80065,2025-05-10 12:00:00,Agent B,Low,Technical,In Progress,,,Chat
+80066,2025-07-04 18:00:00,Agent C,Low,Billing,Resolved,42.9,3.0,Email
+80067,2025-04-25 11:00:00,Agent G,Medium,Technical,Resolved,49.3,1.0,Chat
+80068,2025-07-13 07:00:00,Agent B,Low,Billing,Resolved,20.7,2.0,Phone
+80069,2025-06-29 12:00:00,Agent D,High,Technical,Closed,4.2,4.0,Email
+80070,2025-02-15 02:00:00,Agent L,Low,General,Resolved,32.1,3.0,Email
+80071,2025-05-29 04:00:00,Agent H,Low,Account,Closed,53.5,5.0,Email
+80072,2025-03-09 02:00:00,Agent L,Medium,Billing,Closed,37.4,5.0,Email
+80073,2025-05-14 04:00:00,Agent E,High,Technical,Closed,14.1,1.0,Email
+80074,2025-04-22 16:00:00,Agent H,High,Billing,Closed,17.6,5.0,Chat
+80075,2025-07-20 10:00:00,Agent C,High,Billing,Closed,3.5,2.0,Email
+80076,2025-08-02 07:00:00,Agent E,Medium,Account,Closed,44.3,5.0,Phone
+80077,2025-05-08 21:00:00,Agent C,High,Technical,Resolved,10.5,3.0,Phone
+80078,2025-05-24 18:00:00,Agent J,Medium,Shipping,Resolved,38.8,3.0,Social Media
+80079,2025-06-12 11:00:00,Agent C,Low,General,Resolved,22.6,1.0,Chat
+80080,2025-06-18 14:00:00,Agent C,Medium,Technical,Open,,,Email
+80081,2025-06-14 10:00:00,Agent F,High,General,Open,,,Email
+80082,2025-07-15 10:00:00,Agent F,Low,Technical,Closed,70.2,3.0,Email
+80083,2025-08-26 05:00:00,Agent D,Medium,Technical,Open,,,Social Media
+80084,2025-07-24 21:00:00,Agent E,Medium,Shipping,Resolved,30.4,1.0,Social Media
+80085,2025-03-01 06:00:00,Agent D,Medium,Billing,Closed,17.0,3.0,Email
+80086,2025-05-12 00:00:00,Agent K,Low,Account,In Progress,,,Email
+80087,2025-05-08 20:00:00,Agent G,Medium,Shipping,Closed,39.3,1.0,Chat
+80088,2025-05-18 20:00:00,Agent L,High,Technical,In Progress,,,Email
+80089,2025-05-22 23:00:00,Agent L,Low,Shipping,Closed,37.7,4.0,Social Media
+80090,2025-07-01 18:00:00,Agent H,Medium,Technical,Closed,41.1,4.0,Email
+80091,2025-04-30 09:00:00,Agent J,Low,Shipping,In Progress,,,Email
+80092,2025-03-28 07:00:00,Agent B,Low,Billing,In Progress,,,Chat
+80093,2025-05-08 02:00:00,Agent L,Urgent,Billing,Resolved,5.0,2.0,Email
+80094,2025-07-30 10:00:00,Agent F,Medium,Technical,Resolved,41.5,4.0,Email
+80095,2025-04-07 09:00:00,Agent I,Medium,Shipping,In Progress,,,Phone
+80096,2025-02-05 08:00:00,Agent C,Low,Billing,Closed,24.8,5.0,Email
+80097,2025-08-25 00:00:00,Agent B,Urgent,Shipping,In Progress,,,Chat
+80098,2025-03-14 02:00:00,Agent K,Low,Technical,Closed,25.0,4.0,Chat
+80099,2025-06-07 14:00:00,Agent F,High,Technical,In Progress,,,Email
+80100,2025-07-19 01:00:00,Agent B,Low,Technical,Closed,47.2,4.0,Email
+80101,2025-03-30 15:00:00,Agent H,Low,Billing,In Progress,,,Email
+80102,2025-04-13 10:00:00,Agent A,Medium,General,Resolved,22.5,1.0,Email
+80103,2025-03-31 21:00:00,Agent F,Low,Technical,Resolved,34.9,1.0,Email
+80104,2025-03-04 11:00:00,Agent I,Medium,Account,In Progress,,,Phone
+80105,2025-03-05 02:00:00,Agent I,Low,Account,Closed,67.3,3.0,Phone
+80106,2025-03-12 05:00:00,Agent F,High,Technical,Resolved,23.0,1.0,Social Media
+80107,2025-05-08 04:00:00,Agent E,High,Account,Resolved,4.8,4.0,Chat
+80108,2025-05-23 11:00:00,Agent K,High,General,Resolved,13.5,1.0,Phone
+80109,2025-02-04 08:00:00,Agent C,Low,Account,Closed,27.1,5.0,Chat
+80110,2025-07-28 16:00:00,Agent A,High,Technical,Open,,,Email
+80111,2025-06-22 22:00:00,Agent B,Urgent,Account,In Progress,,,Email
+80112,2025-02-15 20:00:00,Agent J,Low,Account,In Progress,,,Chat
+80113,2025-07-27 23:00:00,Agent F,Low,Technical,Resolved,36.7,3.0,Phone
+80114,2025-02-07 09:00:00,Agent A,High,Account,In Progress,,,Chat
+80115,2025-05-29 17:00:00,Agent C,Low,Technical,Closed,54.2,4.0,Email
+80116,2025-05-09 16:00:00,Agent A,Medium,Shipping,Resolved,35.8,5.0,Social Media
+80117,2025-05-17 10:00:00,Agent J,High,General,Closed,12.0,3.0,Email
+80118,2025-08-20 19:00:00,Agent F,Low,General,Resolved,22.5,5.0,Social Media
+80119,2025-08-14 16:00:00,Agent A,Medium,Shipping,Resolved,38.7,3.0,Phone
+80120,2025-03-31 14:00:00,Agent C,Medium,Account,Resolved,29.4,5.0,Phone
+80121,2025-06-02 17:00:00,Agent H,Low,Shipping,Resolved,70.3,4.0,Phone
+80122,2025-08-21 10:00:00,Agent H,High,Billing,Resolved,8.6,1.0,Email
+80123,2025-07-04 01:00:00,Agent J,Low,Technical,Resolved,17.2,4.0,Chat
+80124,2025-08-06 09:00:00,Agent A,Medium,Technical,Resolved,29.6,5.0,Phone
+80125,2025-05-03 07:00:00,Agent A,High,Billing,Closed,18.2,1.0,Phone
+80126,2025-04-01 11:00:00,Agent A,Low,General,In Progress,,,Email
+80127,2025-05-19 05:00:00,Agent E,High,Shipping,Resolved,11.0,1.0,Email
+80128,2025-07-22 13:00:00,Agent I,Low,Technical,In Progress,,,Email
+80129,2025-08-15 01:00:00,Agent H,Medium,Technical,Resolved,51.1,4.0,Chat
+80130,2025-06-25 00:00:00,Agent C,Low,Account,Closed,28.2,1.0,Chat
+80131,2025-06-29 08:00:00,Agent H,Medium,Technical,In Progress,,,Phone
+80132,2025-05-19 11:00:00,Agent H,High,Shipping,Resolved,14.7,1.0,Phone
+80133,2025-04-09 02:00:00,Agent C,High,General,Resolved,3.1,3.0,Chat
+80134,2025-04-30 19:00:00,Agent I,Urgent,Technical,Open,,,Email
+80135,2025-05-16 12:00:00,Agent F,Medium,Technical,Closed,37.5,2.0,Chat
+80136,2025-07-22 06:00:00,Agent A,High,Technical,Resolved,16.3,1.0,Email
+80137,2025-05-28 14:00:00,Agent E,Medium,Billing,Closed,36.7,3.0,Email
+80138,2025-07-17 13:00:00,Agent J,High,Technical,Resolved,11.2,2.0,Email
+80139,2025-02-06 17:00:00,Agent I,Medium,Billing,Closed,17.2,1.0,Email
+80140,2025-07-09 22:00:00,Agent D,High,Billing,Resolved,11.3,3.0,Email
+80141,2025-05-18 11:00:00,Agent J,Low,Technical,Resolved,29.3,2.0,Chat
+80142,2025-08-29 15:00:00,Agent E,Medium,Billing,Closed,35.8,1.0,Email
+80143,2025-05-11 01:00:00,Agent F,High,Shipping,Resolved,15.9,2.0,Email
+80144,2025-05-12 11:00:00,Agent B,Low,Billing,Resolved,76.4,1.0,Email
+80145,2025-02-27 18:00:00,Agent L,Low,Shipping,Closed,55.1,5.0,Chat
+80146,2025-07-20 10:00:00,Agent K,Urgent,Technical,Resolved,5.5,5.0,Chat
+80147,2025-06-28 07:00:00,Agent C,Medium,Billing,Closed,26.4,2.0,Email
+80148,2025-08-01 02:00:00,Agent G,Low,Billing,Closed,38.8,5.0,Email
+80149,2025-02-20 11:00:00,Agent J,Low,Account,Closed,57.1,3.0,Social Media
+80150,2025-03-17 10:00:00,Agent G,Medium,Technical,Closed,25.4,5.0,Chat
+80151,2025-08-04 03:00:00,Agent C,Medium,Technical,Resolved,33.2,1.0,Chat
+80152,2025-02-09 20:00:00,Agent L,Urgent,Billing,Resolved,2.3,2.0,Chat
+80153,2025-05-18 17:00:00,Agent D,Urgent,General,Open,,,Phone
+80154,2025-04-26 23:00:00,Agent E,Medium,Billing,Closed,37.6,2.0,Phone
+80155,2025-08-17 06:00:00,Agent E,Medium,Technical,Closed,40.6,5.0,Email
+80156,2025-07-30 21:00:00,Agent K,Low,Shipping,Resolved,29.1,3.0,Chat
+80157,2025-08-08 07:00:00,Agent G,High,Technical,In Progress,,,Email
+80158,2025-04-02 17:00:00,Agent I,Low,Technical,Resolved,37.8,3.0,Chat
+80159,2025-06-04 09:00:00,Agent K,Low,Shipping,Resolved,48.3,4.0,Email
+80160,2025-06-28 00:00:00,Agent L,Urgent,Technical,Closed,6.3,1.0,Email
+80161,2025-08-23 04:00:00,Agent K,High,Billing,In Progress,,,Social Media
+80162,2025-02-02 13:00:00,Agent K,Low,Technical,Closed,63.3,4.0,Phone
+80163,2025-08-25 04:00:00,Agent L,Medium,Billing,Closed,52.9,5.0,Email
+80164,2025-04-16 15:00:00,Agent L,Medium,General,Closed,21.6,5.0,Social Media
+80165,2025-02-27 22:00:00,Agent H,Low,Account,In Progress,,,Email
+80166,2025-06-10 06:00:00,Agent B,Low,Account,Closed,34.1,3.0,Chat
+80167,2025-07-15 02:00:00,Agent B,Low,Billing,Closed,43.1,3.0,Phone
+80168,2025-02-28 05:00:00,Agent J,Medium,Account,Closed,1.7,2.0,Email
+80169,2025-02-09 13:00:00,Agent D,Medium,Account,Open,,,Chat
+80170,2025-08-08 06:00:00,Agent J,Medium,Billing,Resolved,23.5,2.0,Chat
+80171,2025-08-16 01:00:00,Agent L,Low,General,Closed,63.0,3.0,Email
+80172,2025-03-05 19:00:00,Agent H,Urgent,Account,Resolved,4.6,1.0,Chat
+80173,2025-08-09 20:00:00,Agent J,Medium,Shipping,Resolved,22.8,2.0,Email
+80174,2025-08-11 01:00:00,Agent D,High,Technical,Resolved,14.8,2.0,Chat
+80175,2025-08-29 11:00:00,Agent F,Low,Billing,Resolved,61.9,3.0,Email
+80176,2025-03-18 10:00:00,Agent L,Medium,Account,Open,,,Email
+80177,2025-06-02 13:00:00,Agent J,High,Shipping,Resolved,9.6,4.0,Phone
+80178,2025-08-28 19:00:00,Agent C,Low,Technical,In Progress,,,Email
+80179,2025-08-09 13:00:00,Agent L,Low,Billing,Closed,27.1,1.0,Chat
+80180,2025-06-07 23:00:00,Agent F,Low,Shipping,Closed,33.7,3.0,Phone
+80181,2025-03-14 09:00:00,Agent K,Low,Billing,Resolved,49.4,1.0,Phone
+80182,2025-02-18 17:00:00,Agent G,Medium,Technical,In Progress,,,Email
+80183,2025-03-27 10:00:00,Agent H,Low,Account,In Progress,,,Phone
+80184,2025-02-14 16:00:00,Agent B,Low,Billing,Resolved,24.5,2.0,Phone
+80185,2025-03-14 00:00:00,Agent E,Medium,Billing,Closed,32.1,2.0,Email
+80186,2025-02-16 17:00:00,Agent I,Low,Billing,Resolved,56.2,1.0,Phone
+80187,2025-07-11 01:00:00,Agent K,Low,General,Open,,,Phone
+80188,2025-06-04 21:00:00,Agent B,Medium,Technical,Open,,,Chat
+80189,2025-05-20 18:00:00,Agent A,Low,Account,In Progress,,,Chat
+80190,2025-07-21 00:00:00,Agent I,Low,General,Closed,36.1,1.0,Phone
+80191,2025-04-28 06:00:00,Agent F,Low,Account,Closed,40.2,4.0,Social Media
+80192,2025-04-26 14:00:00,Agent K,Low,Technical,Resolved,40.3,3.0,Chat
+80193,2025-03-16 10:00:00,Agent A,Medium,Technical,Resolved,30.9,2.0,Phone
+80194,2025-05-05 09:00:00,Agent E,Low,Technical,Closed,75.4,5.0,Phone
+80195,2025-03-09 15:00:00,Agent A,Low,Account,Resolved,63.6,1.0,Phone
+80196,2025-06-04 18:00:00,Agent I,Urgent,General,Closed,2.4,5.0,Social Media
+80197,2025-08-29 11:00:00,Agent K,High,Shipping,Closed,15.3,4.0,Email
+80198,2025-05-23 22:00:00,Agent B,Low,Technical,Resolved,60.3,4.0,Email
+80199,2025-04-04 19:00:00,Agent D,Low,Technical,Closed,32.5,5.0,Chat
+80200,2025-06-25 11:00:00,Agent K,Medium,General,Resolved,40.2,3.0,Chat
+80201,2025-07-23 04:00:00,Agent A,High,Billing,Closed,11.2,2.0,Chat
+80202,2025-05-11 01:00:00,Agent L,High,Shipping,Open,,,Phone
+80203,2025-03-25 13:00:00,Agent K,Low,Technical,Resolved,56.7,5.0,Social Media
+80204,2025-06-30 21:00:00,Agent B,Low,Account,In Progress,,,Chat
+80205,2025-03-12 07:00:00,Agent B,Medium,Shipping,Open,,,Phone
+80206,2025-08-29 10:00:00,Agent I,High,Technical,Open,,,Email
+80207,2025-04-08 17:00:00,Agent A,High,Billing,Resolved,8.5,5.0,Chat
+80208,2025-04-15 13:00:00,Agent G,Low,Shipping,Resolved,59.7,5.0,Email
+80209,2025-07-03 15:00:00,Agent A,Medium,Technical,Resolved,29.5,2.0,Chat
+80210,2025-02-03 13:00:00,Agent G,Low,Technical,Resolved,51.2,3.0,Chat
+80211,2025-03-15 14:00:00,Agent E,Medium,Technical,Closed,34.3,4.0,Phone
+80212,2025-02-27 09:00:00,Agent I,High,Technical,Closed,6.5,2.0,Chat
+80213,2025-04-24 02:00:00,Agent K,Medium,Account,In Progress,,,Email
+80214,2025-05-28 05:00:00,Agent F,Low,Billing,Resolved,5.6,2.0,Email
+80215,2025-03-10 17:00:00,Agent H,Medium,Technical,Closed,36.8,3.0,Email
+80216,2025-04-14 07:00:00,Agent H,Medium,General,Closed,15.5,1.0,Social Media
+80217,2025-07-13 03:00:00,Agent L,High,Billing,Resolved,12.6,2.0,Social Media
+80218,2025-08-17 09:00:00,Agent C,Low,Technical,Closed,55.1,5.0,Email
+80219,2025-02-03 23:00:00,Agent C,High,Account,In Progress,,,Email
+80220,2025-06-12 18:00:00,Agent E,Low,General,Resolved,24.9,1.0,Chat
+80221,2025-02-06 09:00:00,Agent I,Low,Account,Closed,46.7,3.0,Chat
+80222,2025-05-21 06:00:00,Agent K,Low,Shipping,Closed,80.1,1.0,Email
+80223,2025-08-04 16:00:00,Agent D,Low,Technical,Closed,80.9,1.0,Email
+80224,2025-07-18 14:00:00,Agent B,Low,Technical,Open,,,Chat
+80225,2025-03-21 20:00:00,Agent H,Medium,General,In Progress,,,Email
+80226,2025-03-27 07:00:00,Agent H,Low,General,Open,,,Email
+80227,2025-07-15 12:00:00,Agent E,Low,Account,In Progress,,,Email
+80228,2025-07-23 03:00:00,Agent C,Low,Technical,Open,,,Chat
+80229,2025-03-31 23:00:00,Agent K,Low,Technical,Resolved,58.8,4.0,Chat
+80230,2025-02-01 15:00:00,Agent K,High,Billing,Resolved,9.0,4.0,Email
+80231,2025-05-05 08:00:00,Agent I,Urgent,General,Closed,3.7,4.0,Chat
+80232,2025-06-11 03:00:00,Agent G,Low,Shipping,Resolved,51.2,2.0,Chat
+80233,2025-05-05 04:00:00,Agent D,High,Technical,Open,,,Phone
+80234,2025-08-16 07:00:00,Agent E,High,Technical,Closed,14.4,1.0,Social Media
+80235,2025-07-21 20:00:00,Agent A,Urgent,Technical,Open,,,Email
+80236,2025-07-16 10:00:00,Agent C,Low,Billing,Closed,22.2,5.0,Phone
+80237,2025-02-05 06:00:00,Agent F,Low,Shipping,Open,,,Phone
+80238,2025-07-30 06:00:00,Agent F,Medium,Account,Resolved,59.9,1.0,Chat
+80239,2025-07-09 14:00:00,Agent A,High,Technical,Closed,14.1,1.0,Email
+80240,2025-04-25 08:00:00,Agent L,High,Account,Resolved,5.6,1.0,Email
+80241,2025-06-04 19:00:00,Agent D,Medium,General,Closed,20.7,1.0,Email
+80242,2025-07-24 02:00:00,Agent G,Low,Billing,Closed,57.8,3.0,Social Media
+80243,2025-08-10 07:00:00,Agent F,High,Technical,In Progress,,,Chat
+80244,2025-05-27 16:00:00,Agent F,High,Technical,Closed,6.2,1.0,Chat
+80245,2025-02-09 16:00:00,Agent K,Medium,Billing,Closed,28.5,5.0,Chat
+80246,2025-06-10 21:00:00,Agent I,Medium,Technical,Closed,32.4,1.0,Email
+80247,2025-06-23 19:00:00,Agent K,Medium,Account,Resolved,40.4,4.0,Email
+80248,2025-02-13 08:00:00,Agent E,Medium,Billing,Resolved,25.9,5.0,Chat
+80249,2025-07-22 15:00:00,Agent D,Medium,Billing,Closed,11.2,3.0,Chat
+80250,2025-03-15 07:00:00,Agent F,High,Shipping,Resolved,15.0,3.0,Phone
+80251,2025-08-06 23:00:00,Agent G,Urgent,Technical,Resolved,5.8,1.0,Chat
+80252,2025-05-27 16:00:00,Agent E,Medium,Account,In Progress,,,Chat
+80253,2025-04-09 15:00:00,Agent F,Low,Account,In Progress,,,Phone
+80254,2025-02-13 08:00:00,Agent B,Medium,Shipping,Resolved,24.3,2.0,Email
+80255,2025-02-04 18:00:00,Agent H,Low,Shipping,In Progress,,,Chat
+80256,2025-07-06 16:00:00,Agent I,Low,Shipping,Open,,,Phone
+80257,2025-04-21 04:00:00,Agent G,Low,Account,Open,,,Email
+80258,2025-07-27 09:00:00,Agent K,Medium,Technical,Closed,35.9,1.0,Email
+80259,2025-03-21 09:00:00,Agent L,Low,Technical,Open,,,Email
+80260,2025-08-13 06:00:00,Agent K,Low,Technical,Open,,,Email
+80261,2025-08-17 17:00:00,Agent B,High,Technical,Resolved,9.4,1.0,Chat
+80262,2025-02-22 08:00:00,Agent K,Low,Billing,In Progress,,,Email
+80263,2025-06-16 20:00:00,Agent E,Medium,Technical,Closed,23.2,1.0,Chat
+80264,2025-08-17 08:00:00,Agent F,High,Technical,Closed,15.8,4.0,Email
+80265,2025-04-09 20:00:00,Agent E,Medium,Billing,Resolved,27.8,1.0,Email
+80266,2025-02-15 04:00:00,Agent D,Low,Technical,Resolved,28.9,5.0,Email
+80267,2025-08-03 20:00:00,Agent K,Low,Shipping,Resolved,49.3,4.0,Email
+80268,2025-05-11 13:00:00,Agent H,Medium,Account,Open,,,Social Media
+80269,2025-02-06 16:00:00,Agent L,Medium,Shipping,Resolved,41.2,3.0,Email
+80270,2025-07-27 10:00:00,Agent L,Low,Account,In Progress,,,Email
+80271,2025-06-23 13:00:00,Agent F,Medium,Shipping,In Progress,,,Email
+80272,2025-02-15 18:00:00,Agent I,Medium,Shipping,Resolved,33.8,3.0,Email
+80273,2025-03-27 07:00:00,Agent G,Low,Billing,Open,,,Chat
+80274,2025-02-04 19:00:00,Agent F,Medium,General,In Progress,,,Phone
+80275,2025-08-20 12:00:00,Agent I,Low,Billing,Resolved,53.5,2.0,Email
+80276,2025-02-06 05:00:00,Agent I,Low,Account,Resolved,41.6,1.0,Chat
+80277,2025-07-18 03:00:00,Agent K,High,Shipping,In Progress,,,Chat
+80278,2025-05-19 08:00:00,Agent J,Low,Technical,Open,,,Phone
+80279,2025-06-03 08:00:00,Agent H,Medium,Account,In Progress,,,Chat
+80280,2025-07-21 10:00:00,Agent L,Medium,Technical,In Progress,,,Email
+80281,2025-08-07 22:00:00,Agent B,Low,Billing,Closed,46.3,3.0,Phone
+80282,2025-02-27 18:00:00,Agent J,High,Billing,Closed,5.9,5.0,Phone
+80283,2025-02-04 18:00:00,Agent E,Low,Billing,Resolved,43.8,2.0,Chat
+80284,2025-02-27 04:00:00,Agent F,Low,Billing,Resolved,49.9,5.0,Social Media
+80285,2025-06-24 07:00:00,Agent J,High,Account,Closed,13.1,4.0,Phone
+80286,2025-05-31 09:00:00,Agent D,High,Technical,Closed,14.3,3.0,Email
+80287,2025-02-18 14:00:00,Agent K,Medium,Technical,In Progress,,,Phone
+80288,2025-03-22 04:00:00,Agent F,Low,Account,In Progress,,,Chat
+80289,2025-05-24 19:00:00,Agent E,Low,Billing,Resolved,34.9,2.0,Chat
+80290,2025-07-04 08:00:00,Agent D,Medium,Technical,Resolved,47.4,5.0,Chat
+80291,2025-04-14 02:00:00,Agent F,Low,Shipping,In Progress,,,Phone
+80292,2025-08-19 10:00:00,Agent L,Low,General,Resolved,40.5,1.0,Chat
+80293,2025-08-28 08:00:00,Agent B,High,Technical,Resolved,11.5,1.0,Chat
+80294,2025-07-11 20:00:00,Agent G,Low,Billing,Resolved,46.0,2.0,Email
+80295,2025-05-07 09:00:00,Agent K,Low,Shipping,Resolved,48.6,5.0,Chat
+80296,2025-08-04 04:00:00,Agent F,Low,General,Closed,57.1,4.0,Social Media
+80297,2025-07-03 20:00:00,Agent G,Medium,Technical,Resolved,60.4,4.0,Phone
+80298,2025-05-21 02:00:00,Agent E,Medium,Technical,In Progress,,,Email
+80299,2025-05-05 04:00:00,Agent B,High,Billing,In Progress,,,Phone
+80300,2025-07-25 18:00:00,Agent H,Low,Account,Closed,15.6,2.0,Phone
+80301,2025-05-28 23:00:00,Agent L,Low,General,Resolved,38.7,3.0,Chat
+80302,2025-03-11 09:00:00,Agent G,Medium,Account,Open,,,Email
+80303,2025-08-29 23:00:00,Agent F,Medium,Technical,Resolved,34.8,2.0,Chat
+80304,2025-02-15 08:00:00,Agent B,Medium,Account,Closed,0.5,5.0,Email
+80305,2025-06-26 22:00:00,Agent L,Urgent,Shipping,Closed,5.1,3.0,Email
+80306,2025-06-18 18:00:00,Agent K,Medium,Technical,Closed,53.0,3.0,Chat
+80307,2025-06-04 02:00:00,Agent K,Medium,Shipping,Closed,6.0,1.0,Social Media
+80308,2025-02-11 21:00:00,Agent E,Urgent,Technical,Resolved,6.4,4.0,Email
+80309,2025-05-15 10:00:00,Agent H,Low,Technical,Resolved,0.5,3.0,Phone
+80310,2025-08-07 10:00:00,Agent F,Urgent,Account,In Progress,,,Social Media
+80311,2025-03-23 07:00:00,Agent C,Medium,Technical,Closed,29.9,4.0,Email
+80312,2025-06-26 05:00:00,Agent C,Medium,General,Resolved,1.8,1.0,Email
+80313,2025-07-31 08:00:00,Agent E,Urgent,Technical,In Progress,,,Phone
+80314,2025-08-19 23:00:00,Agent G,Medium,Technical,Closed,43.8,5.0,Phone
+80315,2025-05-20 09:00:00,Agent B,Medium,Technical,Resolved,34.4,3.0,Email
+80316,2025-04-07 21:00:00,Agent I,Low,Account,Open,,,Chat
+80317,2025-06-27 22:00:00,Agent F,Medium,Technical,Resolved,25.1,2.0,Chat
+80318,2025-05-14 02:00:00,Agent K,Medium,Shipping,Closed,7.7,1.0,Phone
+80319,2025-06-12 16:00:00,Agent D,Low,Technical,Closed,61.3,3.0,Phone
+80320,2025-07-06 18:00:00,Agent A,High,Technical,Resolved,20.4,2.0,Email
+80321,2025-06-30 03:00:00,Agent D,Medium,Account,Closed,43.6,1.0,Email
+80322,2025-03-23 23:00:00,Agent L,Medium,Billing,Closed,6.1,4.0,Email
+80323,2025-07-09 17:00:00,Agent D,Low,Account,Closed,18.9,1.0,Social Media
+80324,2025-05-25 18:00:00,Agent I,Medium,Technical,Closed,19.8,2.0,Social Media
+80325,2025-08-15 11:00:00,Agent K,Low,Technical,Resolved,17.4,5.0,Phone
+80326,2025-06-19 11:00:00,Agent D,Low,Account,Closed,48.8,1.0,Email
+80327,2025-08-07 06:00:00,Agent H,Medium,Shipping,Resolved,34.7,2.0,Chat
+80328,2025-08-25 13:00:00,Agent C,Low,Shipping,Closed,20.5,2.0,Email
+80329,2025-08-28 20:00:00,Agent E,Low,Technical,In Progress,,,Email
+80330,2025-07-07 09:00:00,Agent D,Medium,Technical,Closed,37.2,2.0,Email
+80331,2025-06-06 10:00:00,Agent I,Low,Account,Closed,37.5,5.0,Phone
+80332,2025-02-25 19:00:00,Agent K,Urgent,Account,Resolved,3.7,1.0,Email
+80333,2025-04-23 02:00:00,Agent D,High,Account,Closed,2.6,5.0,Chat
+80334,2025-05-11 19:00:00,Agent D,Medium,Account,Resolved,26.0,3.0,Social Media
+80335,2025-07-14 21:00:00,Agent J,Urgent,Shipping,In Progress,,,Chat
+80336,2025-06-04 15:00:00,Agent F,High,Billing,In Progress,,,Email
+80337,2025-05-04 05:00:00,Agent G,Low,Account,Closed,55.3,1.0,Social Media
+80338,2025-03-03 18:00:00,Agent I,High,Billing,Resolved,13.2,2.0,Chat
+80339,2025-07-01 07:00:00,Agent B,Low,Technical,Resolved,42.9,2.0,Chat
+80340,2025-05-02 17:00:00,Agent K,Medium,Account,Closed,33.4,4.0,Chat
+80341,2025-02-08 14:00:00,Agent E,Medium,Technical,Resolved,42.0,2.0,Phone
+80342,2025-04-01 15:00:00,Agent H,Low,Technical,Resolved,46.2,4.0,Chat
+80343,2025-08-04 16:00:00,Agent F,Low,General,Closed,54.1,2.0,Chat
+80344,2025-02-25 22:00:00,Agent J,Urgent,Shipping,Closed,3.7,2.0,Chat
+80345,2025-04-27 06:00:00,Agent H,Low,Technical,Closed,35.6,2.0,Email
+80346,2025-05-19 12:00:00,Agent C,Low,General,Resolved,58.0,2.0,Phone
+80347,2025-02-18 14:00:00,Agent C,Low,Technical,Closed,37.3,5.0,Email
+80348,2025-03-07 18:00:00,Agent K,Medium,Shipping,In Progress,,,Email
+80349,2025-08-17 10:00:00,Agent G,High,Billing,Resolved,12.1,2.0,Email
+80350,2025-06-05 00:00:00,Agent D,High,Technical,Open,,,Email
+80351,2025-03-17 04:00:00,Agent B,Medium,Technical,Resolved,26.1,4.0,Chat
+80352,2025-03-08 15:00:00,Agent B,Low,Billing,Closed,38.2,1.0,Chat
+80353,2025-05-01 09:00:00,Agent L,Low,Technical,Closed,16.4,5.0,Email
+80354,2025-07-02 22:00:00,Agent L,Medium,Billing,Resolved,34.6,1.0,Email
+80355,2025-07-04 09:00:00,Agent E,High,Account,Open,,,Phone
+80356,2025-03-14 00:00:00,Agent C,High,Billing,Closed,16.1,3.0,Social Media
+80357,2025-07-03 09:00:00,Agent F,Medium,Billing,Closed,23.6,4.0,Chat
+80358,2025-08-08 05:00:00,Agent B,Medium,General,Resolved,52.7,1.0,Email
+80359,2025-03-20 12:00:00,Agent G,Medium,Account,In Progress,,,Email
+80360,2025-02-06 12:00:00,Agent H,Medium,General,Resolved,19.5,1.0,Email
+80361,2025-08-21 08:00:00,Agent L,Medium,Technical,Resolved,18.1,4.0,Email
+80362,2025-05-21 14:00:00,Agent D,Medium,Billing,Resolved,9.2,1.0,Social Media
+80363,2025-07-14 01:00:00,Agent C,Medium,Account,Resolved,48.4,3.0,Phone
+80364,2025-04-09 05:00:00,Agent B,Urgent,Account,Closed,6.2,4.0,Email
+80365,2025-04-04 19:00:00,Agent E,Medium,Billing,Resolved,37.2,2.0,Social Media
+80366,2025-03-20 06:00:00,Agent H,Low,Shipping,Resolved,30.8,4.0,Chat
+80367,2025-03-18 13:00:00,Agent A,Low,Account,Open,,,Email
+80368,2025-05-11 00:00:00,Agent J,Medium,Shipping,Closed,25.8,4.0,Chat
+80369,2025-02-23 05:00:00,Agent F,Medium,Technical,Resolved,26.8,2.0,Email
+80370,2025-07-27 19:00:00,Agent J,Medium,Account,Resolved,47.2,4.0,Phone
+80371,2025-05-19 08:00:00,Agent F,High,Technical,Open,,,Email
+80372,2025-08-12 04:00:00,Agent B,Low,General,Closed,90.3,2.0,Chat
+80373,2025-05-17 11:00:00,Agent A,Medium,Technical,Closed,33.0,4.0,Email
+80374,2025-04-05 16:00:00,Agent G,High,Billing,Open,,,Social Media
+80375,2025-05-20 03:00:00,Agent G,Medium,Billing,In Progress,,,Chat
+80376,2025-03-05 09:00:00,Agent J,Medium,Account,In Progress,,,Chat
+80377,2025-07-24 01:00:00,Agent K,Low,General,Closed,42.7,4.0,Email
+80378,2025-07-02 05:00:00,Agent B,Medium,General,Closed,43.7,5.0,Social Media
+80379,2025-03-03 21:00:00,Agent D,High,Account,Resolved,14.9,2.0,Chat
+80380,2025-06-03 05:00:00,Agent C,High,General,Resolved,12.1,4.0,Email
+80381,2025-05-24 23:00:00,Agent B,Medium,Shipping,Closed,18.1,1.0,Phone
+80382,2025-03-15 05:00:00,Agent A,Low,Technical,Closed,52.4,2.0,Email
+80383,2025-02-26 15:00:00,Agent A,Medium,Account,In Progress,,,Email
+80384,2025-07-10 15:00:00,Agent G,High,Billing,In Progress,,,Chat
+80385,2025-03-28 10:00:00,Agent B,Low,Technical,Resolved,51.2,5.0,Email
+80386,2025-05-20 23:00:00,Agent C,High,Technical,Closed,8.2,3.0,Chat
+80387,2025-03-25 00:00:00,Agent B,Low,Billing,Closed,64.6,2.0,Email
+80388,2025-06-18 05:00:00,Agent I,Low,General,Closed,0.5,1.0,Email
+80389,2025-02-11 06:00:00,Agent H,Low,General,Closed,55.4,3.0,Email
+80390,2025-04-17 11:00:00,Agent L,Low,Technical,Resolved,97.4,3.0,Email
+80391,2025-05-26 21:00:00,Agent B,High,Account,Resolved,4.8,3.0,Social Media
+80392,2025-05-04 05:00:00,Agent C,Medium,Technical,Open,,,Chat
+80393,2025-06-09 14:00:00,Agent F,Low,Billing,Closed,47.8,2.0,Chat
+80394,2025-03-10 20:00:00,Agent H,Medium,Technical,Resolved,24.4,1.0,Email
+80395,2025-05-04 18:00:00,Agent B,Medium,Technical,Resolved,42.4,2.0,Phone
+80396,2025-07-09 20:00:00,Agent C,Low,Technical,Open,,,Email
+80397,2025-04-12 01:00:00,Agent F,Low,Billing,Closed,50.9,1.0,Email
+80398,2025-03-05 23:00:00,Agent A,Medium,Billing,Closed,39.6,4.0,Chat
+80399,2025-07-29 00:00:00,Agent E,Low,Billing,Closed,48.3,1.0,Chat
+80400,2025-07-14 10:00:00,Agent J,High,General,In Progress,,,Phone
+80401,2025-06-23 21:00:00,Agent G,Low,Billing,Closed,50.9,5.0,Phone
+80402,2025-07-18 13:00:00,Agent F,High,Technical,Closed,12.9,2.0,Phone
+80403,2025-07-14 13:00:00,Agent F,High,Technical,Closed,3.8,1.0,Email
+80404,2025-07-07 18:00:00,Agent L,Low,Technical,Closed,37.6,3.0,Email
+80405,2025-05-18 23:00:00,Agent G,Low,Technical,Closed,70.0,2.0,Email
+80406,2025-02-05 01:00:00,Agent G,Urgent,Billing,Closed,1.9,5.0,Phone
+80407,2025-06-06 09:00:00,Agent L,Medium,Account,Resolved,4.1,5.0,Social Media
+80408,2025-03-30 08:00:00,Agent B,Medium,Account,Resolved,30.4,4.0,Social Media
+80409,2025-07-13 09:00:00,Agent B,Low,Account,Resolved,74.3,4.0,Email
+80410,2025-05-10 08:00:00,Agent F,Low,Account,Closed,48.8,4.0,Phone
+80411,2025-08-10 02:00:00,Agent D,Medium,Technical,Closed,26.0,4.0,Chat
+80412,2025-06-06 01:00:00,Agent C,High,Technical,Open,,,Phone
+80413,2025-05-27 14:00:00,Agent B,Low,Technical,In Progress,,,Chat
+80414,2025-08-13 00:00:00,Agent K,High,Technical,Closed,15.2,2.0,Email
+80415,2025-05-11 18:00:00,Agent H,Medium,Billing,Closed,8.6,1.0,Email
+80416,2025-04-20 21:00:00,Agent I,Low,Technical,Closed,69.8,4.0,Social Media
+80417,2025-04-20 00:00:00,Agent B,Low,Account,Resolved,62.7,4.0,Chat
+80418,2025-08-03 18:00:00,Agent E,Low,Billing,Closed,69.7,5.0,Email
+80419,2025-07-09 19:00:00,Agent H,Medium,Billing,Closed,37.0,2.0,Email
+80420,2025-03-07 07:00:00,Agent G,Medium,Account,Resolved,37.8,3.0,Email
+80421,2025-05-15 10:00:00,Agent I,Medium,Technical,In Progress,,,Social Media
+80422,2025-04-19 23:00:00,Agent I,Low,Shipping,Closed,64.7,2.0,Email
+80423,2025-06-16 19:00:00,Agent E,Medium,General,Open,,,Email
+80424,2025-02-11 23:00:00,Agent J,Medium,General,Resolved,12.0,3.0,Phone
+80425,2025-06-30 23:00:00,Agent D,Medium,Technical,Closed,21.2,4.0,Chat
+80426,2025-07-06 22:00:00,Agent A,Medium,Technical,Closed,28.4,3.0,Email
+80427,2025-03-20 13:00:00,Agent K,Low,Account,Resolved,55.5,2.0,Email
+80428,2025-03-04 15:00:00,Agent A,Medium,Account,Closed,33.9,5.0,Email
+80429,2025-06-12 18:00:00,Agent D,Medium,Account,In Progress,,,Email
+80430,2025-03-26 23:00:00,Agent B,Medium,Technical,Closed,43.8,4.0,Email
+80431,2025-08-17 17:00:00,Agent C,Low,Billing,In Progress,,,Email
+80432,2025-07-13 19:00:00,Agent E,Medium,Billing,Closed,32.9,2.0,Phone
+80433,2025-08-20 13:00:00,Agent B,Medium,Billing,Closed,19.8,5.0,Phone
+80434,2025-05-24 06:00:00,Agent F,Low,Billing,In Progress,,,Phone
+80435,2025-08-17 01:00:00,Agent L,High,General,In Progress,,,Email
+80436,2025-02-03 22:00:00,Agent B,High,Billing,Closed,0.5,3.0,Email
+80437,2025-04-02 21:00:00,Agent L,Low,Account,Open,,,Social Media
+80438,2025-02-01 11:00:00,Agent E,Medium,General,In Progress,,,Phone
+80439,2025-06-23 06:00:00,Agent H,Medium,Technical,Resolved,22.9,5.0,Chat
+80440,2025-05-19 05:00:00,Agent F,Urgent,Technical,Closed,7.1,3.0,Email
+80441,2025-04-02 09:00:00,Agent D,Low,Account,Resolved,41.3,2.0,Email
+80442,2025-04-06 00:00:00,Agent B,Low,Technical,Resolved,50.5,5.0,Chat
+80443,2025-06-16 04:00:00,Agent H,Medium,Technical,Closed,24.2,4.0,Chat
+80444,2025-03-10 20:00:00,Agent K,Low,Shipping,Resolved,79.7,4.0,Email
+80445,2025-05-20 01:00:00,Agent G,Medium,Shipping,Resolved,28.7,4.0,Social Media
+80446,2025-06-09 20:00:00,Agent H,Medium,Shipping,Resolved,31.8,1.0,Chat
+80447,2025-03-23 09:00:00,Agent H,Low,General,Resolved,71.1,1.0,Chat
+80448,2025-03-20 23:00:00,Agent E,Medium,Technical,Resolved,37.0,4.0,Email
+80449,2025-04-16 09:00:00,Agent B,High,Shipping,Closed,11.7,1.0,Phone
+80450,2025-06-05 08:00:00,Agent G,High,Account,Open,,,Phone
+80451,2025-03-26 10:00:00,Agent K,Medium,Account,Closed,60.5,1.0,Email
+80452,2025-04-21 15:00:00,Agent D,Low,Shipping,In Progress,,,Chat
+80453,2025-05-26 02:00:00,Agent K,Low,Shipping,Resolved,50.2,4.0,Chat
+80454,2025-03-12 05:00:00,Agent K,High,General,In Progress,,,Phone
+80455,2025-05-31 11:00:00,Agent C,High,Technical,Resolved,18.3,4.0,Email
+80456,2025-03-02 00:00:00,Agent G,Medium,Account,Closed,22.8,4.0,Phone
+80457,2025-03-02 22:00:00,Agent I,High,Technical,Resolved,10.7,1.0,Chat
+80458,2025-03-22 17:00:00,Agent F,Low,Account,In Progress,,,Email
+80459,2025-04-02 04:00:00,Agent I,Medium,Shipping,In Progress,,,Email
+80460,2025-02-07 06:00:00,Agent K,Low,Shipping,Closed,38.1,1.0,Email
+80461,2025-08-21 22:00:00,Agent H,Low,Technical,Resolved,46.9,5.0,Email
+80462,2025-04-06 16:00:00,Agent K,Medium,Technical,Closed,51.2,1.0,Chat
+80463,2025-07-19 23:00:00,Agent J,Medium,Technical,Resolved,36.4,3.0,Phone
+80464,2025-08-09 09:00:00,Agent J,Urgent,Billing,In Progress,,,Email
+80465,2025-07-19 03:00:00,Agent K,Low,Technical,Closed,34.0,4.0,Social Media
+80466,2025-07-25 14:00:00,Agent C,High,General,Resolved,18.6,1.0,Email
+80467,2025-02-22 00:00:00,Agent A,High,Technical,Open,,,Chat
+80468,2025-04-20 02:00:00,Agent B,Medium,General,Closed,30.3,3.0,Social Media
+80469,2025-07-07 16:00:00,Agent C,Urgent,Technical,In Progress,,,Phone
+80470,2025-06-01 22:00:00,Agent I,Medium,Shipping,Resolved,43.5,4.0,Chat
+80471,2025-02-02 04:00:00,Agent G,Medium,Account,Resolved,18.1,4.0,Phone
+80472,2025-05-31 03:00:00,Agent F,Low,Account,Resolved,55.5,1.0,Email
+80473,2025-07-19 22:00:00,Agent A,Low,Account,Closed,91.6,5.0,Email
+80474,2025-07-25 00:00:00,Agent I,High,Account,Open,,,Chat
+80475,2025-04-22 14:00:00,Agent E,Medium,General,Closed,20.7,5.0,Email
+80476,2025-03-22 14:00:00,Agent J,Low,Account,Closed,55.9,5.0,Email
+80477,2025-04-07 00:00:00,Agent B,Low,Billing,Closed,39.0,1.0,Email
+80478,2025-04-04 05:00:00,Agent D,Medium,Technical,Closed,13.3,3.0,Social Media
+80479,2025-04-14 18:00:00,Agent A,High,Account,Closed,15.4,3.0,Phone
+80480,2025-04-05 08:00:00,Agent D,Low,Technical,Closed,69.5,3.0,Phone
+80481,2025-05-08 00:00:00,Agent L,High,Account,Resolved,10.5,2.0,Phone
+80482,2025-02-09 13:00:00,Agent F,Medium,Account,Resolved,25.5,3.0,Email
+80483,2025-03-30 19:00:00,Agent F,High,Technical,Closed,7.4,3.0,Email
+80484,2025-04-08 02:00:00,Agent D,Low,Shipping,Resolved,45.1,1.0,Chat
+80485,2025-03-05 04:00:00,Agent D,Medium,Shipping,Closed,23.3,2.0,Chat
+80486,2025-08-04 08:00:00,Agent I,Low,Account,Open,,,Email
+80487,2025-06-22 20:00:00,Agent L,Medium,Account,Closed,52.7,5.0,Chat
+80488,2025-08-11 12:00:00,Agent I,High,General,In Progress,,,Chat
+80489,2025-05-29 22:00:00,Agent I,Medium,Account,Closed,36.9,2.0,Email
+80490,2025-02-24 00:00:00,Agent F,Low,General,In Progress,,,Email
+80491,2025-08-09 23:00:00,Agent B,High,Billing,In Progress,,,Chat
+80492,2025-05-08 04:00:00,Agent I,Low,Account,Closed,40.1,2.0,Chat
+80493,2025-06-24 17:00:00,Agent J,Medium,Account,Closed,33.3,5.0,Social Media
+80494,2025-04-22 01:00:00,Agent G,Urgent,Technical,Closed,3.6,1.0,Chat
+80495,2025-05-15 19:00:00,Agent B,Medium,Technical,Closed,35.3,1.0,Phone
+80496,2025-05-14 18:00:00,Agent I,High,Account,Resolved,13.6,5.0,Phone
+80497,2025-04-01 18:00:00,Agent L,Medium,Technical,Closed,25.4,3.0,Email
+80498,2025-05-28 11:00:00,Agent C,High,General,Resolved,5.6,1.0,Chat
+80499,2025-07-05 02:00:00,Agent B,Medium,Technical,Resolved,31.8,3.0,Chat
+80500,2025-02-05 06:00:00,Agent I,Medium,Billing,Resolved,27.5,4.0,Chat

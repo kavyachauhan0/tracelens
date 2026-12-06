@@ -1,0 +1,32 @@
+# Environments
+.env
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data (generated at runtime — sample_data/ under version control is fine,
+# but anything a *user* uploads, or the SQLite file, or generated plots, is not)
+data/*
+!data/.gitkeep
+*.db
+*.db-journal
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node (frontend has none, but harmless to ignore if you ever add tooling)
+node_modules/
+.test_runs/
+test-results/
+playwright-report/
+.vercel/

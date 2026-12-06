@@ -1,0 +1,601 @@
+order_id,order_date,customer_id,product_category,quantity,unit_price,total_amount,region,payment_method,is_returned
+100001,2025-01-25,5135,Sports,4,146.9,587.6,East,Debit Card,False
+100002,2025-07-31,5149,Electronics,4,263.12,947.23,West,PayPal,False
+100003,2025-06-28,5068,Apparel,5,16.32,81.6,West,Credit Card,False
+100004,2025-04-30,5026,Apparel,5,77.41,348.34,Central,Debit Card,False
+100005,2025-04-29,5059,Sports,4,288.29,922.53,West,Credit Card,False
+100006,2025-08-23,5161,Apparel,2,101.35,202.7,North,Debit Card,True
+100007,2025-01-24,5181,Home & Kitchen,3,131.44,394.32,East,PayPal,False
+100008,2025-07-10,5187,Apparel,3,25.5,68.85,South,Credit Card,False
+100009,2025-02-25,5045,Home & Kitchen,4,74.32,267.55,South,Credit Card,False
+100010,2025-01-26,5121,Electronics,5,293.51,1320.8,Central,Debit Card,False
+100011,2025-05-24,5030,Apparel,2,117.07,234.14,East,Credit Card,False
+100012,2025-09-24,5142,Home & Kitchen,3,221.03,596.78,Central,Debit Card,False
+100013,2025-07-20,5083,Electronics,1,815.41,733.87,South,Debit Card,False
+100014,2025-07-27,5142,Home & Kitchen,4,246.37,985.48,East,PayPal,False
+100015,2025-07-15,5137,Home & Kitchen,3,245.86,663.82,South,Credit Card,False
+100016,2025-08-03,5198,Home & Kitchen,3,238.95,716.85,North,Debit Card,False
+100017,2025-05-21,5097,Home & Kitchen,3,31.88,95.64,North,Gift Card,False
+100018,2025-02-04,5068,Books,2,13.1,26.2,East,Credit Card,False
+100019,2025-08-18,5105,Home & Kitchen,3,86.55,259.65,North,Credit Card,False
+100020,2025-05-03,5032,Beauty,4,52.44,209.76,Central,Credit Card,False
+100021,2025-05-17,5022,Beauty,2,14.15,22.64,North,Credit Card,False
+100022,2025-04-12,5103,Apparel,1,128.41,128.41,North,Debit Card,False
+100023,2025-02-19,5165,Home & Kitchen,2,159.94,319.88,West,PayPal,False
+100024,2025-09-11,5106,Apparel,1,85.93,85.93,North,PayPal,False
+100025,2025-08-02,5156,Sports,2,59.61,95.38,Central,Credit Card,False
+100026,2025-06-25,5035,Books,4,17.37,62.53,West,Credit Card,False
+100027,2025-04-20,5089,Sports,1,58.17,52.35,North,Credit Card,False
+100028,2025-08-13,5122,Apparel,4,129.27,517.08,East,Debit Card,False
+100029,2025-05-29,5069,Apparel,2,91.79,146.86,East,PayPal,False
+100030,2025-05-02,5002,Home & Kitchen,5,187.76,751.04,West,Credit Card,False
+100031,2025-05-03,5014,Books,4,18.95,75.8,West,Debit Card,False
+100032,2025-03-04,5185,Electronics,2,359.28,718.56,West,Credit Card,False
+100033,2025-01-26,5121,Books,3,22.98,68.94,East,Credit Card,False
+100034,2025-06-01,5052,Sports,1,230.88,207.79,South,Credit Card,False
+100035,2025-08-31,5051,Electronics,1,704.22,563.38,East,Gift Card,False
+100036,2025-01-18,5007,Apparel,5,38.95,194.75,Central,Debit Card,True
+100037,2025-08-23,5188,Electronics,5,849.72,4248.6,East,PayPal,False
+100038,2025-08-14,5021,Books,1,12.46,12.46,East,Credit Card,False
+100039,2025-03-17,5151,Electronics,2,810.66,1621.32,South,Credit Card,False
+100040,2025-06-22,5048,Beauty,1,14.43,12.99,West,PayPal,False
+100041,2025-02-15,5067,Electronics,2,267.5,481.5,Central,Credit Card,False
+100042,2025-07-26,5054,Beauty,2,77.1,123.36,North,Gift Card,True
+100043,2025-07-11,5164,Sports,2,63.69,101.9,North,Debit Card,False
+100044,2025-04-07,5006,Apparel,3,67.9,203.7,East,Credit Card,False
+100045,2025-01-19,5070,Sports,1,141.56,113.25,South,Debit Card,True
+100046,2025-09-23,5055,Sports,5,82.63,413.15,East,Gift Card,False
+100047,2025-05-02,5054,Beauty,4,65.66,236.38,North,PayPal,False
+100048,2025-09-01,5038,Home & Kitchen,4,215.06,774.22,South,PayPal,False
+100049,2025-07-05,5182,Apparel,1,132.44,105.95,East,Debit Card,False
+100050,2025-08-01,5075,Electronics,4,331.82,1194.55,East,Credit Card,False
+100051,2025-07-27,5083,Apparel,5,84.32,421.6,East,Debit Card,False
+100052,2025-02-23,5077,Electronics,1,253.63,253.63,West,Credit Card,False
+100053,2025-04-10,5196,Apparel,4,44.27,177.08,East,PayPal,False
+100054,2025-05-08,5067,Apparel,2,32.58,65.16,West,Debit Card,False
+100055,2025-05-16,5068,Apparel,4,141.6,509.76,East,PayPal,False
+100056,2025-01-12,5065,Apparel,3,134.32,402.96,East,PayPal,False
+100057,2025-05-30,5065,Sports,5,235.88,1179.4,East,PayPal,False
+100058,2025-02-12,5017,Sports,1,161.09,128.87,North,Credit Card,False
+100059,2025-07-22,5120,Apparel,2,78.69,157.38,North,Credit Card,False
+100060,2025-07-06,5005,Apparel,2,84.16,168.32,East,Credit Card,True
+100061,2025-09-09,5045,Beauty,2,51.07,102.14,West,PayPal,False
+100062,2025-07-23,5040,Electronics,2,413.72,827.44,East,Credit Card,False
+100063,2025-04-11,5058,Electronics,2,153.31,245.3,North,Credit Card,False
+100064,2025-09-22,5151,Electronics,1,148.07,118.46,East,Debit Card,False
+100065,2025-04-23,5119,Books,4,43.23,172.92,North,Credit Card,False
+100066,2025-03-30,5198,Home & Kitchen,3,128.28,384.84,West,Credit Card,False
+100067,2025-09-05,5070,Sports,5,286.52,1432.6,West,Credit Card,False
+100068,2025-04-12,5185,Books,4,14.05,56.2,East,Credit Card,False
+100069,2025-01-21,5008,Home & Kitchen,1,145.29,145.29,East,Debit Card,False
+100070,2025-05-09,5100,Sports,1,71.82,71.82,South,Credit Card,False
+100071,2025-08-06,5159,Sports,3,84.92,254.76,South,Credit Card,False
+100072,2025-02-21,5106,Home & Kitchen,3,22.06,66.18,West,Gift Card,False
+100073,2025-05-07,5186,Home & Kitchen,2,42.95,85.9,West,Debit Card,False
+100074,2025-02-05,5062,Home & Kitchen,4,230.46,921.84,East,Debit Card,False
+100075,2025-07-07,5006,Electronics,3,316.52,854.6,South,Debit Card,False
+100076,2025-05-10,5154,Electronics,4,562.99,2251.96,North,Debit Card,False
+100077,2025-04-01,5013,Beauty,1,45.06,45.06,North,Credit Card,False
+100078,2025-03-03,5152,Apparel,5,66.06,297.27,North,PayPal,False
+100079,2025-06-04,5146,Home & Kitchen,2,139.99,279.98,South,PayPal,False
+100080,2025-07-02,5168,Books,3,14.93,40.31,Central,Credit Card,True
+100081,2025-09-14,5095,Apparel,3,148.4,400.68,East,Credit Card,False
+100082,2025-04-30,5179,Beauty,5,74.74,373.7,North,Credit Card,False
+100083,2025-02-13,5033,Sports,2,225.59,451.18,North,PayPal,False
+100084,2025-08-16,5086,Apparel,2,75.63,151.26,South,Debit Card,False
+100085,2025-06-21,5024,Home & Kitchen,2,50.93,81.49,West,Debit Card,False
+100086,2025-07-11,5153,Beauty,2,83.34,166.68,South,Credit Card,False
+100087,2025-01-27,5142,Books,1,20.63,20.63,West,Credit Card,False
+100088,2025-03-27,5161,Beauty,1,10.21,8.17,West,PayPal,False
+100089,2025-07-29,5152,Electronics,2,334.47,535.15,North,PayPal,False
+100090,2025-08-16,5061,Sports,3,240.8,722.4,East,Debit Card,False
+100091,2025-04-29,5013,Apparel,2,97.18,194.36,Central,Debit Card,True
+100092,2025-08-08,5185,Electronics,2,685.72,1234.3,South,Debit Card,False
+100093,2025-08-18,5098,Apparel,4,121.11,484.44,North,Debit Card,False
+100094,2025-04-16,5018,Books,2,15.84,31.68,Central,Gift Card,False
+100095,2025-09-03,5185,Electronics,5,834.45,4172.25,Central,PayPal,False
+100096,2025-03-20,5198,Apparel,4,71.32,256.75,East,Credit Card,False
+100097,2025-03-07,5089,Sports,1,196.04,196.04,East,Credit Card,False
+100098,2025-07-06,5154,Home & Kitchen,2,15.54,31.08,North,Credit Card,True
+100099,2025-06-23,5007,Apparel,1,149.07,149.07,West,Credit Card,True
+100100,2025-02-08,5018,Apparel,2,49.33,88.79,South,Credit Card,False
+100101,2025-08-16,5055,Home & Kitchen,2,29.58,59.16,North,Gift Card,False
+100102,2025-02-24,5131,Beauty,1,44.49,44.49,East,Credit Card,False
+100103,2025-08-08,5026,Sports,1,49.16,49.16,Central,Gift Card,False
+100104,2025-01-03,5006,Electronics,3,171.0,410.4,West,Debit Card,False
+100105,2025-08-06,5133,Beauty,4,59.11,189.15,North,PayPal,True
+100106,2025-08-03,5154,Sports,2,125.16,250.32,North,PayPal,False
+100107,2025-08-02,5147,Home & Kitchen,5,231.64,1158.2,Central,Credit Card,False
+100108,2025-07-01,5159,Sports,2,103.92,187.06,Central,PayPal,False
+100109,2025-05-09,5160,Electronics,5,664.51,3322.55,East,Credit Card,False
+100110,2025-07-12,5120,Beauty,2,44.73,71.57,East,Gift Card,False
+100111,2025-03-17,5103,Books,3,32.42,97.26,South,Credit Card,False
+100112,2025-08-02,5171,Books,4,30.19,96.61,South,Credit Card,False
+100113,2025-06-01,5069,Electronics,1,446.59,357.27,North,Debit Card,False
+100114,2025-05-06,5019,Sports,5,285.62,1428.1,North,PayPal,False
+100115,2025-05-19,5150,Electronics,2,334.73,602.51,North,PayPal,False
+100116,2025-06-05,5055,Home & Kitchen,3,56.65,169.95,West,PayPal,False
+100117,2025-01-11,5195,Electronics,4,623.16,2492.64,North,Credit Card,False
+100118,2025-02-08,5082,Sports,4,255.65,1022.6,North,PayPal,False
+100119,2025-03-09,5170,Electronics,1,74.62,67.16,East,Credit Card,False
+100120,2025-02-01,5008,Beauty,5,43.77,218.85,North,Credit Card,False
+100121,2025-05-01,5131,Books,4,41.02,147.67,North,Credit Card,False
+100122,2025-07-02,5089,Electronics,5,684.67,3423.35,East,Credit Card,False
+100123,2025-06-28,5092,Electronics,3,892.95,2410.97,South,Credit Card,False
+100124,2025-05-09,5053,Electronics,4,497.02,1590.46,East,PayPal,False
+100125,2025-08-22,5194,Apparel,3,102.4,307.2,Central,Credit Card,False
+100126,2025-06-04,5078,Sports,5,99.11,396.44,North,Credit Card,False
+100127,2025-01-22,5170,Electronics,5,854.88,4274.4,Central,PayPal,False
+100128,2025-07-28,5085,Sports,5,117.5,587.5,Central,Credit Card,False
+100129,2025-06-06,5009,Electronics,3,675.12,2025.36,West,PayPal,False
+100130,2025-06-23,5175,Sports,4,128.1,461.16,East,Gift Card,False
+100131,2025-06-04,5037,Beauty,2,53.19,95.74,East,Credit Card,False
+100132,2025-06-01,5054,Sports,3,219.3,526.32,East,Debit Card,False
+100133,2025-01-25,5172,Books,4,26.83,107.32,East,Credit Card,False
+100134,2025-06-02,5178,Sports,1,273.24,218.59,North,Credit Card,False
+100135,2025-08-06,5183,Electronics,4,400.6,1602.4,Central,Debit Card,False
+100136,2025-03-24,5085,Electronics,1,596.48,596.48,East,Debit Card,False
+100137,2025-06-14,5151,Electronics,3,334.43,1003.29,West,Debit Card,False
+100138,2025-01-09,5065,Apparel,3,67.14,201.42,South,Credit Card,False
+100139,2025-04-05,5148,Books,3,24.28,65.56,North,Debit Card,False
+100140,2025-04-30,5100,Apparel,3,27.61,66.26,East,Credit Card,False
+100141,2025-09-26,5010,Sports,3,38.42,115.26,East,Credit Card,False
+100142,2025-02-28,5083,Electronics,3,614.04,1842.12,South,Credit Card,False
+100143,2025-03-17,5093,Books,3,32.25,77.4,South,Gift Card,False
+100144,2025-04-22,5051,Electronics,3,610.1,1830.3,North,Credit Card,False
+100145,2025-09-28,5074,Home & Kitchen,4,19.65,78.6,East,Debit Card,False
+100146,2025-08-21,5100,Books,3,20.08,48.19,South,PayPal,False
+100147,2025-01-10,5009,Beauty,4,22.62,90.48,Central,Debit Card,False
+100148,2025-03-05,5030,Apparel,5,118.94,475.76,North,Debit Card,False
+100149,2025-08-13,5153,Electronics,5,780.14,3120.56,South,Debit Card,False
+100150,2025-01-16,5070,Apparel,1,44.54,35.63,South,Credit Card,False
+100151,2025-08-22,5121,Electronics,4,614.35,2457.4,East,Credit Card,False
+100152,2025-03-18,5113,Sports,2,49.26,88.67,South,PayPal,False
+100153,2025-09-08,5110,Books,1,18.18,14.54,East,Credit Card,False
+100154,2025-03-22,5082,Electronics,4,159.24,636.96,Central,Credit Card,False
+100155,2025-04-29,5096,Electronics,1,283.83,283.83,South,Credit Card,False
+100156,2025-06-30,5164,Electronics,5,620.27,3101.35,East,Credit Card,False
+100157,2025-02-04,5193,Beauty,4,82.47,296.89,North,Credit Card,False
+100158,2025-06-02,5051,Apparel,5,38.35,191.75,North,Credit Card,False
+100159,2025-05-18,5133,Sports,4,168.12,672.48,South,Debit Card,False
+100160,2025-08-03,5193,Apparel,5,108.19,540.95,North,Credit Card,False
+100161,2025-09-29,5001,Apparel,1,143.41,143.41,East,Gift Card,False
+100162,2025-07-01,5156,Electronics,5,564.65,2823.25,East,Gift Card,False
+100163,2025-04-22,5099,Beauty,1,27.43,27.43,West,Credit Card,False
+100164,2025-04-21,5193,Home & Kitchen,2,161.99,291.58,East,Debit Card,False
+100165,2025-04-25,5115,Apparel,1,54.87,54.87,East,PayPal,True
+100166,2025-08-11,5167,Books,3,44.12,132.36,South,PayPal,False
+100167,2025-03-29,5033,Books,4,22.79,82.04,North,Credit Card,False
+100168,2025-02-15,5028,Beauty,2,63.58,114.44,North,Credit Card,False
+100169,2025-04-02,5185,Electronics,5,59.98,239.92,East,Credit Card,False
+100170,2025-01-07,5105,Apparel,4,66.01,264.04,Central,PayPal,False
+100171,2025-01-29,5111,Home & Kitchen,4,220.65,882.6,North,Gift Card,False
+100172,2025-01-25,5033,Apparel,5,95.43,477.15,East,PayPal,False
+100173,2025-07-30,5045,Electronics,3,421.79,1265.37,West,Debit Card,False
+100174,2025-07-17,5163,Electronics,2,844.91,1689.82,West,Gift Card,False
+100175,2025-07-10,5060,Home & Kitchen,5,215.69,1078.45,East,PayPal,False
+100176,2025-05-07,5116,Home & Kitchen,3,90.72,272.16,East,Credit Card,False
+100177,2025-07-15,5063,Apparel,4,86.24,344.96,East,Debit Card,False
+100178,2025-02-14,5052,Apparel,2,78.58,125.73,West,Credit Card,True
+100179,2025-09-03,5033,Apparel,2,98.51,157.62,North,Credit Card,False
+100180,2025-05-17,5185,Home & Kitchen,1,93.52,93.52,Central,PayPal,False
+100181,2025-09-14,5188,Home & Kitchen,2,72.39,144.78,North,Gift Card,False
+100182,2025-02-11,5023,Electronics,1,824.9,824.9,West,Credit Card,False
+100183,2025-05-16,5070,Apparel,4,139.34,557.36,North,PayPal,False
+100184,2025-07-10,5112,Home & Kitchen,1,213.18,191.86,North,Credit Card,False
+100185,2025-05-16,5076,Electronics,4,881.26,2820.03,North,Credit Card,False
+100186,2025-05-02,5144,Home & Kitchen,5,190.07,950.35,South,Credit Card,False
+100187,2025-02-15,5052,Apparel,4,117.05,468.2,South,Debit Card,False
+100188,2025-04-15,5011,Electronics,3,695.83,2087.49,North,Debit Card,False
+100189,2025-03-07,5067,Apparel,1,77.29,61.83,South,Credit Card,False
+100190,2025-03-24,5119,Apparel,5,73.9,369.5,South,Credit Card,False
+100191,2025-07-06,5036,Books,1,16.89,16.89,West,Credit Card,False
+100192,2025-06-22,5163,Books,4,31.86,127.44,Central,Credit Card,False
+100193,2025-06-15,5002,Books,4,18.7,74.8,East,PayPal,True
+100194,2025-04-09,5013,Home & Kitchen,1,75.58,68.02,North,PayPal,False
+100195,2025-09-19,5101,Sports,4,180.76,578.43,South,PayPal,False
+100196,2025-01-24,5102,Apparel,1,67.4,67.4,Central,Credit Card,False
+100197,2025-04-04,5058,Apparel,2,40.64,73.15,North,PayPal,False
+100198,2025-02-02,5051,Apparel,5,124.25,621.25,South,Credit Card,False
+100199,2025-04-03,5013,Home & Kitchen,5,217.23,1086.15,Central,Credit Card,False
+100200,2025-09-20,5132,Apparel,2,33.48,66.96,Central,Gift Card,False
+100201,2025-04-10,5075,Books,5,8.28,33.12,South,Debit Card,True
+100202,2025-09-06,5023,Sports,5,108.81,544.05,East,Gift Card,False
+100203,2025-05-16,5079,Beauty,4,72.99,233.57,South,Debit Card,False
+100204,2025-07-11,5187,Apparel,1,127.48,127.48,West,PayPal,False
+100205,2025-05-05,5052,Apparel,2,29.37,58.74,North,Gift Card,True
+100206,2025-03-14,5178,Sports,4,235.01,752.03,North,Credit Card,False
+100207,2025-07-28,5051,Home & Kitchen,5,42.19,210.95,East,Credit Card,False
+100208,2025-09-22,5037,Sports,5,124.34,621.7,North,Credit Card,False
+100209,2025-03-13,5052,Apparel,3,149.81,449.43,East,Credit Card,False
+100210,2025-08-01,5064,Electronics,2,205.63,370.13,South,Credit Card,False
+100211,2025-03-13,5024,Electronics,5,172.41,862.05,Central,Credit Card,False
+100212,2025-07-15,5117,Sports,2,133.77,267.54,West,Debit Card,False
+100213,2025-08-04,5066,Electronics,2,572.91,1031.24,South,Debit Card,False
+100214,2025-05-03,5143,Home & Kitchen,5,234.23,1171.15,West,PayPal,True
+100215,2025-07-21,5098,Home & Kitchen,3,245.49,736.47,North,Credit Card,False
+100216,2025-03-16,5088,Electronics,2,99.89,199.78,South,Debit Card,False
+100217,2025-01-22,5094,Home & Kitchen,1,47.43,47.43,North,Credit Card,False
+100218,2025-01-27,5031,Books,3,37.26,89.42,West,Credit Card,False
+100219,2025-05-03,5142,Electronics,5,272.74,1227.33,West,Credit Card,False
+100220,2025-09-04,5020,Sports,3,266.84,640.42,Central,Credit Card,False
+100221,2025-02-04,5144,Sports,4,203.07,812.28,West,Credit Card,False
+100222,2025-05-05,5199,Home & Kitchen,2,41.28,82.56,Central,Debit Card,False
+100223,2025-07-12,5152,Electronics,4,755.98,3023.92,North,Debit Card,False
+100224,2025-02-25,5091,Apparel,4,34.69,138.76,Central,PayPal,True
+100225,2025-07-17,5062,Electronics,4,404.21,1616.84,East,Credit Card,False
+100226,2025-03-25,5174,Home & Kitchen,4,144.76,463.23,South,Debit Card,False
+100227,2025-08-09,5051,Beauty,3,48.06,144.18,East,PayPal,False
+100228,2025-06-08,5096,Beauty,2,63.64,127.28,South,Credit Card,False
+100229,2025-05-30,5154,Sports,4,199.97,719.89,South,PayPal,False
+100230,2025-02-18,5184,Home & Kitchen,5,248.13,1240.65,North,PayPal,False
+100231,2025-05-07,5184,Books,5,44.98,179.92,North,Credit Card,False
+100232,2025-08-22,5017,Books,2,27.11,54.22,South,Credit Card,False
+100233,2025-01-06,5179,Home & Kitchen,4,37.37,119.58,Central,PayPal,False
+100234,2025-07-27,5022,Books,1,34.93,31.44,East,Credit Card,False
+100235,2025-05-15,5116,Electronics,3,879.93,2639.79,East,Credit Card,False
+100236,2025-07-16,5185,Electronics,3,313.76,847.15,South,Credit Card,False
+100237,2025-07-01,5130,Apparel,2,74.57,149.14,South,Gift Card,False
+100238,2025-04-28,5189,Electronics,5,405.31,2026.55,North,Credit Card,True
+100239,2025-03-26,5068,Electronics,5,84.22,336.88,West,Credit Card,False
+100240,2025-06-21,5062,Sports,1,205.61,164.49,North,Credit Card,False
+100241,2025-02-08,5065,Beauty,2,35.68,57.09,West,Debit Card,False
+100242,2025-06-09,5071,Apparel,2,120.24,240.48,West,PayPal,False
+100243,2025-01-26,5136,Sports,5,251.65,1258.25,East,Debit Card,False
+100244,2025-06-27,5090,Beauty,3,74.98,224.94,West,Credit Card,False
+100245,2025-06-21,5147,Electronics,4,398.33,1274.66,South,Credit Card,False
+100246,2025-01-24,5083,Apparel,5,55.02,275.1,Central,PayPal,False
+100247,2025-07-26,5061,Home & Kitchen,4,190.97,687.49,West,Credit Card,False
+100248,2025-04-24,5038,Electronics,1,729.19,729.19,West,Debit Card,False
+100249,2025-08-03,5110,Books,1,26.18,23.56,East,Debit Card,False
+100250,2025-01-12,5179,Apparel,2,135.02,270.04,West,PayPal,False
+100251,2025-02-18,5171,Apparel,2,30.15,54.27,Central,Gift Card,False
+100252,2025-05-15,5050,Electronics,4,796.0,3184.0,South,PayPal,False
+100253,2025-02-21,5095,Electronics,1,122.64,122.64,West,Credit Card,False
+100254,2025-04-01,5141,Beauty,2,18.9,37.8,West,PayPal,False
+100255,2025-06-30,5122,Electronics,2,499.1,998.2,South,Credit Card,False
+100256,2025-02-09,5013,Electronics,1,98.07,88.26,Central,Debit Card,False
+100257,2025-07-05,5118,Home & Kitchen,1,27.41,27.41,South,Credit Card,False
+100258,2025-01-29,5007,Apparel,1,10.07,10.07,East,Credit Card,False
+100259,2025-02-17,5023,Apparel,3,71.08,213.24,North,PayPal,False
+100260,2025-06-10,5130,Apparel,3,118.45,355.35,North,Credit Card,False
+100261,2025-08-05,5020,Electronics,3,69.96,209.88,West,Credit Card,False
+100262,2025-02-16,5067,Home & Kitchen,3,168.28,454.36,South,PayPal,True
+100263,2025-03-23,5117,Sports,4,249.06,996.24,South,Credit Card,False
+100264,2025-09-10,5131,Apparel,5,33.52,150.84,North,PayPal,False
+100265,2025-09-28,5089,Books,3,13.43,36.26,South,Credit Card,False
+100266,2025-06-08,5018,Books,4,39.85,143.46,West,Credit Card,False
+100267,2025-05-03,5159,Sports,4,249.06,996.24,Central,Credit Card,False
+100268,2025-04-05,5189,Electronics,4,503.49,1611.17,North,Debit Card,False
+100269,2025-06-17,5177,Home & Kitchen,1,207.51,207.51,East,Gift Card,False
+100270,2025-06-11,5149,Apparel,5,22.99,103.46,South,Credit Card,False
+100271,2025-03-22,5080,Home & Kitchen,1,107.7,107.7,East,Gift Card,False
+100272,2025-01-07,5175,Sports,3,224.49,673.47,South,PayPal,False
+100273,2025-02-11,5097,Apparel,4,46.04,147.33,South,PayPal,False
+100274,2025-09-19,5027,Sports,3,228.67,686.01,South,Debit Card,False
+100275,2025-04-25,5170,Sports,2,157.2,282.96,East,Debit Card,False
+100276,2025-05-12,5064,Apparel,5,115.04,517.68,East,Debit Card,False
+100277,2025-05-08,5187,Beauty,1,45.03,40.53,South,PayPal,True
+100278,2025-08-02,5073,Apparel,2,61.51,123.02,West,PayPal,False
+100279,2025-01-18,5173,Sports,5,75.13,375.65,West,Credit Card,True
+100280,2025-01-23,5107,Home & Kitchen,4,63.97,255.88,South,Credit Card,False
+100281,2025-03-17,5093,Apparel,1,115.21,92.17,West,PayPal,False
+100282,2025-05-13,5059,Apparel,4,26.65,106.6,West,Credit Card,False
+100283,2025-07-03,5167,Electronics,5,113.94,569.7,North,Credit Card,False
+100284,2025-05-14,5012,Home & Kitchen,1,56.43,56.43,East,Credit Card,False
+100285,2025-05-01,5093,Beauty,3,20.73,62.19,South,Credit Card,False
+100286,2025-09-14,5073,Apparel,3,125.24,375.72,West,PayPal,True
+100287,2025-02-13,5108,Electronics,1,382.72,382.72,North,PayPal,False
+100288,2025-06-06,5050,Home & Kitchen,2,247.74,495.48,East,Credit Card,False
+100289,2025-05-29,5132,Electronics,1,158.0,158.0,North,Credit Card,False
+100290,2025-05-10,5077,Electronics,1,602.04,481.63,East,Credit Card,False
+100291,2025-08-09,5037,Beauty,3,43.69,131.07,Central,Credit Card,False
+100292,2025-03-14,5039,Apparel,3,65.01,156.02,South,Debit Card,False
+100293,2025-09-18,5139,Home & Kitchen,2,220.64,441.28,West,PayPal,False
+100294,2025-04-01,5052,Apparel,2,146.58,293.16,Central,PayPal,False
+100295,2025-05-29,5061,Electronics,1,790.66,711.59,West,PayPal,False
+100296,2025-05-23,5125,Home & Kitchen,4,60.19,192.61,North,Gift Card,False
+100297,2025-08-20,5065,Books,2,16.17,32.34,West,Debit Card,False
+100298,2025-04-30,5077,Apparel,5,101.85,509.25,North,PayPal,False
+100299,2025-03-19,5048,Beauty,3,30.28,90.84,South,PayPal,False
+100300,2025-01-06,5069,Apparel,5,112.86,451.44,West,Credit Card,False
+100301,2025-04-10,5138,Apparel,4,89.3,357.2,East,Gift Card,False
+100302,2025-08-14,5106,Sports,2,170.66,273.06,East,Credit Card,False
+100303,2025-01-03,5199,Beauty,4,75.6,302.4,South,Credit Card,False
+100304,2025-09-02,5154,Books,2,34.29,68.58,West,Gift Card,False
+100305,2025-05-29,5003,Beauty,1,8.23,6.58,West,Debit Card,False
+100306,2025-02-08,5075,Sports,2,26.24,47.23,South,Credit Card,False
+100307,2025-03-24,5057,Sports,2,185.25,333.45,Central,Credit Card,False
+100308,2025-06-01,5117,Electronics,1,458.13,366.5,North,Credit Card,False
+100309,2025-03-28,5053,Books,1,17.63,17.63,North,PayPal,False
+100310,2025-01-30,5193,Apparel,5,68.61,274.44,East,Credit Card,False
+100311,2025-07-01,5059,Apparel,3,116.11,348.33,Central,Gift Card,False
+100312,2025-07-03,5104,Books,3,38.58,92.59,North,Gift Card,False
+100313,2025-02-02,5024,Beauty,5,53.14,265.7,North,PayPal,False
+100314,2025-03-18,5181,Beauty,2,38.37,76.74,North,PayPal,False
+100315,2025-03-08,5182,Home & Kitchen,3,78.61,212.25,West,Credit Card,False
+100316,2025-06-30,5158,Books,5,27.31,136.55,North,Credit Card,False
+100317,2025-07-19,5070,Books,4,19.65,78.6,East,Debit Card,False
+100318,2025-07-18,5011,Home & Kitchen,2,147.56,236.1,Central,Credit Card,False
+100319,2025-09-14,5142,Electronics,2,621.92,1243.84,North,Credit Card,False
+100320,2025-07-29,5085,Electronics,1,96.83,87.15,East,Credit Card,False
+100321,2025-03-29,5198,Sports,1,12.31,9.85,East,Credit Card,False
+100322,2025-01-30,5139,Apparel,1,39.72,35.75,West,Credit Card,False
+100323,2025-06-17,5107,Beauty,4,81.14,324.56,South,Debit Card,False
+100324,2025-09-08,5197,Apparel,4,100.48,401.92,South,Debit Card,False
+100325,2025-09-24,5160,Beauty,3,20.44,55.19,North,PayPal,False
+100326,2025-03-04,5091,Home & Kitchen,4,224.21,896.84,West,Debit Card,False
+100327,2025-03-06,5003,Sports,1,147.35,147.35,West,Credit Card,False
+100328,2025-01-11,5018,Electronics,2,449.44,898.88,North,Debit Card,False
+100329,2025-02-08,5088,Apparel,2,140.98,253.76,South,PayPal,False
+100330,2025-06-01,5112,Sports,5,29.13,131.08,Central,Credit Card,False
+100331,2025-05-30,5006,Beauty,4,24.07,86.65,North,Gift Card,False
+100332,2025-04-12,5025,Sports,5,180.7,903.5,South,Credit Card,False
+100333,2025-03-26,5140,Electronics,2,208.12,374.62,East,Credit Card,False
+100334,2025-08-15,5150,Home & Kitchen,5,174.69,786.1,South,Credit Card,True
+100335,2025-05-06,5005,Electronics,1,224.12,224.12,North,Credit Card,False
+100336,2025-08-09,5101,Electronics,2,125.27,200.43,South,Credit Card,False
+100337,2025-09-20,5016,Books,3,15.66,46.98,North,PayPal,False
+100338,2025-03-28,5144,Books,1,23.64,23.64,East,Debit Card,False
+100339,2025-02-25,5166,Sports,5,62.73,282.28,West,Credit Card,False
+100340,2025-09-18,5173,Sports,5,50.79,253.95,East,PayPal,False
+100341,2025-06-23,5119,Books,3,39.83,119.49,North,Credit Card,True
+100342,2025-03-21,5125,Sports,2,104.27,208.54,West,Debit Card,False
+100343,2025-06-19,5185,Electronics,1,350.25,280.2,North,Credit Card,False
+100344,2025-05-21,5122,Electronics,4,87.53,280.1,West,Credit Card,False
+100345,2025-09-05,5089,Apparel,3,60.03,180.09,South,PayPal,False
+100346,2025-03-11,5150,Sports,4,88.26,317.74,West,PayPal,False
+100347,2025-09-28,5118,Electronics,4,565.02,2260.08,North,Debit Card,False
+100348,2025-09-13,5168,Apparel,1,38.75,38.75,North,PayPal,False
+100349,2025-02-19,5104,Books,1,40.87,32.7,South,Debit Card,False
+100350,2025-02-14,5173,Electronics,4,839.51,3358.04,North,Credit Card,False
+100351,2025-05-26,5008,Home & Kitchen,1,38.46,38.46,North,Credit Card,False
+100352,2025-01-13,5007,Sports,5,42.93,214.65,West,Credit Card,False
+100353,2025-03-23,5019,Books,1,12.27,11.04,West,Credit Card,False
+100354,2025-04-29,5111,Electronics,4,572.83,2291.32,North,Credit Card,False
+100355,2025-09-22,5141,Sports,5,47.13,235.65,Central,PayPal,True
+100356,2025-09-28,5043,Home & Kitchen,3,215.31,516.74,West,Credit Card,False
+100357,2025-02-11,5031,Sports,1,229.23,229.23,West,PayPal,False
+100358,2025-09-01,5172,Home & Kitchen,5,207.66,934.47,East,PayPal,False
+100359,2025-01-25,5150,Apparel,1,83.65,83.65,East,PayPal,False
+100360,2025-07-24,5129,Home & Kitchen,3,249.22,747.66,East,PayPal,False
+100361,2025-08-19,5097,Home & Kitchen,5,25.38,101.52,East,Credit Card,False
+100362,2025-09-01,5084,Sports,4,127.56,408.19,Central,Credit Card,False
+100363,2025-03-02,5004,Electronics,1,318.59,286.73,North,PayPal,False
+100364,2025-09-01,5037,Electronics,5,855.84,4279.2,South,PayPal,False
+100365,2025-02-01,5179,Home & Kitchen,1,150.56,150.56,North,Credit Card,False
+100366,2025-05-22,5067,Books,4,37.83,121.06,Central,Credit Card,False
+100367,2025-05-09,5140,Sports,4,61.06,219.82,South,PayPal,False
+100368,2025-03-28,5140,Beauty,2,88.21,176.42,East,PayPal,False
+100369,2025-01-07,5061,Home & Kitchen,3,132.18,396.54,West,Credit Card,False
+100370,2025-07-30,5040,Home & Kitchen,1,131.01,117.91,Central,Credit Card,False
+100371,2025-04-02,5138,Electronics,5,874.96,4374.8,North,Debit Card,False
+100372,2025-06-30,5018,Apparel,2,63.3,101.28,West,Credit Card,False
+100373,2025-04-22,5098,Beauty,2,39.39,78.78,Central,Debit Card,False
+100374,2025-04-13,5177,Books,3,29.64,88.92,North,Credit Card,False
+100375,2025-08-30,5142,Apparel,4,27.93,111.72,West,PayPal,True
+100376,2025-01-26,5152,Home & Kitchen,3,90.46,244.24,South,Credit Card,False
+100377,2025-07-21,5016,Beauty,3,22.23,60.02,East,Credit Card,True
+100378,2025-07-23,5039,Apparel,3,24.46,58.7,East,Debit Card,False
+100379,2025-04-14,5055,Electronics,5,784.88,3924.4,North,PayPal,False
+100380,2025-03-13,5058,Home & Kitchen,2,153.49,306.98,North,Gift Card,False
+100381,2025-01-02,5038,Electronics,5,348.46,1742.3,North,Credit Card,False
+100382,2025-09-13,5194,Electronics,4,391.46,1565.84,North,Debit Card,False
+100383,2025-09-16,5032,Electronics,5,411.11,1850.0,East,Gift Card,False
+100384,2025-03-07,5141,Apparel,5,98.64,443.88,South,PayPal,False
+100385,2025-01-09,5117,Apparel,4,139.75,447.2,North,Credit Card,False
+100386,2025-02-03,5122,Home & Kitchen,2,234.2,468.4,East,PayPal,True
+100387,2025-01-19,5042,Apparel,4,64.81,259.24,East,PayPal,False
+100388,2025-08-15,5061,Beauty,4,33.66,134.64,East,Gift Card,False
+100389,2025-09-01,5121,Books,2,24.69,49.38,Central,Credit Card,False
+100390,2025-02-11,5059,Apparel,4,89.51,358.04,South,Credit Card,False
+100391,2025-07-23,5138,Home & Kitchen,2,123.53,222.35,West,Credit Card,False
+100392,2025-02-18,5007,Sports,3,201.72,544.64,North,PayPal,False
+100393,2025-04-11,5014,Electronics,4,516.78,2067.12,West,Gift Card,False
+100394,2025-06-13,5145,Home & Kitchen,1,90.37,90.37,Central,Credit Card,False
+100395,2025-07-16,5123,Beauty,2,35.04,70.08,West,Debit Card,False
+100396,2025-08-27,5008,Apparel,4,63.0,252.0,East,Gift Card,True
+100397,2025-01-13,5179,Books,3,11.5,34.5,East,Credit Card,False
+100398,2025-02-23,5000,Apparel,5,33.25,133.0,South,Credit Card,False
+100399,2025-03-18,5191,Books,1,34.76,31.28,East,PayPal,False
+100400,2025-03-26,5145,Home & Kitchen,4,106.44,425.76,West,PayPal,False
+100401,2025-09-30,5197,Home & Kitchen,5,65.42,327.1,Central,Credit Card,False
+100402,2025-08-01,5189,Home & Kitchen,5,147.23,588.92,South,Debit Card,False
+100403,2025-03-29,5062,Electronics,1,689.76,689.76,North,PayPal,False
+100404,2025-09-23,5151,Sports,5,86.14,430.7,East,Debit Card,False
+100405,2025-05-17,5042,Home & Kitchen,2,209.3,334.88,North,Debit Card,False
+100406,2025-05-17,5094,Apparel,2,139.85,223.76,North,Debit Card,False
+100407,2025-04-29,5048,Sports,2,184.05,368.1,South,PayPal,False
+100408,2025-02-09,5097,Sports,4,204.66,736.78,West,Credit Card,False
+100409,2025-09-13,5174,Apparel,4,17.36,69.44,North,PayPal,False
+100410,2025-01-04,5087,Apparel,3,142.37,427.11,North,Credit Card,False
+100411,2025-02-17,5018,Beauty,1,38.97,38.97,North,PayPal,False
+100412,2025-03-04,5064,Books,5,42.18,168.72,West,Credit Card,False
+100413,2025-03-18,5157,Sports,2,178.75,321.75,East,PayPal,False
+100414,2025-02-05,5104,Beauty,1,6.39,6.39,North,Credit Card,True
+100415,2025-01-05,5112,Sports,3,23.1,69.3,North,Credit Card,False
+100416,2025-07-05,5086,Electronics,3,625.16,1875.48,East,Credit Card,False
+100417,2025-09-22,5058,Apparel,4,88.77,355.08,South,PayPal,False
+100418,2025-02-03,5119,Electronics,5,62.82,314.1,East,Debit Card,False
+100419,2025-03-22,5126,Books,1,35.51,35.51,South,Credit Card,False
+100420,2025-05-19,5179,Beauty,2,77.58,139.64,Central,Debit Card,False
+100421,2025-09-11,5123,Apparel,3,79.5,238.5,South,Debit Card,False
+100422,2025-07-09,5199,Apparel,4,75.21,300.84,East,Credit Card,False
+100423,2025-07-29,5165,Electronics,4,44.71,178.84,North,PayPal,False
+100424,2025-06-08,5015,Beauty,2,72.08,144.16,Central,Credit Card,False
+100425,2025-04-24,5078,Electronics,4,324.42,1297.68,Central,Credit Card,False
+100426,2025-02-24,5076,Electronics,5,795.74,3978.7,West,PayPal,False
+100427,2025-08-24,5000,Home & Kitchen,3,102.67,308.01,South,Credit Card,False
+100428,2025-08-08,5036,Electronics,5,525.97,2629.85,North,Debit Card,False
+100429,2025-01-07,5152,Apparel,4,47.85,172.26,West,Gift Card,False
+100430,2025-07-15,5070,Apparel,2,32.48,64.96,West,Debit Card,False
+100431,2025-01-24,5029,Home & Kitchen,2,197.1,394.2,North,PayPal,False
+100432,2025-07-21,5057,Electronics,4,467.07,1868.28,South,PayPal,False
+100433,2025-08-14,5054,Electronics,2,501.38,1002.76,South,Gift Card,False
+100434,2025-02-05,5034,Home & Kitchen,2,241.87,483.74,West,Credit Card,False
+100435,2025-04-29,5020,Electronics,2,868.68,1737.36,East,Credit Card,False
+100436,2025-02-03,5152,Books,4,39.66,158.64,East,PayPal,False
+100437,2025-06-04,5164,Electronics,2,201.34,362.41,East,Credit Card,False
+100438,2025-09-11,5099,Home & Kitchen,4,154.65,556.74,North,Credit Card,False
+100439,2025-01-23,5123,Home & Kitchen,5,221.36,1106.8,South,Credit Card,False
+100440,2025-04-19,5183,Home & Kitchen,5,103.0,515.0,North,PayPal,False
+100441,2025-09-23,5168,Electronics,5,126.95,634.75,West,Credit Card,False
+100442,2025-03-24,5006,Electronics,1,737.43,663.69,South,Credit Card,False
+100443,2025-02-06,5190,Sports,3,150.75,407.02,South,Credit Card,False
+100444,2025-05-14,5013,Electronics,2,525.38,1050.76,North,Credit Card,False
+100445,2025-05-19,5005,Apparel,5,147.5,737.5,North,Debit Card,False
+100446,2025-06-30,5080,Apparel,4,95.01,380.04,East,Credit Card,False
+100447,2025-03-27,5149,Home & Kitchen,2,114.87,229.74,North,PayPal,False
+100448,2025-09-18,5016,Apparel,3,61.8,185.4,North,Debit Card,False
+100449,2025-05-23,5058,Sports,4,132.27,529.08,West,Credit Card,False
+100450,2025-03-20,5052,Sports,3,46.1,138.3,South,Debit Card,False
+100451,2025-09-20,5079,Home & Kitchen,3,201.77,605.31,South,PayPal,False
+100452,2025-09-10,5197,Home & Kitchen,1,211.86,211.86,South,PayPal,False
+100453,2025-05-17,5066,Home & Kitchen,3,81.83,220.94,West,Credit Card,False
+100454,2025-01-07,5041,Apparel,2,52.53,84.05,South,Credit Card,False
+100455,2025-06-12,5024,Books,5,40.35,201.75,West,Gift Card,False
+100456,2025-06-01,5039,Electronics,5,60.61,303.05,Central,Debit Card,False
+100457,2025-02-10,5026,Home & Kitchen,4,137.31,439.39,East,Gift Card,False
+100458,2025-06-23,5114,Beauty,1,44.95,44.95,South,Debit Card,False
+100459,2025-08-18,5084,Electronics,5,633.51,3167.55,West,Credit Card,False
+100460,2025-01-29,5099,Apparel,2,32.87,65.74,South,Debit Card,False
+100461,2025-07-17,5166,Books,3,32.73,98.19,South,PayPal,False
+100462,2025-02-08,5116,Electronics,5,363.99,1819.95,East,Debit Card,False
+100463,2025-07-24,5031,Electronics,5,572.09,2574.41,South,Credit Card,False
+100464,2025-04-25,5075,Electronics,1,74.48,74.48,North,Credit Card,False
+100465,2025-01-02,5062,Beauty,2,44.79,80.62,South,Debit Card,False
+100466,2025-09-21,5165,Electronics,4,489.14,1956.56,North,Debit Card,False
+100467,2025-02-15,5061,Electronics,3,224.32,538.37,South,PayPal,False
+100468,2025-06-12,5027,Electronics,2,160.08,320.16,East,Credit Card,False
+100469,2025-02-19,5147,Electronics,3,202.09,545.64,Central,Credit Card,False
+100470,2025-09-12,5085,Apparel,5,58.18,290.9,North,Gift Card,False
+100471,2025-07-21,5019,Home & Kitchen,2,37.75,75.5,East,Credit Card,False
+100472,2025-08-08,5137,Apparel,4,142.62,513.43,South,Credit Card,False
+100473,2025-04-28,5042,Apparel,4,66.7,213.44,North,PayPal,False
+100474,2025-05-08,5173,Sports,5,244.98,979.92,North,Credit Card,False
+100475,2025-06-23,5166,Electronics,2,878.0,1756.0,North,PayPal,True
+100476,2025-08-03,5073,Sports,2,35.25,70.5,North,Credit Card,False
+100477,2025-08-20,5111,Apparel,3,101.23,242.95,North,Debit Card,False
+100478,2025-01-05,5113,Electronics,3,789.41,2131.41,South,Debit Card,False
+100479,2025-07-01,5130,Sports,3,194.66,583.98,East,Gift Card,False
+100480,2025-01-30,5013,Sports,4,135.56,488.02,North,PayPal,False
+100481,2025-03-20,5064,Home & Kitchen,4,116.3,372.16,North,Credit Card,False
+100482,2025-08-15,5034,Beauty,2,9.02,18.04,North,Debit Card,False
+100483,2025-03-10,5139,Apparel,4,84.84,305.42,East,Debit Card,False
+100484,2025-08-06,5013,Apparel,2,149.1,268.38,South,PayPal,False
+100485,2025-05-07,5103,Beauty,3,86.53,259.59,East,PayPal,False
+100486,2025-03-05,5145,Home & Kitchen,1,24.49,22.04,North,Debit Card,False
+100487,2025-04-02,5189,Sports,2,215.27,430.54,North,PayPal,False
+100488,2025-05-25,5057,Home & Kitchen,5,85.91,343.64,Central,Debit Card,False
+100489,2025-07-28,5001,Sports,3,272.06,652.94,North,Credit Card,True
+100490,2025-06-15,5144,Apparel,4,16.32,52.22,North,PayPal,False
+100491,2025-09-12,5000,Electronics,1,844.85,760.36,North,PayPal,False
+100492,2025-08-25,5013,Home & Kitchen,4,211.81,847.24,Central,Credit Card,False
+100493,2025-07-25,5198,Home & Kitchen,2,42.61,85.22,East,Debit Card,False
+100494,2025-06-14,5172,Electronics,4,91.45,365.8,East,PayPal,False
+100495,2025-03-21,5141,Electronics,5,757.85,3031.4,Central,Credit Card,False
+100496,2025-04-23,5167,Home & Kitchen,3,51.6,154.8,North,Debit Card,False
+100497,2025-02-02,5015,Electronics,1,500.01,500.01,Central,Debit Card,False
+100498,2025-04-13,5017,Electronics,3,827.54,2482.62,North,Debit Card,False
+100499,2025-09-10,5060,Books,1,29.0,26.1,East,Credit Card,False
+100500,2025-04-27,5004,Books,3,22.7,68.1,South,Debit Card,False
+100501,2025-02-01,5177,Books,1,24.47,24.47,South,Credit Card,False
+100502,2025-06-27,5011,Home & Kitchen,4,29.83,95.46,Central,PayPal,False
+100503,2025-09-20,5108,Sports,2,291.0,582.0,North,Credit Card,False
+100504,2025-08-25,5170,Apparel,2,53.49,106.98,Central,PayPal,False
+100505,2025-03-16,5146,Electronics,1,202.85,202.85,South,Debit Card,False
+100506,2025-05-04,5046,Electronics,5,286.0,1430.0,East,PayPal,False
+100507,2025-05-25,5094,Books,5,43.68,218.4,Central,PayPal,False
+100508,2025-03-09,5109,Electronics,5,121.09,484.36,North,Debit Card,False
+100509,2025-03-15,5153,Apparel,1,131.42,131.42,Central,PayPal,False
+100510,2025-03-06,5085,Beauty,2,65.46,130.92,East,Credit Card,False
+100511,2025-09-29,5057,Electronics,5,753.82,3769.1,West,Gift Card,False
+100512,2025-07-23,5159,Electronics,3,879.27,2637.81,North,Debit Card,False
+100513,2025-08-18,5177,Beauty,1,76.74,76.74,East,Gift Card,False
+100514,2025-08-11,5097,Apparel,1,142.07,113.66,East,Gift Card,False
+100515,2025-09-19,5005,Electronics,2,149.16,298.32,South,Debit Card,False
+100516,2025-01-29,5100,Sports,5,241.19,1205.95,North,Debit Card,False
+100517,2025-08-29,5177,Sports,1,169.15,169.15,North,PayPal,False
+100518,2025-01-19,5197,Apparel,5,86.09,430.45,West,Credit Card,False
+100519,2025-05-10,5080,Apparel,4,135.85,543.4,North,PayPal,False
+100520,2025-06-12,5030,Home & Kitchen,5,243.37,1216.85,West,Debit Card,False
+100521,2025-04-08,5114,Electronics,5,646.16,2907.72,Central,PayPal,False
+100522,2025-02-09,5166,Apparel,2,77.61,124.18,North,Debit Card,False
+100523,2025-02-22,5189,Home & Kitchen,5,122.25,489.0,North,Credit Card,False
+100524,2025-08-14,5010,Books,1,22.29,22.29,East,Credit Card,False
+100525,2025-03-29,5058,Sports,2,116.14,209.05,North,PayPal,False
+100526,2025-03-26,5095,Electronics,2,376.7,753.4,East,Credit Card,False
+100527,2025-09-10,5019,Apparel,1,22.57,22.57,East,Credit Card,False
+100528,2025-02-09,5177,Electronics,1,106.6,106.6,East,Credit Card,False
+100529,2025-09-07,5022,Sports,1,236.6,236.6,South,Debit Card,False
+100530,2025-09-09,5133,Home & Kitchen,1,119.83,119.83,East,PayPal,False
+100531,2025-06-13,5183,Apparel,2,140.3,280.6,East,Credit Card,False
+100532,2025-02-15,5137,Apparel,1,95.71,76.57,North,Credit Card,False
+100533,2025-02-12,5152,Home & Kitchen,1,23.27,20.94,East,PayPal,False
+100534,2025-03-19,5052,Books,5,13.83,69.15,Central,Credit Card,False
+100535,2025-06-07,5165,Books,1,15.62,12.5,East,Debit Card,False
+100536,2025-02-11,5083,Apparel,1,146.6,117.28,South,Debit Card,True
+100537,2025-05-05,5012,Books,1,16.09,12.87,South,Credit Card,False
+100538,2025-02-01,5073,Beauty,1,49.32,49.32,North,PayPal,False
+100539,2025-05-28,5069,Home & Kitchen,3,235.0,564.0,North,Credit Card,False
+100540,2025-01-06,5104,Apparel,5,146.81,734.05,North,Credit Card,False
+100541,2025-07-13,5052,Electronics,4,243.27,875.77,Central,Debit Card,False
+100542,2025-01-16,5092,Sports,3,26.15,62.76,North,PayPal,False
+100543,2025-02-23,5085,Apparel,1,31.5,31.5,West,Debit Card,True
+100544,2025-02-17,5065,Home & Kitchen,4,29.88,119.52,North,Credit Card,False
+100545,2025-08-15,5139,Electronics,1,207.81,207.81,South,Credit Card,False
+100546,2025-01-15,5061,Sports,4,175.75,703.0,South,PayPal,False
+100547,2025-04-28,5153,Home & Kitchen,3,229.43,688.29,South,PayPal,True
+100548,2025-06-11,5050,Books,5,27.88,111.52,West,Gift Card,False
+100549,2025-05-21,5172,Electronics,2,578.35,925.36,Central,Credit Card,False
+100550,2025-07-05,5073,Beauty,4,22.96,91.84,West,Debit Card,False
+100551,2025-08-08,5008,Electronics,3,728.5,2185.5,North,Debit Card,False
+100552,2025-04-18,5029,Electronics,3,571.3,1713.9,West,PayPal,False
+100553,2025-08-15,5161,Sports,5,260.87,1043.48,North,Credit Card,False
+100554,2025-03-28,5174,Beauty,4,85.7,274.24,Central,PayPal,False
+100555,2025-09-26,5042,Electronics,3,339.19,1017.57,East,Credit Card,False
+100556,2025-05-18,5120,Apparel,3,22.68,68.04,South,Debit Card,True
+100557,2025-07-20,5114,Books,4,16.36,58.9,North,PayPal,False
+100558,2025-08-27,5026,Sports,2,138.1,276.2,North,Gift Card,True
+100559,2025-08-05,5090,Home & Kitchen,1,237.24,237.24,North,PayPal,False
+100560,2025-08-21,5138,Apparel,3,62.96,188.88,Central,PayPal,False
+100561,2025-05-27,5193,Books,1,36.52,36.52,West,Debit Card,False
+100562,2025-01-12,5169,Books,1,28.0,28.0,Central,PayPal,False
+100563,2025-05-15,5019,Sports,3,64.65,193.95,North,Debit Card,False
+100564,2025-02-19,5047,Apparel,4,54.9,219.6,East,Credit Card,False
+100565,2025-08-31,5087,Electronics,4,601.75,2166.3,North,Gift Card,False
+100566,2025-03-06,5030,Beauty,2,62.52,112.54,East,Debit Card,False
+100567,2025-03-04,5114,Sports,3,137.21,411.63,South,Debit Card,True
+100568,2025-03-10,5001,Sports,1,77.85,77.85,South,PayPal,False
+100569,2025-06-25,5022,Electronics,4,660.84,2643.36,East,Debit Card,False
+100570,2025-06-05,5009,Electronics,2,185.23,333.41,North,Credit Card,False
+100571,2025-09-17,5059,Books,4,42.66,170.64,South,Debit Card,False
+100572,2025-04-24,5152,Electronics,5,201.6,1008.0,East,Credit Card,False
+100573,2025-03-19,5035,Beauty,4,15.01,60.04,North,Credit Card,False
+100574,2025-01-14,5197,Home & Kitchen,2,131.95,263.9,Central,Credit Card,False
+100575,2025-01-02,5053,Books,5,27.22,136.1,East,Credit Card,False
+100576,2025-04-12,5008,Sports,4,158.36,633.44,West,Credit Card,False
+100577,2025-09-10,5067,Home & Kitchen,4,117.62,470.48,East,Debit Card,False
+100578,2025-05-23,5149,Home & Kitchen,5,248.78,1119.51,West,Credit Card,False
+100579,2025-09-01,5021,Apparel,5,78.08,390.4,West,Debit Card,False
+100580,2025-01-28,5014,Apparel,1,76.91,76.91,West,Credit Card,False
+100581,2025-01-26,5169,Home & Kitchen,5,114.12,513.54,East,Debit Card,False
+100582,2025-08-16,5118,Apparel,4,19.36,77.44,North,Debit Card,False
+100583,2025-01-30,5068,Beauty,2,55.81,111.62,North,Credit Card,False
+100584,2025-01-15,5151,Apparel,2,41.92,67.07,East,Debit Card,False
+100585,2025-04-21,5168,Electronics,4,588.34,2353.36,North,Debit Card,False
+100586,2025-09-10,5071,Home & Kitchen,2,26.95,53.9,North,Debit Card,False
+100587,2025-07-08,5112,Home & Kitchen,3,245.63,736.89,North,Credit Card,False
+100588,2025-01-28,5002,Electronics,4,443.34,1773.36,East,PayPal,False
+100589,2025-08-17,5061,Electronics,4,811.21,3244.84,North,Debit Card,True
+100590,2025-08-19,5119,Books,5,25.6,102.4,East,Credit Card,False
+100591,2025-08-07,5039,Home & Kitchen,1,29.18,29.18,West,Debit Card,False
+100592,2025-09-04,5198,Beauty,2,75.07,150.14,West,Credit Card,False
+100593,2025-03-07,5194,Home & Kitchen,5,167.32,752.94,South,Debit Card,False
+100594,2025-09-25,5051,Electronics,3,712.31,2136.93,East,Credit Card,False
+100595,2025-03-29,5079,Books,2,23.84,47.68,East,Credit Card,False
+100596,2025-08-07,5037,Sports,2,195.73,391.46,South,Gift Card,False
+100597,2025-06-08,5100,Home & Kitchen,2,216.21,432.42,East,Debit Card,False
+100598,2025-08-01,5024,Electronics,3,582.72,1748.16,North,Debit Card,False
+100599,2025-06-21,5078,Electronics,2,339.0,542.4,Central,Gift Card,False
+100600,2025-06-25,5111,Apparel,4,102.75,411.0,North,Credit Card,False
