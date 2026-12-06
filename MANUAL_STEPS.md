@@ -1,6 +1,6 @@
 # Manual steps — run and deploy Lens
 
-Everything you need to do yourself is collected here. The application code and offline evaluation are already implemented. Use demo mode first, then connect a real free-tier model.
+Everything you need to do yourself is collected here. For the shortest path using the live-tested Gemini configuration, follow [DEPLOY_TRACELENS.md](DEPLOY_TRACELENS.md). The application code and offline evaluation are already implemented. Use demo mode first, then connect a real free-tier model.
 
 ## 1. Replace the old API keys
 
