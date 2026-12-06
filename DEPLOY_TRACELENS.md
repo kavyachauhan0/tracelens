@@ -111,9 +111,13 @@ For a fully open demo that needs only the URL, set `APP_ACCESS_TOKEN` to an empt
 - After 15 idle minutes, the free Render service sleeps. Opening the URL wakes it up, usually taking about a minute. This happens independently of your laptop.
 - Uploads, local databases, history and traces are temporary and can disappear when Render restarts, redeploys or spins down. Download reports you want to keep.
 - Free hosting and model API quotas are limited. Stay on the free plan and review account usage; do not add paid upgrades.
+- To avoid Render overage charges, use the Free service without adding a payment method. Render documents that bandwidth overages can be billed when a payment method is present; without one, services/builds are suspended at the applicable limits instead. Use the supplied `onrender.com` URL rather than purchasing a domain.
+- In Google AI Studio, confirm the API key belongs to a **Free Tier project with billing disabled**. A successful API request does not establish the project's billing tier. Gemini 3 Flash Preview currently lists free-tier input/output as free of charge, but paid-tier keys are billed under paid-tier pricing. The app's per-investigation call budget is not an account spending cap. Account billing settings were not inspected by the local integration check.
 - The application supports one investigation at a time and shared history. Use sample or synthetic data for the public portfolio demonstration.
 
 Reference: [Render free-service limits](https://render.com/docs/free).
+
+API cost references: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3-flash-preview) and [Gemini billing tiers](https://ai.google.dev/gemini-api/docs/billing).
 
 ## Later code updates
 
