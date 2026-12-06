@@ -31,7 +31,8 @@ def registry():
 # SQL guardrails
 # --------------------------------------------------------------------------
 
-@pytest.mark.parametrize("sql", ["SELECT * FROM t", "WITH x AS (SELECT 1) SELECT * FROM x"])
+@pytest.mark.parametrize("sql", ["SELECT * FROM t", "WITH x AS (SELECT 1) SELECT * FROM x",
+                                "SELECT \"DELETE\", 'DROP' AS label FROM t"])
 def test_accepts_read_only_sql(sql):
     validate_readonly_sql(sql)
 

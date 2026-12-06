@@ -236,3 +236,14 @@ async def test_llm_request_budget_is_global_across_stages(context):
     assert events[-1]["status"]=="budget_exceeded"
     assert events[-1]["metrics"]["llm_calls"]==2
     assert events[-1]["report"]["conclusion"]=="inconclusive"
+
+
+async def test_demo_handles_numeric_only_csv(context, tmp_path):
+    path=tmp_path/"numbers.csv"
+    path.write_text("measurement\n1.5\n2.5\n3.5\n",encoding="utf-8")
+    context.store.load_csv("numbers",path)
+    context.allowed_dataset_ids=["numbers"]
+    loop=AgentLoop(Planner(LLMClient(context.settings,primary=MockLLMProvider())),build_default_registry(),context.settings)
+    events=[e async for e in loop.run("numbers","What is the average measurement?",context)]
+    assert events[-1]["status"]=="finished"
+    assert "2.5" in events[-1]["report"]["answer"]

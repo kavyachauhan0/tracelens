@@ -206,7 +206,13 @@ def validate_readonly_sql(sql: str) -> None:
     if first_word not in ("SELECT", "WITH"):
         raise ToolError(f"Only SELECT/WITH statements are allowed; this starts with {first_word or '(nothing)'!r}.")
 
-    match = _FORBIDDEN_PATTERN.search(sql)
+    # A header or category named "DELETE" is data, not a keyword. The
+    # isolated worker's SELECT parser and disabled external access remain
+    # the execution boundary even for quoted function names.
+    executable_tokens = " ".join(t.value for t in statements[0].flatten()
+                                 if t.ttype not in sqlparse.tokens.Literal.String
+                                 and t.ttype not in sqlparse.tokens.Comment)
+    match = _FORBIDDEN_PATTERN.search(executable_tokens)
     if match:
         raise ToolError(f"Disallowed keyword in query: {match.group(1).upper()}")
 
