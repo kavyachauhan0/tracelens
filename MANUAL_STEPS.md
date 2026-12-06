@@ -126,13 +126,13 @@ This keeps the frontend, API, live stream and local databases in one service. Yo
 2. Choose **New → Blueprint**, select the repository and let Render read `render.yaml`.
 3. Confirm **Free** is selected for the web service. Create only that free web service. Do not add a paid disk, database, worker or upgraded plan.
 4. Deploy. Render uses the included Dockerfile and health check.
-5. In the service's Environment settings, view the generated `APP_ACCESS_TOKEN`. Open the deployed URL, choose **Settings**, and enter that value as the demo access password. You can set a memorable shared demo password instead; keep it in Render's environment, never in frontend files.
+5. Leave `APP_ACCESS_TOKEN` empty. The public demo requires no password. If an earlier deployment already generated a token, clear it in Render and save/redeploy.
 6. The default deployment uses `LLM_PROVIDER=mock`. To enable the real agent, add your new free-tier provider key and available model in Render's environment, and change `LLM_PROVIDER`. Keep `CRITIC_ENABLED=true`. Save/redeploy.
 7. Test one sample, verify the final report, click citations, download the trace, and check history.
 
 **Free-host limits:** Render sleeps after 15 idle minutes and may take roughly a minute to wake. Filesystem storage is ephemeral: uploaded datasets, SQLite history and traces can disappear on restart, redeploy or spindown. Download your demonstration artifacts. Monthly free hours, build minutes and bandwidth are limited. Check [Render's current free plan](https://render.com/docs/free) and [first deployment guide](https://render.com/docs/your-first-deploy); remain on the free plan. The free plan is intended for demos, not production uptime.
 
-Use one Uvicorn worker. Multiple workers or replicas would split in-memory events and active-run state. The app deliberately allows one active investigation to bound resource and API use. This is a shared demonstration workspace; visitors using the same password share history. Use synthetic/sample data only.
+Use one Uvicorn worker. Multiple workers or replicas would split in-memory events and active-run state. The app deliberately allows one active investigation to bound resource and API use. This is a shared demonstration workspace; visitors share history. Use synthetic/sample data only.
 
 ## 7. Optional: Vercel frontend + Render backend
 
@@ -142,7 +142,7 @@ Do this only if you specifically want a separate Vercel URL. It adds configurati
 2. Set `apiBase` in `frontend/config.js` to your actual Render HTTPS URL, e.g. `https://YOUR-SERVICE.onrender.com`. Never put a key or password there. Commit/push that change.
 3. In Vercel, import the repository, choose the **Hobby** plan and set **Root Directory** to `frontend`. Framework: **Other**. There is no build command or dependency installation. `frontend/vercel.json` publishes the static files.
 4. In Render, set `ALLOWED_ORIGINS` to a JSON array containing your exact Vercel origin, e.g. `["https://YOUR-PROJECT.vercel.app"]`, then restart/redeploy the backend. Include any explicitly needed preview origin individually; do not use a wildcard with a shared password.
-5. Open the Vercel site, enter the demo password in **Settings**, and run a sample. If cross-origin requests fail, verify the exact HTTPS origins and the `X-Access-Token` header permission.
+5. Open the Vercel site and run a sample; no password is required. If cross-origin requests fail, verify the exact HTTPS origins.
 
 The frontend can also override the backend address through Settings. The optional Vercel deployment is static; it does not host the Python agent. See [Vercel Hobby plan documentation](https://vercel.com/docs/plans/hobby).
 

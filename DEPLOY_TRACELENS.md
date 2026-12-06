@@ -108,7 +108,7 @@ In the Render service, open **Environment** and set:
 | `CRITIC_ENABLED` | `true` |
 | `GROQ_FALLBACK_ENABLED` | `false` |
 
-Keep the generated `APP_ACCESS_TOKEN` that the Blueprint creates. Save and deploy the environment changes. Your local `.env` is not uploaded into the image, so the cloud key must be entered here separately.
+Keep `APP_ACCESS_TOKEN` empty, as configured in the Blueprint, so the public demo opens without a password. If you already deployed an earlier version that generated a token, clear its value in Render and save/redeploy. Save and deploy the environment changes. Your local `.env` is not uploaded into the image, so the cloud key must be entered here separately.
 
 Reference: [Render environment variables](https://render.com/docs/configure-environment-variables).
 
@@ -116,13 +116,13 @@ Reference: [Render environment variables](https://render.com/docs/configure-envi
 
 1. Open the Render URL.
 2. In the app, select **Settings**. Leave **Backend URL** empty because the frontend and backend run together.
-3. Enter the Render `APP_ACCESS_TOKEN` value as the demo access password and connect.
+3. No access password is required. The optional password field stays hidden when the backend does not require one.
 4. Confirm that the badge shows Gemini. Run one sample, open its citations and download the trace.
-5. Send the URL and shared demo password to a friend or interviewer. Test from another laptop or phone, then switch your own laptop off and open the URL again.
+5. Send the URL to a friend or interviewer. Test from another laptop or phone, then switch your own laptop off and open the URL again.
 
-Visitors only need a browser and the demo password. They do not need Python, Docker, your API key, your local files, or their own provider account.
+Visitors only need a browser and the URL. They do not need Python, Docker, your API key, your local files, or their own provider account.
 
-For a fully open demo that needs only the URL, set `APP_ACCESS_TOKEN` to an empty value in Render and redeploy. The current code treats an empty token as disabled access protection. Anyone using that app will consume your shared provider quota. Keeping the shared demo password is the default setup.
+The default deployment is a fully open demo: `APP_ACCESS_TOKEN` is empty and no login or password is required. Investigations use the provider configured on the server.
 
 ## 8. Know the free-host limits
 

@@ -31,6 +31,9 @@ function setBusy(value) {
 async function connect() {
   try {
     config = await (await request("/config")).json();
+    $("password-settings").classList.toggle("hidden", !config.password_required);
+    $("access-password").disabled = !config.password_required;
+    if (!config.password_required) { password = ""; $("access-password").value = ""; }
     $("connection-status").innerHTML = `<i class="dot"></i>${esc(config.provider === "mock" ? "Offline demo" : config.provider + " connected")}`;
     $("stat-steps").textContent = `0 / ${config.max_steps}`;
     $("mode-note").textContent = config.provider === "mock" ? "Demo uses a scripted comparison policy. No API calls or costs." : `Data profiles and bounded analysis results are sent to ${config.provider}${config.critic_enabled ? " and the critic" : ""}. Use non-sensitive demo data.`;
