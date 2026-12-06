@@ -37,14 +37,22 @@ class LLMProvider(ABC):
 
 
 def _gemini_compatible_schema(value):
-    """Remove JSON Schema keywords unsupported by Gemini Developer API."""
-    unsupported = {"additionalProperties", "discriminator"}
+    """Adapt Pydantic JSON Schema for Gemini's JSON Schema API.
+
+    Keep oneOf/$defs/additionalProperties: next-action unions and free-form
+    tool parameters need them. The older OpenAPI response_schema rejects
+    oneOf before a request is sent, so use response_json_schema below.
+    """
+    unsupported = {"discriminator", "default"}
     if isinstance(value, dict):
-        return {
+        adapted = {
             key: _gemini_compatible_schema(item)
             for key, item in value.items()
-            if key not in unsupported
+            if key not in unsupported and key != "const"
         }
+        if "const" in value:
+            adapted["enum"] = [value["const"]]
+        return adapted
     if isinstance(value, list):
         return [_gemini_compatible_schema(item) for item in value]
     return value
@@ -229,7 +237,7 @@ class MockLLMProvider(LLMProvider):
 #
 # Uses the `google-genai` SDK (`from google import genai`) against the
 # STABLE generateContent API, not the newer Beta "Interactions API".
-# response_schema accepts a plain JSON Schema dict, keeping this provider
+# response_json_schema accepts a plain JSON Schema dict, keeping this provider
 # schema-agnostic like the others.
 #
 # MODEL NAMES ON THE FREE TIER CHANGE EVERY FEW MONTHS — not hypothetical,
@@ -264,7 +272,7 @@ class GeminiProvider(LLMProvider):
                 contents=f"{system_prompt}\n\n{user_prompt}",
                 config={
                     "response_mime_type": "application/json",
-                    "response_schema": _gemini_compatible_schema(json_schema),
+                    "response_json_schema": _gemini_compatible_schema(json_schema),
                 },
             )
         except Exception as exc:

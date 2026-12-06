@@ -1,10 +1,10 @@
 # Verification record
 
-Date: 2026-12-06. No real-provider API quota or paid services were used.
+Date: 2026-12-06. The initial repair used offline checks. A subsequent live Gemini check used provider quota; no external hosting resources were created or published.
 
 ## Completed checks
 
-- `python -m pytest -q -p no:cacheprovider --basetemp .test_runs/final2`: **111 passed** in 34.95 seconds. One installed Starlette/httpx integration deprecation warning remains; no test failures. Tests use injected or mock providers and real DuckDB data.
+- `python -m pytest -q -p no:cacheprovider --basetemp .test_runs/<fresh-directory>`: **112 passed** on the final recheck (the previous 111-test suite also passed before the Gemini regression was added). One installed Starlette/httpx integration deprecation warning remains; no test failures. Tests use injected or mock providers and real DuckDB data.
 - `node --check frontend/app.js`: passed.
 - `python -m eval.ablation --provider mock --repeats 2`: **24 completed investigations**, six generated cases under each critic setting with two repeats. The actual CSVs, metrics and JSON traces are saved in `eval/results/mock/`.
 - Headless Chromium at 1440-pixel desktop and 390-pixel mobile widths: sample loading, investigation completion, two findings, citation navigation to actual tables, history dialog on mobile, and HTML escaping passed. No browser JavaScript exceptions and no mobile horizontal overflow. Screenshots are in `docs/screenshots/`.
@@ -19,8 +19,16 @@ Planted-factor recovery was **33.3% with critic OFF and ON**. Each setting had 1
 
 ## Remaining manual verification
 
-- Real Groq/Gemini investigations and real-model ablations. Existing keys from the original example should be replaced first. Model availability, free quotas and end-to-end provider behavior were not verified with a live API.
-- Docker image build and Linux worker resource limits in the actual hosting environment. No usable Docker CLI/daemon was available in this session.
+- Full real-model quality ablations and Groq integration. One live Gemini integration task now passed, as documented below. Replace the keys from the original example before publishing.
+- Verification on the actual hosting service. The Docker build and local Linux container check now pass, as documented below.
 - Render deployment and optional Vercel static hosting. No external repository was created or pushed, and nothing was published. Free-plan quotas, cold starts and ephemeral storage apply.
 
 All user actions, including those remaining checks, are in [MANUAL_STEPS.md](../MANUAL_STEPS.md). The restricted Python subset and single-service deployment are intentional scope choices. Citation validation does not prove numerical entailment or causal identification; the critic remains fallible. Treat this as a transparent portfolio demonstration, not a production multi-tenant analytics service.
+
+## Follow-up deployment and live-provider checks
+
+The user requested a new readiness check. The local 111-test suite passed again, but a real Gemini request exposed an SDK issue that mock tests did not catch: `response_schema` rejected the next-action union's `oneOf`. Fixed the adapter to use the SDK's JSON Schema field, preserved tool-parameter dictionaries, and added an offline regression using the actual SDK config parser. The supported Google SDK range is now `>=2.25,<4`; the live check used 2.25.0 and the Linux image built with 3.7.0.
+
+The corrected live investigation finished in 36.29 seconds using seven Gemini method calls, one successful SQL query, zero tool errors and one critic-accepted cited claim. Its calculated regional means were exactly 100.5 and 50.5, with n=3 each. Sanitized before/after summaries and traces are in [the live smoke results](../eval/results/live-smoke/results.md). This is a single descriptive integration task, not a measured general reasoning accuracy or real-provider critic ablation.
+
+`docker build -t lens:verification .` passed. The image then passed `scripts/check_deployment.py` via stdin under `--memory=512m --cpus=1 --network=none`: real HTTP and SSE, two report findings, history, trace export and restricted Python computation all passed with zero tool errors. The check confirmed a non-root runtime and absence of `.env` from the image. Linux SQL and Python workers were exercised under their configured process/resource limits. This does not replace checking the eventual Render deployment.

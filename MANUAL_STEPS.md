@@ -1,4 +1,4 @@
-﻿# Manual steps — run and deploy Lens
+# Manual steps — run and deploy Lens
 
 Everything you need to do yourself is collected here. The application code and offline evaluation are already implemented. Use demo mode first, then connect a real free-tier model.
 
@@ -155,12 +155,18 @@ docker build -t lens .
 docker run --rm -p 8000:8000 --env-file .env -e LLM_PROVIDER=mock lens
 ```
 
-No Docker daemon was available during this repair, so an image build and a hosted Render deployment remain manual verification steps. The Python API and browser demo were tested locally.
+The image build and a local container smoke check now pass. The container was tested with 512 MB RAM, one CPU and external networking disabled. To repeat that offline check after building the image:
+
+```powershell
+Get-Content -Raw scripts/check_deployment.py | docker run --rm --memory=512m --cpus=1 --network=none -i lens python -
+```
+
+This temporary check starts and stops its own server and sends no provider requests. The hosted Render deployment still needs to be verified after you publish it.
 
 ## 9. Prepare the interview demo
 
 - Read `LEARNING_GUIDE.md` and explain the loop without looking at code.
-- Run one real-provider investigation, download its trace, and keep it alongside your demo plan. Real-provider performance has not been measured by the checked-in mock benchmark.
+- Run one real-provider investigation, download its trace, and keep it alongside your demo plan. One live Gemini comparison has passed, but real-provider root-cause performance has not been measured by the checked-in mock benchmark.
 - Open your free-host URL a minute before a demo, allowing the service to wake.
 - Explain one failed query and the agent's recovery, one rejected/withheld claim, and one limitation.
 - Put the repository URL and live demo URL on your resume. Describe what you built; only claim evaluation improvements your measured results support.

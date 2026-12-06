@@ -1,4 +1,4 @@
-﻿# Lens — Data Investigation Agent
+# Lens — Data Investigation Agent
 
 A small, inspectable agent that investigates uploaded CSVs: it chooses analyses, observes actual results, revises hypotheses, and submits cited claims to an independent critic.
 
@@ -96,11 +96,11 @@ Actual offline results (2 repeats × 6 cases per setting):
 | OFF | 12 | 33.3% | 0.000 | 0.0% | 0 | 3.00 | 6.00 |
 | ON | 12 | 33.3% | 0.000 | 0.0% | 0 | 3.00 | 7.00 |
 
-This is a **mock structural benchmark**, not real-model accuracy. The critic did not improve these results and added one batch request per run. Factor recovery requires an exact structured factor and planted segment match; it does not prove causal identification. False-conclusion scoring only catches wrong/null causal-factor claims; it misses some wrong associations and number mismatches. Zero causal claims makes the false-causal-claim metric trivially zero. Those limitations are documented beside the generated table. Real-provider evaluation has not been run in this session.
+This is a **mock structural benchmark**, not real-model accuracy. The critic did not improve these results and added one batch request per run. Factor recovery requires an exact structured factor and planted segment match; it does not prove causal identification. False-conclusion scoring only catches wrong/null causal-factor claims; it misses some wrong associations and number mismatches. Zero causal claims makes the false-causal-claim metric trivially zero. Those limitations are documented beside the generated table. A [live Gemini integration check](eval/results/live-smoke/results.md) now passes on a simple six-row comparison; this is not a real-model quality ablation.
 
 The older `python -m app.evaluation` sample-file smoke benchmark remains available. Its word-overlap/keyword metrics are legacy proxies; prefer the planted-data ablation for comparisons.
 
-Latest local verification: **111 offline tests passed**, plus a headless Chromium check of sample investigation, report citations, evidence tables, mobile layout/history and untrusted-text escaping. See [verification details](docs/verification.md).
+Latest local verification: **112 offline tests passed**, plus a headless Chromium UI check, one successful live Gemini investigation, and a network-disabled Docker smoke check under 512 MB / one CPU. The Docker check exercises HTTP/SSE/history/trace plus SQL and restricted Python workers. See [verification details](docs/verification.md).
 
 ## Free deployment and practical limits
 

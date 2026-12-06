@@ -1,4 +1,4 @@
-﻿# Learn and defend Lens in one day
+# Learn and defend Lens in one day
 
 Your main story: **“The model chooses analyses; controlled code computes the results; every reported claim points to evidence; a separate critic can reject it.”** You should be able to draw that on a whiteboard and explain every arrow.
 
@@ -105,7 +105,7 @@ The investigator explicitly judged a hypothesis supportive of cited results. It 
 
 **“Did the critic improve accuracy?”**
 
-The checked-in mock ablation showed no improvement: 33.3% factor recovery both ON and OFF, with one extra batch call when ON. Mock is deterministic and not a reasoning model. A real-provider experiment must be run before making a performance claim. A good result is a truthful measured result, including a negative one.
+The checked-in mock ablation showed no improvement: 33.3% factor recovery both ON and OFF, with one extra batch call when ON. Mock is deterministic and not a reasoning model. One simple live Gemini comparison passed after a schema adapter fix; a real-provider quality ablation is still needed before making a performance claim. A good result is a truthful measured result, including a negative one.
 
 **“Why isn't the evaluation score enough?”**
 

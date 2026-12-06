@@ -1,0 +1,17 @@
+{
+  "provider": "gemini",
+  "status": "failed",
+  "reason": "Gemini API call failed: 1 validation error for Schema\nproperties.decision.oneOf\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'$ref': '#/$defs/ToolCa.../$defs/ReviseDecision'}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+  "answer": "Inconclusive. No sufficiently supported claim was established.",
+  "claims": 0,
+  "metrics": {
+    "llm_calls": 3,
+    "by_provider": {
+      "gemini": 3
+    },
+    "steps": 1,
+    "tool_calls": 0,
+    "tool_errors": 0
+  },
+  "seconds": 10.68
+}

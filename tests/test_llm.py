@@ -14,6 +14,9 @@ from pydantic import BaseModel
 from app.config import Settings
 from app.llm_client import LLMClient, StructuredOutputError
 from app.llm_providers import LLMProvider, LLMProviderError, MockLLMProvider, _extract_iteration, _find_first_json_object
+from app.llm_providers import GeminiProvider, _gemini_compatible_schema
+from app.llm_schemas import AgentDecisionEnvelope
+from types import SimpleNamespace
 
 FAKE_PROFILE = {
     "dataset_id": "demo", "row_count": 100,
@@ -161,3 +164,28 @@ class TestLLMClient:
         with pytest.raises(StructuredOutputError):
             await client2.get_structured(system_prompt="", user_prompt="", schema=Greeting)
         assert always_wrong.call_count == 2
+
+
+async def test_gemini_next_action_union_uses_json_schema_api():
+    from google.genai import types
+    schema = AgentDecisionEnvelope.model_json_schema()
+    adapted = _gemini_compatible_schema(schema)
+    assert "oneOf" in adapted["properties"]["decision"]
+    assert "discriminator" not in adapted["properties"]["decision"]
+    assert adapted["$defs"]["ToolCallDecision"]["properties"]["type"]["enum"] == ["tool_call"]
+    assert adapted["$defs"]["ToolCallDecision"]["properties"]["tool_parameters"]["additionalProperties"] is True
+    expected = {"decision":{"type":"tool_call","tool_name":"run_sql",
+                             "tool_parameters":{"dataset_id":"demo","query":"SELECT 1"}}}
+    def generate(**kwargs):
+        config = kwargs["config"]
+        assert "response_schema" not in config
+        # Exercise the real SDK config parser without sending an API request.
+        parsed = types.GenerateContentConfig.model_validate(config)
+        assert parsed.response_json_schema == adapted
+        return SimpleNamespace(text=json.dumps(expected))
+    provider = GeminiProvider.__new__(GeminiProvider)
+    provider._model = "test-model"
+    provider._client = SimpleNamespace(models=SimpleNamespace(generate_content=generate))
+    raw = await provider.complete_json(system_prompt="test", user_prompt="test", json_schema=schema, schema_name="AgentDecision")
+    decision = AgentDecisionEnvelope.model_validate_json(raw).decision
+    assert decision.tool_parameters["query"] == "SELECT 1"
