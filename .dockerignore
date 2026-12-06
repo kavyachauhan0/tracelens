@@ -1,0 +1,17 @@
+.env
+.env.*
+venv
+.venv
+.git
+.test_runs
+.pytest_cache
+__pycache__
+**/__pycache__
+data
+*.db
+*.duckdb
+eval
+tests
+node_modules
+docs
+*.md

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An autonomous data investigator that tests hypotheses, runs controlled analyses and backs its answers with inspectable evidence.">
+<meta name="theme-color" content="#101b31">
+<title>Lens — Data Investigation Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23365bf5'/%3E%3Ccircle cx='18' cy='18' r='9' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='m25 25 7 7' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" aria-label="Workspace navigation">
+  <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 11l2 2 4-5"/></svg></span><div>lens<small>DATA INVESTIGATOR</small></div></div>
+  <nav><button class="nav-btn active" id="new-run"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Investigation studio</button></nav>
+  <section><p class="eyebrow">Recent investigations</p><div id="history" class="history-list"><span class="side-note">Your investigations will appear here.</span></div></section>
+  <div class="sidebar-footer"><strong>Curiosity, with a paper trail.</strong>Every finding links to the analysis behind it. Inspect the evidence, not just the answer.</div>
+  <span class="side-note">Built with Python · DuckDB · LLMs</span>
+</aside>
+<div class="main">
+<header class="topbar"><div class="breadcrumb"><b class="mobile-brand">lens.</b><span>Workspace /</span><strong>Investigation studio</strong></div><div class="top-actions"><span class="pill" id="connection-status"><i class="dot blink"></i>Connecting</span><button class="ghost" id="open-history">History</button><button class="ghost" id="open-settings">Settings</button></div></header>
+<main class="content">
+  <section class="hero"><div><div class="eyebrow"><span>✧</span> YOUR AUTONOMOUS DATA INVESTIGATOR</div><h1>Good questions.<br><span>Evidence-backed answers.</span></h1><p>Give your data a second look. Lens tests hypotheses, follows the evidence, and shows you how it reached each finding.</p></div><div class="hero-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m8 12 3 3 5-6"/></svg>Independent claim review</div></section>
+  <section class="stats" aria-label="Investigation metrics">
+    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></span><div><strong id="stat-rows">—</strong><small>Rows ready to explore</small></div></div>
+    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19V9m7 10V4m7 15v-7"/><circle cx="5" cy="6" r="1"/><circle cx="19" cy="9" r="1"/></svg></span><div><strong id="stat-steps">0 / 8</strong><small>Investigation steps</small></div></div>
+    <div class="stat"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4H5v16h14V4h-3M9 3h6v4H9zM8 12l2 2 5-4M8 17h8"/></svg></span><div><strong id="stat-claims">0</strong><small>Evidence-backed findings</small></div></div>
+  </section>
+  <div class="workspace">
+    <div class="setup">
+      <section class="card"><div class="card-body"><div class="card-title"><h2><span class="step-number">1</span>Your data</h2><span class="tag">CSV</span></div>
+        <label class="dropzone" id="dropzone"><span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V3m-4 4 4-4 4 4M4 15v5h16v-5"/></svg></span><strong>Drop your CSV files here</strong><small>or <b>browse files</b> · up to 5 MB each</small><input type="file" id="file-input" accept=".csv" multiple aria-label="Upload CSV datasets"></label>
+        <div id="upload-status" class="notice" role="status" aria-live="polite"></div>
+        <div id="datasets"></div>
+        <details id="schema-details" class="hidden"><summary class="schema-toggle">Explore columns</summary><div id="schema-list" class="schema-list"></div></details>
+        <p class="sample-label">No dataset handy? Try a sample</p><div class="samples"><button class="sample-btn" data-demo="orders">↗ Ecommerce</button><button class="sample-btn" data-demo="support">↗ Support</button><button class="sample-btn" data-demo="students">↗ Students</button></div>
+      </div></section>
+      <section class="card"><div class="card-body"><div class="card-title"><h2><span class="step-number">2</span>Follow your curiosity</h2></div><label for="question-input" class="question-label">What would you like to understand?</label><textarea id="question-input" maxlength="2000" placeholder="Why did revenue fall? What changed across regions?" rows="4"></textarea><button class="prompt-suggestion" id="suggest-question">↳ Suggest a question from my columns</button><button id="ask-button" class="primary full" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>Start investigation<span aria-hidden="true">→</span></button><p id="mode-note" class="privacy-note">Demo mode is free and runs without API keys.</p></div></section>
+    </div>
+    <section class="card work-panel" aria-label="Investigation workspace">
+      <div class="work-header"><div class="tabs" role="tablist" aria-label="Investigation views"><button class="tab" id="tab-report" role="tab" data-tab="report" aria-selected="true" aria-controls="panel-report">Report</button><button class="tab" id="tab-evidence" role="tab" data-tab="evidence" aria-selected="false" aria-controls="panel-evidence" tabindex="-1">Evidence <span class="tab-count" id="evidence-count">0</span></button><button class="tab" id="tab-activity" role="tab" data-tab="activity" aria-selected="false" aria-controls="panel-activity" tabindex="-1">Activity <span class="tab-count" id="activity-count">0</span></button></div><span class="pill" id="workspace-state">Ready to explore</span></div>
+      <div class="run-bar hidden" id="run-bar" role="status" aria-live="polite"><div class="run-line"><span id="run-spinner" class="spinner"></span><strong id="run-status">Planning investigation</strong><span id="run-percent" class="muted">0%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+      <div id="panel-report" class="tab-panel" role="tabpanel" aria-labelledby="tab-report"><div id="empty-state" class="empty-state"><svg class="empty-art" viewBox="0 0 220 170" fill="none" aria-hidden="true"><ellipse cx="110" cy="142" rx="79" ry="13" fill="#f0f3fa"/><circle cx="108" cy="80" r="61" fill="#f5f7ff"/><path d="M45 59h105v76H45z" fill="white" stroke="#dbe3f3"/><path d="M45 59h105v17H45z" fill="#f0f4ff"/><circle cx="55" cy="67" r="2" fill="#b2c1eb"/><circle cx="62" cy="67" r="2" fill="#d1daf0"/><path d="M60 89h29m-29 9h21m-21 9h32m-32 9h24" stroke="#dde5f6" stroke-width="4" stroke-linecap="round"/><rect x="100" y="103" width="9" height="20" rx="2" fill="#bdccff"/><rect x="114" y="91" width="9" height="32" rx="2" fill="#8fa6fb"/><rect x="128" y="83" width="9" height="40" rx="2" fill="#526ff4"/><circle cx="151" cy="62" r="30" fill="#eaf0ff" stroke="#c6d3ff"/><circle cx="150" cy="61" r="20" fill="white" stroke="#6480fa" stroke-width="3"/><path d="m166 78 17 19" stroke="#365bf5" stroke-width="7" stroke-linecap="round"/><path d="m141 61 6 6 12-14" stroke="#365bf5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 39v10m-5-5h10M179 117v8m-4-4h8" stroke="#b1c3fb" stroke-width="2" stroke-linecap="round"/><circle cx="183" cy="38" r="3" fill="#d4dfff"/></svg><h2>Your next insight starts here.</h2><p>Upload a dataset and ask a question.<br>Watch the investigation unfold, one piece of evidence at a time.</p><div class="empty-steps"><span><i>1</i> Upload data</span><span><i>2</i> Ask a question</span><span><i>3</i> Explore findings</span></div></div><div id="report-content"></div></div>
+      <div id="panel-evidence" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-evidence"><p class="muted" id="evidence-empty">Tool results, exact queries, and charts will appear here.</p><div id="evidence-content"></div></div>
+      <div id="panel-activity" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-activity"><p class="report-section-title" style="margin-top:0">Hypotheses</p><div id="hypotheses" class="hypotheses"><p class="muted">The investigator will propose hypotheses after reading your data profile.</p></div><p class="report-section-title">Investigation timeline</p><div id="timeline" class="timeline"></div><div id="critic-content"></div></div>
+    </section>
+  </div>
+  <footer class="footer"><span>Lens / Data Investigation Agent</span><span>Plan → Analyze → Observe → Review</span></footer>
+</main>
+</div>
+</div>
+<dialog class="settings-dialog" id="history-dialog"><h2>Recent investigations</h2><div id="history-mobile"></div><div class="dialog-actions"><button class="ghost" id="close-history">Close</button></div></dialog>
+<dialog class="settings-dialog" id="settings-dialog"><form id="settings-form"><h2>Workspace settings</h2><p>Keep the API address empty when the frontend and backend run together.</p><label for="api-url">Backend URL (optional)</label><input id="api-url" type="url" placeholder="https://your-service.onrender.com"><label for="access-password">Demo access password (if configured)</label><input id="access-password" type="password" autocomplete="current-password" placeholder="Provided by the project owner"><p>The password is kept in this tab’s memory. Provider API keys belong only on the server.</p><div class="dialog-actions"><button type="button" class="ghost" id="close-settings">Cancel</button><button class="primary" type="submit">Connect</button></div></form></dialog>
+</body>
+</html>
