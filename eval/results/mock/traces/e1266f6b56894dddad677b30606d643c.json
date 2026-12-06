@@ -1,0 +1,751 @@
+{
+  "version": 1,
+  "investigation_id": "e1266f6b56894dddad677b30606d643c",
+  "question": "What explains the differences in active_minutes? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+  "dataset_ids": [
+    "evaluation"
+  ],
+  "status": "finished",
+  "finish_reason": "Enough cited evidence reviewed",
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across device.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "active_minutes",
+            "group_col": "device",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "active_minutes broken down by device across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "desktop",
+              "n": 160,
+              "mean": 40.99497562499999,
+              "median": 40.9612
+            },
+            {
+              "group": "mobile",
+              "n": 160,
+              "mean": 40.990764375,
+              "median": 40.989599999999996
+            }
+          ],
+          "group_column": "device",
+          "metric_column": "active_minutes",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:38.614426+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across release.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "active_minutes",
+            "group_col": "release",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "active_minutes broken down by release across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "v1",
+              "n": 160,
+              "mean": 50.00367750000001,
+              "median": 49.9852
+            },
+            {
+              "group": "v2",
+              "n": 160,
+              "mean": 31.982062499999973,
+              "median": 31.9883
+            }
+          ],
+          "group_column": "release",
+          "metric_column": "active_minutes",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:39.369483+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "final",
+        "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."
+      },
+      "result": {
+        "reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ],
+        "pending_claims": []
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:39.374886+00:00"
+    }
+  ],
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "e1266f6b56894dddad677b30606d643c",
+      "provider": "mock",
+      "critic_enabled": true,
+      "timestamp": "2026-12-06T04:44:37.775670+00:00"
+    },
+    {
+      "event": "PROFILED_DATA",
+      "row_count": 320,
+      "timestamp": "2026-12-06T04:44:37.800641+00:00"
+    },
+    {
+      "event": "MAPPED_QUESTION",
+      "objective": {
+        "objective": "Identify drivers of change in active_minutes",
+        "target_metric_column": "active_minutes",
+        "time_column": null,
+        "comparison_period": null,
+        "candidate_dimension_columns": [
+          "device",
+          "release",
+          "acquisition"
+        ],
+        "needs_clarification": false,
+        "clarification_message": null
+      },
+      "timestamp": "2026-12-06T04:44:37.801842+00:00"
+    },
+    {
+      "event": "GENERATING_HYPOTHESES",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "description": "The change is concentrated in a subset of device",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on device"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h2",
+          "description": "The change is concentrated in a subset of release",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on release"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h3",
+          "description": "The change is concentrated in a subset of acquisition",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on acquisition"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        }
+      ],
+      "timestamp": "2026-12-06T04:44:37.802568+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 24,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:37.802583+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric_col": "active_minutes",
+          "group_col": "device",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across device.",
+      "timestamp": "2026-12-06T04:44:37.810763+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "active_minutes broken down by device across 2 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "desktop",
+            "n": 160,
+            "mean": 40.99497562499999,
+            "median": 40.9612
+          },
+          {
+            "group": "mobile",
+            "n": 160,
+            "mean": 40.990764375,
+            "median": 40.989599999999996
+          }
+        ],
+        "group_column": "device",
+        "metric_column": "active_minutes",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T04:44:38.614408+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across device.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "active_minutes",
+            "group_col": "device",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "active_minutes broken down by device across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "desktop",
+              "n": 160,
+              "mean": 40.99497562499999,
+              "median": 40.9612
+            },
+            {
+              "group": "mobile",
+              "n": 160,
+              "mean": 40.990764375,
+              "median": 40.989599999999996
+            }
+          ],
+          "group_column": "device",
+          "metric_column": "active_minutes",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:38.614426+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 33,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:38.614437+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s2",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric_col": "active_minutes",
+          "group_col": "release",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across release.",
+      "timestamp": "2026-12-06T04:44:38.618687+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s2",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "active_minutes broken down by release across 2 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "v1",
+            "n": 160,
+            "mean": 50.00367750000001,
+            "median": 49.9852
+          },
+          {
+            "group": "v2",
+            "n": 160,
+            "mean": 31.982062499999973,
+            "median": 31.9883
+          }
+        ],
+        "group_column": "release",
+        "metric_column": "active_minutes",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T04:44:39.369471+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across release.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "active_minutes",
+            "group_col": "release",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "active_minutes broken down by release across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "v1",
+              "n": 160,
+              "mean": 50.00367750000001,
+              "median": 49.9852
+            },
+            {
+              "group": "v2",
+              "n": 160,
+              "mean": 31.982062499999973,
+              "median": 31.9883
+            }
+          ],
+          "group_column": "release",
+          "metric_column": "active_minutes",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:39.369483+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 43,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:39.369490+00:00"
+    },
+    {
+      "event": "CRITIC_REVIEW",
+      "reviews": [
+        {
+          "claim_id": "c1",
+          "verdict": "accept",
+          "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+          "requested_analysis": ""
+        },
+        {
+          "claim_id": "c2",
+          "verdict": "accept",
+          "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+          "requested_analysis": ""
+        }
+      ],
+      "enabled": true,
+      "timestamp": "2026-12-06T04:44:39.374851+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "final",
+        "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."
+      },
+      "result": {
+        "reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ],
+        "pending_claims": []
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:39.374886+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "e1266f6b56894dddad677b30606d643c",
+      "status": "finished",
+      "reason": "Enough cited evidence reviewed",
+      "report": {
+        "question": "What explains the differences in active_minutes? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+        "confirmed_findings": [
+          "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison.",
+          "Mean active_minutes by release: v1 = 50.00 (n=160), v2 = 31.98 (n=160). This is a descriptive comparison."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "device",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Mean active_minutes by release: v1 = 50.00 (n=160), v2 = 31.98 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "release",
+            "tool": "run_analysis",
+            "result": "See s2",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [
+          "The change is concentrated in a subset of device",
+          "The change is concentrated in a subset of release",
+          "The change is concentrated in a subset of acquisition"
+        ],
+        "limitations": [
+          "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+          "Only selected dimensions were compared; time effects and confounding were not tested.",
+          "Associations and group differences do not establish causation; unmeasured confounders may remain."
+        ],
+        "answer": "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison. [s1]",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [
+          {
+            "id": "c1",
+            "claim": "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "device",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Mean active_minutes by release: v1 = 50.00 (n=160), v2 = 31.98 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "release",
+            "tool": "run_analysis",
+            "result": "See s2",
+            "hypothesis_id": ""
+          }
+        ],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "evaluation",
+                "metric_col": "active_minutes",
+                "group_col": "device",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          },
+          {
+            "step_id": "s2",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "evaluation",
+                "metric_col": "active_minutes",
+                "group_col": "release",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ]
+      },
+      "metrics": {
+        "llm_calls": 7,
+        "by_provider": {
+          "mock": 7
+        },
+        "steps": 3,
+        "tool_calls": 2,
+        "tool_errors": 0
+      },
+      "timestamp": "2026-12-06T04:44:39.374905+00:00"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "description": "The change is concentrated in a subset of device",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on device"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h2",
+      "description": "The change is concentrated in a subset of release",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on release"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h3",
+      "description": "The change is concentrated in a subset of acquisition",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on acquisition"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    }
+  ],
+  "metrics": {
+    "llm_calls": 7,
+    "by_provider": {
+      "mock": 7
+    },
+    "steps": 3,
+    "tool_calls": 2,
+    "tool_errors": 0
+  },
+  "report": {
+    "question": "What explains the differences in active_minutes? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+    "confirmed_findings": [
+      "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison.",
+      "Mean active_minutes by release: v1 = 50.00 (n=160), v2 = 31.98 (n=160). This is a descriptive comparison."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "device",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Mean active_minutes by release: v1 = 50.00 (n=160), v2 = 31.98 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "release",
+        "tool": "run_analysis",
+        "result": "See s2",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [
+      "The change is concentrated in a subset of device",
+      "The change is concentrated in a subset of release",
+      "The change is concentrated in a subset of acquisition"
+    ],
+    "limitations": [
+      "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+      "Only selected dimensions were compared; time effects and confounding were not tested.",
+      "Associations and group differences do not establish causation; unmeasured confounders may remain."
+    ],
+    "answer": "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison. [s1]",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [
+      {
+        "id": "c1",
+        "claim": "Mean active_minutes by device: desktop = 40.99 (n=160), mobile = 40.99 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "device",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Mean active_minutes by release: v1 = 50.00 (n=160), v2 = 31.98 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "release",
+        "tool": "run_analysis",
+        "result": "See s2",
+        "hypothesis_id": ""
+      }
+    ],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "active_minutes",
+            "group_col": "device",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      },
+      {
+        "step_id": "s2",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "active_minutes",
+            "group_col": "release",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": [
+      {
+        "claim_id": "c1",
+        "verdict": "accept",
+        "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+        "requested_analysis": ""
+      },
+      {
+        "claim_id": "c2",
+        "verdict": "accept",
+        "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+        "requested_analysis": ""
+      }
+    ]
+  }
+}

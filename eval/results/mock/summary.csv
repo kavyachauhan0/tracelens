@@ -1,0 +1,3 @@
+provider,critic,runs,root_cause_accuracy,accuracy_stdev_across_repeats,false_conclusion_rate,false_conclusions,causal_claims,mean_steps,tool_error_rate,mean_llm_calls
+mock,False,12,0.3333333333333333,0.0,0.0,0,0,3,0.0,6
+mock,True,12,0.3333333333333333,0.0,0.0,0,0,3,0.0,7

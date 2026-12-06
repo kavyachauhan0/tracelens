@@ -1,0 +1,751 @@
+{
+  "version": 1,
+  "investigation_id": "6f2abada19774a98a9b8f691dbfb46e0",
+  "question": "What explains the differences in duration_hours? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+  "dataset_ids": [
+    "evaluation"
+  ],
+  "status": "finished",
+  "finish_reason": "Enough cited evidence reviewed",
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across day_type.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "duration_hours",
+            "group_col": "day_type",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "duration_hours broken down by day_type across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "weekend",
+              "n": 160,
+              "mean": 6.368615000000002,
+              "median": 5.0938
+            },
+            {
+              "group": "weekday",
+              "n": 160,
+              "mean": 6.3411018750000006,
+              "median": 5.08245
+            }
+          ],
+          "group_column": "day_type",
+          "metric_column": "duration_hours",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:40.321306+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across color_label.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "duration_hours",
+            "group_col": "color_label",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "duration_hours broken down by color_label across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "green",
+              "n": 64,
+              "mean": 6.410492187500001,
+              "median": 5.1244499999999995
+            },
+            {
+              "group": "blue",
+              "n": 256,
+              "mean": 6.340950000000002,
+              "median": 5.08705
+            }
+          ],
+          "group_column": "color_label",
+          "metric_column": "duration_hours",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:41.125214+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "final",
+        "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."
+      },
+      "result": {
+        "reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ],
+        "pending_claims": []
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:41.131714+00:00"
+    }
+  ],
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "6f2abada19774a98a9b8f691dbfb46e0",
+      "provider": "mock",
+      "critic_enabled": true,
+      "timestamp": "2026-12-06T04:44:39.401783+00:00"
+    },
+    {
+      "event": "PROFILED_DATA",
+      "row_count": 320,
+      "timestamp": "2026-12-06T04:44:39.424841+00:00"
+    },
+    {
+      "event": "MAPPED_QUESTION",
+      "objective": {
+        "objective": "Identify drivers of change in duration_hours",
+        "target_metric_column": "duration_hours",
+        "time_column": null,
+        "comparison_period": null,
+        "candidate_dimension_columns": [
+          "day_type",
+          "color_label",
+          "machine"
+        ],
+        "needs_clarification": false,
+        "clarification_message": null
+      },
+      "timestamp": "2026-12-06T04:44:39.426479+00:00"
+    },
+    {
+      "event": "GENERATING_HYPOTHESES",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "description": "The change is concentrated in a subset of day_type",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on day_type"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h2",
+          "description": "The change is concentrated in a subset of color_label",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on color_label"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h3",
+          "description": "The change is concentrated in a subset of machine",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on machine"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        }
+      ],
+      "timestamp": "2026-12-06T04:44:39.427311+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 24,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:39.427326+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric_col": "duration_hours",
+          "group_col": "day_type",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across day_type.",
+      "timestamp": "2026-12-06T04:44:39.430708+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "duration_hours broken down by day_type across 2 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "weekend",
+            "n": 160,
+            "mean": 6.368615000000002,
+            "median": 5.0938
+          },
+          {
+            "group": "weekday",
+            "n": 160,
+            "mean": 6.3411018750000006,
+            "median": 5.08245
+          }
+        ],
+        "group_column": "day_type",
+        "metric_column": "duration_hours",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T04:44:40.321293+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across day_type.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "duration_hours",
+            "group_col": "day_type",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "duration_hours broken down by day_type across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "weekend",
+              "n": 160,
+              "mean": 6.368615000000002,
+              "median": 5.0938
+            },
+            {
+              "group": "weekday",
+              "n": 160,
+              "mean": 6.3411018750000006,
+              "median": 5.08245
+            }
+          ],
+          "group_column": "day_type",
+          "metric_column": "duration_hours",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:40.321306+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 33,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:40.321312+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s2",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric_col": "duration_hours",
+          "group_col": "color_label",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across color_label.",
+      "timestamp": "2026-12-06T04:44:40.324155+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s2",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "duration_hours broken down by color_label across 2 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "green",
+            "n": 64,
+            "mean": 6.410492187500001,
+            "median": 5.1244499999999995
+          },
+          {
+            "group": "blue",
+            "n": 256,
+            "mean": 6.340950000000002,
+            "median": 5.08705
+          }
+        ],
+        "group_column": "color_label",
+        "metric_column": "duration_hours",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T04:44:41.125204+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across color_label.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "duration_hours",
+            "group_col": "color_label",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "duration_hours broken down by color_label across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "green",
+              "n": 64,
+              "mean": 6.410492187500001,
+              "median": 5.1244499999999995
+            },
+            {
+              "group": "blue",
+              "n": 256,
+              "mean": 6.340950000000002,
+              "median": 5.08705
+            }
+          ],
+          "group_column": "color_label",
+          "metric_column": "duration_hours",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:41.125214+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 43,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:41.125220+00:00"
+    },
+    {
+      "event": "CRITIC_REVIEW",
+      "reviews": [
+        {
+          "claim_id": "c1",
+          "verdict": "accept",
+          "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+          "requested_analysis": ""
+        },
+        {
+          "claim_id": "c2",
+          "verdict": "accept",
+          "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+          "requested_analysis": ""
+        }
+      ],
+      "enabled": true,
+      "timestamp": "2026-12-06T04:44:41.131669+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "final",
+        "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."
+      },
+      "result": {
+        "reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ],
+        "pending_claims": []
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:41.131714+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "6f2abada19774a98a9b8f691dbfb46e0",
+      "status": "finished",
+      "reason": "Enough cited evidence reviewed",
+      "report": {
+        "question": "What explains the differences in duration_hours? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+        "confirmed_findings": [
+          "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison.",
+          "Mean duration_hours by color_label: green = 6.41 (n=64), blue = 6.34 (n=256). This is a descriptive comparison."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "day_type",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Mean duration_hours by color_label: green = 6.41 (n=64), blue = 6.34 (n=256). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "color_label",
+            "tool": "run_analysis",
+            "result": "See s2",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [
+          "The change is concentrated in a subset of day_type",
+          "The change is concentrated in a subset of color_label",
+          "The change is concentrated in a subset of machine"
+        ],
+        "limitations": [
+          "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+          "Only selected dimensions were compared; time effects and confounding were not tested.",
+          "Associations and group differences do not establish causation; unmeasured confounders may remain."
+        ],
+        "answer": "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison. [s1]",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [
+          {
+            "id": "c1",
+            "claim": "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "day_type",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Mean duration_hours by color_label: green = 6.41 (n=64), blue = 6.34 (n=256). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "color_label",
+            "tool": "run_analysis",
+            "result": "See s2",
+            "hypothesis_id": ""
+          }
+        ],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "evaluation",
+                "metric_col": "duration_hours",
+                "group_col": "day_type",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          },
+          {
+            "step_id": "s2",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "evaluation",
+                "metric_col": "duration_hours",
+                "group_col": "color_label",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+            "requested_analysis": ""
+          }
+        ]
+      },
+      "metrics": {
+        "llm_calls": 7,
+        "by_provider": {
+          "mock": 7
+        },
+        "steps": 3,
+        "tool_calls": 2,
+        "tool_errors": 0
+      },
+      "timestamp": "2026-12-06T04:44:41.131741+00:00"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "description": "The change is concentrated in a subset of day_type",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on day_type"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h2",
+      "description": "The change is concentrated in a subset of color_label",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on color_label"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h3",
+      "description": "The change is concentrated in a subset of machine",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on machine"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    }
+  ],
+  "metrics": {
+    "llm_calls": 7,
+    "by_provider": {
+      "mock": 7
+    },
+    "steps": 3,
+    "tool_calls": 2,
+    "tool_errors": 0
+  },
+  "report": {
+    "question": "What explains the differences in duration_hours? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+    "confirmed_findings": [
+      "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison.",
+      "Mean duration_hours by color_label: green = 6.41 (n=64), blue = 6.34 (n=256). This is a descriptive comparison."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "day_type",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Mean duration_hours by color_label: green = 6.41 (n=64), blue = 6.34 (n=256). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "color_label",
+        "tool": "run_analysis",
+        "result": "See s2",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [
+      "The change is concentrated in a subset of day_type",
+      "The change is concentrated in a subset of color_label",
+      "The change is concentrated in a subset of machine"
+    ],
+    "limitations": [
+      "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+      "Only selected dimensions were compared; time effects and confounding were not tested.",
+      "Associations and group differences do not establish causation; unmeasured confounders may remain."
+    ],
+    "answer": "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison. [s1]",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [
+      {
+        "id": "c1",
+        "claim": "Mean duration_hours by day_type: weekend = 6.37 (n=160), weekday = 6.34 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "day_type",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Mean duration_hours by color_label: green = 6.41 (n=64), blue = 6.34 (n=256). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "color_label",
+        "tool": "run_analysis",
+        "result": "See s2",
+        "hypothesis_id": ""
+      }
+    ],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "duration_hours",
+            "group_col": "day_type",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      },
+      {
+        "step_id": "s2",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "duration_hours",
+            "group_col": "color_label",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": [
+      {
+        "claim_id": "c1",
+        "verdict": "accept",
+        "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+        "requested_analysis": ""
+      },
+      {
+        "claim_id": "c2",
+        "verdict": "accept",
+        "reason": "Demo structural review: cited descriptive evidence present; not a semantic LLM review.",
+        "requested_analysis": ""
+      }
+    ]
+  }
+}

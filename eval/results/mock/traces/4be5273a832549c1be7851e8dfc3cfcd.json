@@ -1,0 +1,686 @@
+{
+  "version": 1,
+  "investigation_id": "4be5273a832549c1be7851e8dfc3cfcd",
+  "question": "What explains the differences in score? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+  "dataset_ids": [
+    "evaluation"
+  ],
+  "status": "finished",
+  "finish_reason": "Enough cited evidence reviewed",
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across window.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "score",
+            "group_col": "window",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "score broken down by window across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "first",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            },
+            {
+              "group": "second",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            }
+          ],
+          "group_column": "window",
+          "metric_column": "score",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:32.178037+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across cohort.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "score",
+            "group_col": "cohort",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "score broken down by cohort across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "A",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            },
+            {
+              "group": "B",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            }
+          ],
+          "group_column": "cohort",
+          "metric_column": "score",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:32.952720+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "final",
+        "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."
+      },
+      "result": {
+        "reviews": [],
+        "pending_claims": []
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:32.959489+00:00"
+    }
+  ],
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "4be5273a832549c1be7851e8dfc3cfcd",
+      "provider": "mock",
+      "critic_enabled": false,
+      "timestamp": "2026-12-06T04:44:31.427565+00:00"
+    },
+    {
+      "event": "PROFILED_DATA",
+      "row_count": 320,
+      "timestamp": "2026-12-06T04:44:31.451562+00:00"
+    },
+    {
+      "event": "MAPPED_QUESTION",
+      "objective": {
+        "objective": "Identify drivers of change in score",
+        "target_metric_column": "score",
+        "time_column": null,
+        "comparison_period": null,
+        "candidate_dimension_columns": [
+          "window",
+          "cohort",
+          "channel"
+        ],
+        "needs_clarification": false,
+        "clarification_message": null
+      },
+      "timestamp": "2026-12-06T04:44:31.453374+00:00"
+    },
+    {
+      "event": "GENERATING_HYPOTHESES",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "description": "The change is concentrated in a subset of cohort",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on cohort"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h2",
+          "description": "The change is concentrated in a subset of window",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on window"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h3",
+          "description": "The change is concentrated in a subset of channel",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "group-by breakdown on channel"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        }
+      ],
+      "timestamp": "2026-12-06T04:44:31.454138+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 24,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:31.454150+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric_col": "score",
+          "group_col": "window",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across window.",
+      "timestamp": "2026-12-06T04:44:31.457478+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "score broken down by window across 2 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "first",
+            "n": 160,
+            "mean": 12.0,
+            "median": 12.0
+          },
+          {
+            "group": "second",
+            "n": 160,
+            "mean": 12.0,
+            "median": 12.0
+          }
+        ],
+        "group_column": "window",
+        "metric_column": "score",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T04:44:32.178023+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across window.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "score",
+            "group_col": "window",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "score broken down by window across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "first",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            },
+            {
+              "group": "second",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            }
+          ],
+          "group_column": "window",
+          "metric_column": "score",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:32.178037+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 33,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:32.178046+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s2",
+      "tool": "run_analysis",
+      "parameters": {
+        "tool_name": "compare_groups",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric_col": "score",
+          "group_col": "cohort",
+          "tool_name": "compare_groups"
+        }
+      },
+      "reasoning": "Demo policy: compare the measured values across cohort.",
+      "timestamp": "2026-12-06T04:44:32.182792+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s2",
+      "tool_name": "run_analysis",
+      "success": true,
+      "summary": "score broken down by cohort across 2 group(s), highest mean first.",
+      "data": {
+        "groups": [
+          {
+            "group": "A",
+            "n": 160,
+            "mean": 12.0,
+            "median": 12.0
+          },
+          {
+            "group": "B",
+            "n": 160,
+            "mean": 12.0,
+            "median": 12.0
+          }
+        ],
+        "group_column": "cohort",
+        "metric_column": "score",
+        "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-06T04:44:32.952708+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Demo policy: compare the measured values across cohort.",
+        "tool_name": "run_analysis",
+        "tool_parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "score",
+            "group_col": "cohort",
+            "tool_name": "compare_groups"
+          }
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "tool_name": "run_analysis",
+        "success": true,
+        "summary": "score broken down by cohort across 2 group(s), highest mean first.",
+        "data": {
+          "groups": [
+            {
+              "group": "A",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            },
+            {
+              "group": "B",
+              "n": 160,
+              "mean": 12.0,
+              "median": 12.0
+            }
+          ],
+          "group_column": "cohort",
+          "metric_column": "score",
+          "note": "At most 20 groups by highest mean; excluded groups can change interpretation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:32.952720+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 43,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-06T04:44:32.952727+00:00"
+    },
+    {
+      "event": "CRITIC_REVIEW",
+      "reviews": [],
+      "enabled": false,
+      "timestamp": "2026-12-06T04:44:32.959434+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "final",
+        "reasoning": "Demo policy has finished its descriptive comparisons; causal explanations remain untested."
+      },
+      "result": {
+        "reviews": [],
+        "pending_claims": []
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-06T04:44:32.959489+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "4be5273a832549c1be7851e8dfc3cfcd",
+      "status": "finished",
+      "reason": "Enough cited evidence reviewed",
+      "report": {
+        "question": "What explains the differences in score? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+        "confirmed_findings": [
+          "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison.",
+          "Mean score by cohort: A = 12.00 (n=160), B = 12.00 (n=160). This is a descriptive comparison."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "window",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Mean score by cohort: A = 12.00 (n=160), B = 12.00 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "cohort",
+            "tool": "run_analysis",
+            "result": "See s2",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [
+          "The change is concentrated in a subset of cohort",
+          "The change is concentrated in a subset of window",
+          "The change is concentrated in a subset of channel"
+        ],
+        "limitations": [
+          "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+          "Only selected dimensions were compared; time effects and confounding were not tested.",
+          "Associations and group differences do not establish causation; unmeasured confounders may remain."
+        ],
+        "answer": "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison. [s1]",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [
+          {
+            "id": "c1",
+            "claim": "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "window",
+            "tool": "run_analysis",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Mean score by cohort: A = 12.00 (n=160), B = 12.00 (n=160). This is a descriptive comparison.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "cohort",
+            "tool": "run_analysis",
+            "result": "See s2",
+            "hypothesis_id": ""
+          }
+        ],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "evaluation",
+                "metric_col": "score",
+                "group_col": "window",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          },
+          {
+            "step_id": "s2",
+            "tool": "run_analysis",
+            "parameters": {
+              "tool_name": "compare_groups",
+              "parameters": {
+                "dataset_id": "evaluation",
+                "metric_col": "score",
+                "group_col": "cohort",
+                "tool_name": "compare_groups"
+              }
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 6,
+        "by_provider": {
+          "mock": 6
+        },
+        "steps": 3,
+        "tool_calls": 2,
+        "tool_errors": 0
+      },
+      "timestamp": "2026-12-06T04:44:32.959520+00:00"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "description": "The change is concentrated in a subset of cohort",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on cohort"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h2",
+      "description": "The change is concentrated in a subset of window",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on window"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h3",
+      "description": "The change is concentrated in a subset of channel",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "group-by breakdown on channel"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    }
+  ],
+  "metrics": {
+    "llm_calls": 6,
+    "by_provider": {
+      "mock": 6
+    },
+    "steps": 3,
+    "tool_calls": 2,
+    "tool_errors": 0
+  },
+  "report": {
+    "question": "What explains the differences in score? Compare alternative explanations, time windows and possible confounding; report no supported driver if the data is insufficient.",
+    "confirmed_findings": [
+      "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison.",
+      "Mean score by cohort: A = 12.00 (n=160), B = 12.00 (n=160). This is a descriptive comparison."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "window",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Mean score by cohort: A = 12.00 (n=160), B = 12.00 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "cohort",
+        "tool": "run_analysis",
+        "result": "See s2",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [
+      "The change is concentrated in a subset of cohort",
+      "The change is concentrated in a subset of window",
+      "The change is concentrated in a subset of channel"
+    ],
+    "limitations": [
+      "Demo mode uses a deterministic comparison policy, not LLM reasoning.",
+      "Only selected dimensions were compared; time effects and confounding were not tested.",
+      "Associations and group differences do not establish causation; unmeasured confounders may remain."
+    ],
+    "answer": "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison. [s1]",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [
+      {
+        "id": "c1",
+        "claim": "Mean score by window: first = 12.00 (n=160), second = 12.00 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "window",
+        "tool": "run_analysis",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Mean score by cohort: A = 12.00 (n=160), B = 12.00 (n=160). This is a descriptive comparison.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "cohort",
+        "tool": "run_analysis",
+        "result": "See s2",
+        "hypothesis_id": ""
+      }
+    ],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "score",
+            "group_col": "window",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      },
+      {
+        "step_id": "s2",
+        "tool": "run_analysis",
+        "parameters": {
+          "tool_name": "compare_groups",
+          "parameters": {
+            "dataset_id": "evaluation",
+            "metric_col": "score",
+            "group_col": "cohort",
+            "tool_name": "compare_groups"
+          }
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  }
+}
