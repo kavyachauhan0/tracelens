@@ -31,6 +31,24 @@ Replace the placeholder with your actual free-tier key from <https://aistudio.go
 
 Keep `CRITIC_PROVIDER` and `CRITIC_MODEL` empty to reuse Gemini with a separate critic prompt. You do not need a Groq key for this path. Use the free API quota; do not enable a paid plan for this demo.
 
+### Alternative after the observed Gemini daily limit: Groq for both agents
+
+The configured Gemini project reported only 20 free requests per day during the follow-up test. For development and a shared demo, Groq is a practical alternative already supported by the code. Its published limits for `openai/gpt-oss-20b`, checked on 2026-12-06, list 30 requests/minute, 1,000 requests/day, 8,000 tokens/minute and 200,000 tokens/day. These are not 1,000 investigations: each investigation makes several calls and consumes tokens. Exact account limits can differ; check [Groq rate limits](https://console.groq.com/docs/rate-limits) and your account's Limits page.
+
+Generate a new key in your free Groq account at <https://console.groq.com/keys>. To switch both roles, use:
+
+```dotenv
+LLM_PROVIDER=groq
+GROQ_API_KEY=YOUR_NEW_FREE_TIER_GROQ_KEY
+GROQ_MODEL=openai/gpt-oss-20b
+CRITIC_ENABLED=true
+CRITIC_PROVIDER=groq
+CRITIC_MODEL=openai/gpt-oss-20b
+GROQ_FALLBACK_ENABLED=false
+```
+
+Restart the local server using step 3. For cloud hosting, use these values in Render's Environment settings instead of the Gemini values in step 6, then save/redeploy. The two agents still have separate responsibilities and prompts. This recommendation concerns quota availability; a successful live Groq investigation and token-limit behavior still need verification before claiming the Groq configuration is deployment-tested. The relatively tight per-minute token limit can be reached with long tool-result histories. Do not enable paid billing to bypass limits.
+
 ## 3. Try it locally once
 
 Remove any previous terminal override so `.env` is respected:
