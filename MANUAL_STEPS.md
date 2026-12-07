@@ -1,172 +1,111 @@
-# Manual steps — run and deploy Lens
+# Manual setup and deployment - current bounded workflow
 
-Everything you need to do yourself is collected here. For the current free Groq settings, cooldown behavior and one-question test workflow, start with [FREE_TIER_GUIDE.md](FREE_TIER_GUIDE.md). For hosting, follow [DEPLOY_TRACELENS.md](DEPLOY_TRACELENS.md). The application code and offline evaluation are already implemented.
+The project has been updated locally. Your provider keys and model choices were preserved. Operational limits in your existing `.env` were adjusted to the bounded workflow. No Ollama installation is needed.
 
-## 1. Replace the old API keys
+## 1. Restart locally
 
-The original `.env.example` contained credentials. It now contains placeholders. Revoke/regenerate those old keys in the corresponding provider dashboards before using them or publishing this repository. Do not paste keys into source code, chat, screenshots, or `frontend/config.js`.
-
-- Groq keys: <https://console.groq.com/keys>
-- Gemini keys: <https://aistudio.google.com/apikey>
-
-A provider's free tier is quota-limited. Do not enable paid billing for this project. Model availability and limits can change; check [Groq models](https://console.groq.com/docs/models) or [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) before selecting a model. Existing configured model names remain editable rather than hidden in code.
-
-## 2. Start the local demo (PowerShell)
-
-Open a terminal in `C:\data investigation agent`. Python 3.12 or 3.13 is recommended. If `venv` already exists, use it; otherwise create it:
+Stop the old server with Ctrl+C. From Windows PowerShell:
 
 ```powershell
-python -m venv venv
+Set-Location 'C:\data investigation agent'
 .\venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-```
-
-Keep your existing `.env`. If you do not have one, copy the safe template:
-
-```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-```
-
-For a zero-key, offline demo, override the provider in this terminal:
-
-```powershell
-$env:LLM_PROVIDER='mock'
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Open <http://localhost:8000>. Click **Ecommerce**, then **Start investigation**. Explore:
+Use the explicit `venv` Python path. Your global Python installation had different dependencies and did not run the asynchronous tests correctly. If this is a fresh checkout, run `python -m venv venv` first; copy `.env.example` only if `.env` does not exist.
 
-1. **Activity**: decisions, hypothesis statuses, tool errors and critic verdicts.
-2. **Evidence**: actual tables, group-mean charts, and exact tool inputs.
-3. **Report**: findings, confidence and limitations. Click `s1` to jump to its evidence.
-4. **Download JSON trace** and **Export report**.
-5. **History** to reopen a completed run, including on mobile.
+Open http://localhost:8000 and hard-refresh with Ctrl+F5. Leave the backend URL empty in Settings for this single-service setup.
 
-Demo mode deliberately uses a deterministic policy; it is not LLM reasoning. The interface labels it accordingly.
+## 2. Check the provider settings
 
-Press Ctrl+C in the terminal to stop the server.
-
-## 3. Connect a real free provider
-
-Edit `.env` yourself:
+These settings enable your existing Groq model for both separately prompted AI roles:
 
 ```dotenv
 LLM_PROVIDER=groq
-GROQ_API_KEY=your_new_free_tier_key
+GROQ_API_KEY=YOUR_EXISTING_KEY
 GROQ_MODEL=openai/gpt-oss-20b
 CRITIC_ENABLED=true
+CRITIC_PROVIDER=
+CRITIC_MODEL=
+GROQ_MAX_COMPLETION_TOKENS=1024
+GROQ_REASONING_EFFORT=low
+LLM_MAX_RETRIES=1
+LLM_REQUEST_TIMEOUT_SECONDS=12
+MAX_LLM_CALLS=3
+GROQ_FALLBACK_ENABLED=false
+CACHE_ENABLED=true
+APP_ACCESS_TOKEN=
+ALLOWED_ORIGINS=[]
 ```
 
-The model name above is the existing project default, not a promise of future availability. Change it to a model shown in your provider account if needed. For Gemini instead, use `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, and `GEMINI_MODEL`. Optional `GROQ_FALLBACK_ENABLED=true` with a Groq key enables fallback from Gemini after retries.
+Keep your own model choice if different. `GROQ_FALLBACK_ENABLED=false` disables the older Gemini-to-Groq switching path; Groq is already the main provider when `LLM_PROVIDER=groq`. The bounded workflow keeps calculations when an API is unavailable. It does not rotate API keys or upgrade plans.
 
-Environment variables override `.env`. Remove the local demo override before restarting:
+`APP_ACCESS_TOKEN` stays blank: no demo password. Keep `.env` private. Restart after configuration changes. A variable set with `$env:LLM_PROVIDER=...` in the current terminal overrides `.env`; `Remove-Item Env:LLM_PROVIDER -ErrorAction SilentlyContinue` removes that terminal override, allowing the file setting to apply.
+
+## 3. Try the demo
+
+1. Choose Ecommerce, then Start investigation. Expected scope: `total_amount` by `region`.
+2. Confirm real measurement tables and the composition follow-up. The investigator normally selects `product_category` for this question.
+3. Inspect the AI status: `reviewed`, `investigator_only`, or `local_only`. Click a finding's step citation and inspect Activity for critic verdicts.
+4. Repeat the same investigation: a reviewed cached result should use zero API calls.
+5. Uncheck Enable AI investigator and critic: the same calculations should work without quota. You can explicitly choose the measure, group and composition control under Choose analysis columns.
+6. Download the report or JSON trace if you want to retain it.
+
+The comparison uses all rows in the primary CSV. Dates, filters and arbitrary causal questions are not interpreted as unrestricted queries. Use explicit columns and read the scope/limitations.
+
+## 4. Optional verification
 
 ```powershell
-Remove-Item Env:LLM_PROVIDER -ErrorAction SilentlyContinue
-.\venv\Scripts\python.exe -m uvicorn app.main:app --reload
+.\venv\Scripts\python.exe -m pytest -q
+.\venv\Scripts\python.exe -m eval.reliability
+# One opt-in live check; consumes API quota unless cached:
+.\venv\Scripts\python.exe -m scripts.check_live --allow-network
 ```
 
-The badge should show your real provider. Use the same CSV and question, then inspect which tools it chose. A failed request remains a visible failure; the app never silently switches to mock mode.
+The reliability evaluation uses injected failures and does not contact an API. No Docker is needed for these commands. The live check and a Linux container smoke test have already been run; see `docs/verification.md`.
 
-To review with a different provider/model, set these optional values in `.env` and restart:
+## 5. Put the code on GitHub
 
-```dotenv
-CRITIC_PROVIDER=gemini
-CRITIC_MODEL=your_available_free_model
-GEMINI_API_KEY=your_new_free_tier_key
-```
-
-Leave those optional fields empty to use the investigator's provider/model. The critic still gets a separate prompt and no investigation conversation. Set `CRITIC_ENABLED=false` only when comparing behavior without it.
-
-## 4. Run the checks and ablation
-
-Use a fresh path for `--basetemp` each time if your Windows user cannot clean an earlier pytest directory:
-
-```powershell
-New-Item -ItemType Directory -Force .test_runs | Out-Null
-.\venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp .test_runs/my-check
-.\venv\Scripts\python.exe -m eval.ablation --provider mock --repeats 2
-```
-
-Actual results are written to `eval/results/mock/results.md`, `summary.csv`, `runs.csv`, generated CSV datasets and `traces/*.json`. The checked-in mock table is a structural baseline, not real-model performance.
-
-After configuring a free real key, opt into an actual model evaluation:
-
-```powershell
-.\venv\Scripts\python.exe -m eval.ablation --provider groq --allow-network --repeats 1 --output eval/results/groq
-```
-
-One full repeat runs 12 investigations (6 cases × critic ON/OFF), often around 70–100 provider requests plus retries. Free-tier limits may interrupt runs. Start with one repeat; use `--repeats 2` only if your quota allows it. Keep failures in the results. Do not replace the mock table with a claimed model score until you have actually run it and inspected the traces. Compare the metric definitions and caveats in `results.md`; they are limited deterministic proxies.
-
-## 5. Publish the repository to GitHub
-
-Create an empty GitHub repository. This workspace originally had no Git history; check `git status` and `git log` to see the implementation commits created during this repair. If you are using a copied folder without `.git`, initialize it first with `git init`, then stage the project and commit it.
-
-Before any push:
+Create an empty GitHub repository. Before pushing, run:
 
 ```powershell
 git status --short
 git ls-files .env
+git remote -v
 ```
 
-The second command must print **nothing**. `.env`, `venv/`, runtime uploads/databases and `.test_runs/` are ignored. Review `.env.example` to ensure only placeholders remain. Then connect your own empty repository:
+The `.env` command must print nothing. Add your repository as `origin` only if a remote is not already configured, then push your current branch:
 
 ```powershell
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main
+git remote add origin https://github.com/YOUR_USERNAME/lens-data-investigator.git
+git push -u origin HEAD
 ```
 
-If `origin` already exists, inspect it with `git remote -v`; use your intended repository instead of adding a second remote blindly. No repository was published from this repair session.
+Use your actual username/repository URL and authenticate when prompted. Do not upload your API key, runtime databases or virtual environment. No remote repository or deployment has been created by the local checks.
 
-## 6. Deploy one free Render service (recommended)
+## 6. Deploy independently of your laptop
 
-This keeps the frontend, API, live stream and local databases in one service. You do not need Vercel, Vertex AI, a paid database, or a credit-card-backed cloud project for the chosen architecture.
+1. Sign in at https://render.com and connect the GitHub repository.
+2. Choose New > Blueprint, select the repository/current branch and root `render.yaml`.
+3. Confirm the service is on the Free plan. The blueprint creates one Docker web service. It needs no paid disk, database or worker.
+4. Deploy. Render builds the image remotely; local Docker can stay off.
+5. In the service's Environment settings, change `LLM_PROVIDER` from `mock` to `groq`. Enter `GROQ_API_KEY` privately and `GROQ_MODEL` using your model choice. Keep `CRITIC_ENABLED=true`, `CRITIC_PROVIDER`/`CRITIC_MODEL` blank, and `APP_ACCESS_TOKEN` blank. Operational settings are in the blueprint; add `GROQ_REASONING_EFFORT=low` if desired.
+6. Save/redeploy. Open the supplied HTTPS Render URL. Leave the UI's Backend URL empty because API and UI run together.
+7. Test a sample from another device, inspect its status/citations, and test again after turning your laptop off. Visitors need only the URL and browser.
 
-1. Sign in to <https://render.com> and connect your GitHub repository.
-2. Choose **New → Blueprint**, select the repository and let Render read `render.yaml`.
-3. Confirm **Free** is selected for the web service. Create only that free web service. Do not add a paid disk, database, worker or upgraded plan.
-4. Deploy. Render uses the included Dockerfile and health check.
-5. Leave `APP_ACCESS_TOKEN` empty. The public demo requires no password. If an earlier deployment already generated a token, clear it in Render and save/redeploy.
-6. The default deployment uses `LLM_PROVIDER=mock`. To enable the real agent, add your new free-tier provider key and available model in Render's environment, and change `LLM_PROVIDER`. Keep `CRITIC_ENABLED=true`. Save/redeploy.
-7. Test one sample, verify the final report, click citations, download the trace, and check history.
+You must enter the cloud API key separately: your local `.env` is deliberately excluded from the image. Without a configured key, local calculations still work on the cloud service.
 
-**Free-host limits:** Render sleeps after 15 idle minutes and may take roughly a minute to wake. Filesystem storage is ephemeral: uploaded datasets, SQLite history and traces can disappear on restart, redeploy or spindown. Download your demonstration artifacts. Monthly free hours, build minutes and bandwidth are limited. Check [Render's current free plan](https://render.com/docs/free) and [first deployment guide](https://render.com/docs/your-first-deploy); remain on the free plan. The free plan is intended for demos, not production uptime.
+Render's free service sleeps after 15 idle minutes and can take about a minute to wake. Its uploads, SQLite history, traces and cache are ephemeral and can disappear on restart/spin-down. Hosting and provider quotas still apply. Keep the service on the Free plan and check account billing/usage; code cannot guarantee your account will never incur charges if paid billing or overages are enabled. See [Render free limits](https://render.com/docs/free) and [compute resources](https://render.com/docs/compute-plans).
 
-Use one Uvicorn worker. Multiple workers or replicas would split in-memory events and active-run state. The app deliberately allows one active investigation to bound resource and API use. This is a shared demonstration workspace; visitors share history. Use synthetic/sample data only.
+This is an open, shared portfolio demo with one investigation at a time. Use synthetic/sample CSVs. A busy service returns a clear retry message. Free services do not provide guaranteed continuous availability.
 
-## 7. Optional: Vercel frontend + Render backend
+## 7. Optional Vercel frontend
 
-Do this only if you specifically want a separate Vercel URL. It adds configuration, not additional agent capabilities.
+The Render URL already serves the complete project; this step is optional.
 
-1. Deploy the backend on Render using step 6.
-2. Set `apiBase` in `frontend/config.js` to your actual Render HTTPS URL, e.g. `https://YOUR-SERVICE.onrender.com`. Never put a key or password there. Commit/push that change.
-3. In Vercel, import the repository, choose the **Hobby** plan and set **Root Directory** to `frontend`. Framework: **Other**. There is no build command or dependency installation. `frontend/vercel.json` publishes the static files.
-4. In Render, set `ALLOWED_ORIGINS` to a JSON array containing your exact Vercel origin, e.g. `["https://YOUR-PROJECT.vercel.app"]`, then restart/redeploy the backend. Include any explicitly needed preview origin individually; do not use a wildcard with a shared password.
-5. Open the Vercel site and run a sample; no password is required. If cross-origin requests fail, verify the exact HTTPS origins.
+1. Set `apiBase` in `frontend/config.js` to your actual Render HTTPS URL, commit and push.
+2. Import the repository into Vercel, set Root Directory to `frontend`, framework to Other, and use the existing `vercel.json` with no build step.
+3. Set `ALLOWED_ORIGINS` on Render to a JSON list containing your exact Vercel origin, for example `["https://your-project.vercel.app"]`; redeploy Render.
+4. Open the Vercel URL and run a sample. Do not put provider keys in frontend files or Vercel public variables.
 
-The frontend can also override the backend address through Settings. The optional Vercel deployment is static; it does not host the Python agent. See [Vercel Hobby plan documentation](https://vercel.com/docs/plans/hobby).
-
-## 8. Optional Docker check
-
-Only if Docker is installed and running:
-
-```powershell
-docker build -t lens .
-docker run --rm -p 8000:8000 --env-file .env -e LLM_PROVIDER=mock lens
-```
-
-The image build and a local container smoke check now pass. The container was tested with 512 MB RAM, one CPU and external networking disabled. To repeat that offline check after building the image:
-
-```powershell
-Get-Content -Raw scripts/check_deployment.py | docker run --rm --memory=512m --cpus=1 --network=none -i lens python -
-```
-
-This temporary check starts and stops its own server and sends no provider requests. The hosted Render deployment still needs to be verified after you publish it.
-
-## 9. Prepare the interview demo
-
-- Read `LEARNING_GUIDE.md` and explain the loop without looking at code.
-- Run one real-provider investigation, download its trace, and keep it alongside your demo plan. One live Gemini comparison has passed, but real-provider root-cause performance has not been measured by the checked-in mock benchmark.
-- Open your free-host URL a minute before a demo, allowing the service to wake.
-- Explain one failed query and the agent's recovery, one rejected/withheld claim, and one limitation.
-- Put the repository URL and live demo URL on your resume. Describe what you built; only claim evaluation improvements your measured results support.
+Vercel hosts the UI; Render still runs the calculations and optional model requests. Both work independently of your laptop. The manual account linking, repository push and publication are your remaining deployment actions.

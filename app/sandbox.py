@@ -54,7 +54,10 @@ def isolated_sql(context, dataset_id, query, max_rows, *, internal=False):
             for i, current_id in enumerate(ids):
                 table = context.store.table_for(current_id)
                 dest = str(Path(snapshot_dir) / f"table_{i}.parquet")
-                context.store.con.execute(f"COPY {quote_ident(table)} TO ? (FORMAT PARQUET)", [dest])
+                # Older DuckDB releases cannot bind COPY's destination. This
+                # server-generated path is escaped as a SQL string literal.
+                literal = "'" + dest.replace("'", "''") + "'"
+                context.store.con.execute(f"COPY {quote_ident(table)} TO {literal} (FORMAT PARQUET)")
                 snapshots.append({"table": table, "path": dest})
         return run_worker({"mode": "sql", "query": query, "snapshots": snapshots, "max_rows": max_rows}, settings,
                           output_limit=2_000_000 if internal else None)

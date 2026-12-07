@@ -131,6 +131,13 @@ class ReportDraft(BaseModel):
 
 class FinalReport(BaseModel):
     question: str
+    workflow_version: str = "bounded-v2"
+    analysis_scope: dict = Field(default_factory=dict)
+    ai_status: str = "local_only"
+    ai_note: str = ""
+    measurements: list[dict] = Field(default_factory=list)
+    reviewed_evidence: list[EvidenceItem] = Field(default_factory=list)
+    cached: bool = False
     confirmed_findings: list[str] = Field(default_factory=list, description="Observed: raw numbers, not interpretation.")
     supporting_evidence: list[EvidenceItem] = Field(default_factory=list)
     rejected_hypotheses: list[str] = Field(default_factory=list)

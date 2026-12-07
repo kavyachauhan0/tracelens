@@ -9,6 +9,7 @@ import json
 import logging
 import uuid
 import secrets
+import hashlib
 from pathlib import Path
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, UploadFile, Request
@@ -18,6 +19,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.agent_engine import AgentLoop, Planner
+from app.analytics import resolve_columns
+from app.bounded_workflow import bounded_settings
 from app.config import get_settings
 from app.data import DatasetStore, IngestionError, build_profile
 from app.db import InvestigationRecord, get_session
@@ -67,7 +70,7 @@ async def access_control(request: Request, call_next):
 def public_config():
     return {"provider": settings.llm_provider, "critic_enabled": settings.critic_enabled,
             "critic_provider": settings.critic_provider or settings.llm_provider,
-            "max_steps": settings.max_iterations, "max_upload_bytes": settings.max_upload_bytes,
+            "max_steps": 3, "max_upload_bytes": settings.max_upload_bytes,
             "max_files": settings.max_datasets_per_upload, "password_required": bool(settings.app_access_token)}
 
 
@@ -145,10 +148,20 @@ async def load_demo(name: str):
         raise HTTPException(404, "Unknown demo.")
     filename, question = DEMOS[name]
     async with upload_lock:
-        if len(dataset_store.known_dataset_ids()) >= settings.max_stored_datasets:
-            raise HTTPException(429, "Dataset storage limit reached. Remove an unused dataset first.")
-        dataset_id = uuid.uuid4().hex
-        profile = await asyncio.to_thread(ingest_file, dataset_id, ROOT / "sample_data" / filename, filename)
+        source = ROOT / "sample_data" / filename
+        fingerprint = hashlib.sha256(source.read_bytes()).hexdigest()
+        matching = next((key for key in dataset_store.known_dataset_ids()
+                         if dataset_store.source_filename_for(key) == filename and
+                         dataset_store.fingerprint_for(key) == fingerprint), None)
+        if matching:
+            dataset_id = matching
+            context = ToolContext(dataset_store, settings, allowed_dataset_ids=[dataset_id])
+            profile = await asyncio.to_thread(context.get_profile, dataset_id)
+        else:
+            if len(dataset_store.known_dataset_ids()) >= settings.max_stored_datasets:
+                raise HTTPException(429, "Dataset storage limit reached. Remove an unused dataset first.")
+            dataset_id = uuid.uuid4().hex
+            profile = await asyncio.to_thread(ingest_file, dataset_id, source, filename)
     return {"dataset_id": dataset_id, "filename": filename, "profile": profile.to_llm_json(), "question": question}
 
 
@@ -163,6 +176,10 @@ class StartInvestigationRequest(BaseModel):
     dataset_id: str = Field(min_length=1, max_length=100)
     dataset_ids: list[str] = Field(default_factory=list, max_length=8)
     question: str = Field(min_length=3, max_length=2000)
+    metric: str | None = Field(default=None, max_length=256)
+    group: str | None = Field(default=None, max_length=256)
+    control: str | None = Field(default=None, max_length=256)
+    use_ai: bool = True
 
 
 @app.post("/investigations")
@@ -182,12 +199,24 @@ async def start_investigation(req: StartInvestigationRequest, background_tasks: 
     while len(investigation_events) >= settings.max_history_records:
         investigation_events.pop(next(iter(investigation_events)))
     investigation_events[investigation_id] = []
+    # Reserve the single worker before profiling yields to another request.
+    active_investigation = investigation_id
     context = ToolContext(store=dataset_store, settings=settings, allowed_dataset_ids=ids)
+    selections = {"metric": req.metric, "group": req.group, "control": req.control}
     try:
-        loop = AgentLoop(planner=Planner(LLMClient(settings)), registry=tool_registry, settings=settings)
+        profile = await asyncio.to_thread(context.get_profile, req.dataset_id)
+        resolve_columns(profile.to_llm_json(), req.question, selections)
     except Exception as exc:
         investigation_events.pop(investigation_id, None)
-        raise HTTPException(503, "Provider configuration is unavailable; check server settings.") from exc
+        active_investigation = None
+        raise HTTPException(400, str(exc)) from exc
+    planner = None
+    try:
+        if req.use_ai and settings.llm_provider != "mock":
+            planner = Planner(LLMClient(bounded_settings(settings)))
+    except Exception:
+        logger.info("AI configuration unavailable; using local analysis.")
+    loop = AgentLoop(planner=planner, registry=tool_registry, settings=settings)
     active_investigation = investigation_id
 
     async def run_and_record():
@@ -198,9 +227,11 @@ async def start_investigation(req: StartInvestigationRequest, background_tasks: 
             stamped = {**event, "timestamp": datetime.now(timezone.utc).isoformat()}
             investigation_events[investigation_id].append(stamped)
             collected.append(stamped)
-        loop.planner.llm.event_callbacks.append(publish_provider_event)
+        if loop.planner:
+            loop.planner.llm.event_callbacks.append(publish_provider_event)
         try:
-            async for event in loop.run(req.dataset_id, req.question, context, investigation_id=investigation_id):
+            async for event in loop.run(req.dataset_id, req.question, context, investigation_id=investigation_id,
+                                        selections=selections, use_ai=req.use_ai):
                 investigation_events[investigation_id].append(event)
                 collected.append(event)
         except Exception as exc:  # noqa: BLE001 — convert task failures into a terminal SSE event
@@ -209,7 +240,8 @@ async def start_investigation(req: StartInvestigationRequest, background_tasks: 
             investigation_events[investigation_id].append(failure)
             collected.append(failure)
         finally:
-            loop.planner.llm.event_callbacks.remove(publish_provider_event)
+            if loop.planner:
+                loop.planner.llm.event_callbacks.remove(publish_provider_event)
 
         session = None
         try:
@@ -243,7 +275,7 @@ async def start_investigation(req: StartInvestigationRequest, background_tasks: 
 
 
 @app.get("/investigations/{investigation_id}/events")
-async def stream_events(investigation_id: str):
+async def stream_events(investigation_id: str, after: int = 0):
     if investigation_id not in investigation_events:
         session = get_session()
         try:
@@ -255,7 +287,7 @@ async def stream_events(investigation_id: str):
             session.close()
 
     async def event_generator():
-        sent = 0
+        sent = max(0, after)
         heartbeat_at = asyncio.get_running_loop().time()
         yield ": connected\n\n"
         while True:

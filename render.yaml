@@ -11,11 +11,11 @@ services:
         value: "true"
       - key: APP_ACCESS_TOKEN
         value: ""
-      - key: MAX_ITERATIONS
-        value: "6"
-      - key: MAX_TOOL_CALLS
-        value: "4"
+      - key: LLM_MAX_RETRIES
+        value: "1"
+      - key: LLM_REQUEST_TIMEOUT_SECONDS
+        value: "12"
       - key: MAX_LLM_CALLS
-        value: "16"
-      - key: INVESTIGATION_TIMEOUT_SECONDS
-        value: "360"
+        value: "3"
+      - key: GROQ_MAX_COMPLETION_TOKENS
+        value: "1024"

@@ -56,7 +56,7 @@ def main():
                 assert final["report"]["supporting_evidence"], final
                 assert final["metrics"]["tool_errors"] == 0, final
                 trace = json.loads(fetch(f"/investigations/{run_id}/trace"))
-                assert trace["version"] == 1 and trace["steps"]
+                assert trace["version"] == 2 and trace["steps"]
                 assert json.loads(fetch("/investigations"))[0]["id"] == run_id
                 summary = {"http_and_sse": "passed", "history_and_trace": "passed",
                            "claims": len(final["report"]["supporting_evidence"]),

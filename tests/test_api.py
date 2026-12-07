@@ -49,7 +49,7 @@ def test_end_to_end_api_and_trace(api):
     record=client.get(f"/investigations/{run_id}").json()
     assert record["final_report"]==events[-1]["report"]
     trace=client.get(f"/investigations/{run_id}/trace").json()
-    assert trace["version"]==1 and trace["steps"]
+    assert trace["version"]==2 and trace["steps"]
     assert main.active_investigation is None
     assert client.get("/investigations").json()[0]["id"]==run_id
     main.investigation_events.clear()
@@ -80,32 +80,38 @@ def test_demo_endpoint_and_concurrency(api):
     assert client.delete(f"/datasets/{data['dataset_id']}").status_code==409
 
 
-def test_free_tier_wait_events_reach_stream_history_and_trace(api, monkeypatch):
-    from app.llm_client import LLMClient
-    from app.llm_providers import MockLLMProvider, LLMProviderError
-    client, main = api
-    class RateLimitedMock(MockLLMProvider):
-        failed = False
-        async def complete_json(self, **kwargs):
-            if kwargs["schema_name"] == "AgentDecision" and not self.failed:
-                self.failed = True
-                raise LLMProviderError("Temporary quota", category="rate_limited", retry_after_seconds=.01)
-            return await super().complete_json(**kwargs)
-    created = []
-    async def fake_sleep(seconds): pass
-    def make_client(settings):
-        llm = LLMClient(settings, primary=RateLimitedMock(), sleep=fake_sleep)
-        created.append(llm)
-        return llm
-    monkeypatch.setattr(main, "LLMClient", make_client)
-    data = client.post("/demo/orders").json()
-    run_id = client.post("/investigations", json={"dataset_id": data["dataset_id"],
-                                                  "question": data["question"]}).json()["investigation_id"]
-    stream = client.get(f"/investigations/{run_id}/events").text
-    events = [json.loads(line[6:]) for line in stream.splitlines() if line.startswith("data: ")]
-    assert sum(e["event"] == "RATE_LIMIT_WAIT" for e in events) == 1
-    assert sum(e["event"] == "RATE_LIMIT_RESUMED" for e in events) == 1
-    assert events[-1]["status"] == "finished" and events[-1]["report"]["supporting_evidence"]
-    trace = client.get(f"/investigations/{run_id}/trace").json()
-    assert sum(e["event"] == "RATE_LIMIT_WAIT" for e in trace["events"]) == 1
-    assert created[0].event_callbacks == []
+def test_reloading_same_sample_reuses_immutable_dataset(api):
+    client,main=api
+    first=client.post("/demo/orders").json()
+    main.settings.max_stored_datasets=1
+    second=client.post("/demo/orders").json()
+    assert second["dataset_id"]==first["dataset_id"]
+    assert len(main.dataset_store.known_dataset_ids())==1
+
+
+def test_missing_ai_configuration_keeps_report_and_invalid_columns_release_worker(api, monkeypatch):
+    client,main=api
+    main.settings.llm_provider="groq"
+    def missing_provider(settings):
+        raise ValueError("No provider configured")
+    monkeypatch.setattr(main,"LLMClient",missing_provider)
+    data=client.post("/demo/orders").json()
+    invalid=client.post("/investigations",json={"dataset_id":data["dataset_id"],"question":data["question"],"metric":"invented"})
+    assert invalid.status_code==400 and main.active_investigation is None
+    started=client.post("/investigations",json={"dataset_id":data["dataset_id"],"question":data["question"]})
+    assert started.status_code==200
+    record=client.get("/investigations/"+started.json()["investigation_id"]).json()
+    assert record["final_report"]["ai_status"]=="local_only"
+    assert record["final_report"]["measurements"] and record["final_report"]["supporting_evidence"]
+
+
+def test_stream_resume_replays_only_unreceived_events(api):
+    client,main=api
+    data=client.post("/demo/orders").json()
+    run_id=client.post("/investigations",json={"dataset_id":data["dataset_id"],"question":data["question"],"use_ai":False}).json()["investigation_id"]
+    def parse(response):
+        return [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
+    full=parse(client.get(f"/investigations/{run_id}/events"))
+    resumed=parse(client.get(f"/investigations/{run_id}/events?after=3"))
+    assert resumed==full[3:] and resumed[-1]["event"]=="FINISHED"
+    assert full[-1]["metrics"]["llm_calls"]==0

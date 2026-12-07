@@ -107,7 +107,7 @@ def test_inspect_dataset_returns_profile(registry, context):
 # --------------------------------------------------------------------------
 
 def test_default_registry_preserves_tools_and_adds_python_and_describe(registry):
-    assert set(registry.names()) == {"inspect_dataset", "describe_data", "run_sql", "run_python", "run_analysis", "generate_plot"}
+    assert set(registry.names()) == {"inspect_dataset", "describe_data", "run_sql", "run_python", "run_analysis", "generate_plot", "bounded_analysis"}
 
 
 def test_unknown_tool_fails_cleanly(registry, context):

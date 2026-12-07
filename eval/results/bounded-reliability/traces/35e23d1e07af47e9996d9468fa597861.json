@@ -1,0 +1,989 @@
+{
+  "version": 2,
+  "workflow": "bounded-v2",
+  "investigation_id": "35e23d1e07af47e9996d9468fa597861",
+  "question": "Summarise the available measure across groups",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "35e23d1e07af47e9996d9468fa597861",
+      "question": "Summarise the available measure across groups",
+      "max_steps": 3,
+      "provider": "groq",
+      "critic_enabled": true,
+      "timestamp": "2026-12-07T06:23:00.257459+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "evaluation",
+        "source_filename": "website_traffic.csv",
+        "row_count": 365,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "Date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 365,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2025-01-01",
+              "max_date": "2025-12-31",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "Page Views",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 358,
+            "unique_ratio": 0.9808,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "11831",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "10643",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "9088",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "18464",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "11437",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "15338",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "13855",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "9543",
+                "count": 1,
+                "frequency": 0.0027
+              },
+              {
+                "value": "11477",
+                "count": 1,
+                "frequency": 0.0027
+              },
+              {
+                "value": "11724",
+                "count": 1,
+                "frequency": 0.0027
+              }
+            ]
+          },
+          {
+            "name": "Unique Visitors",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 347,
+            "unique_ratio": 0.9507,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "3941",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "3070",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4123",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "2962",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4155",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4129",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4340",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "2851",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4430",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "3158",
+                "count": 2,
+                "frequency": 0.0055
+              }
+            ]
+          },
+          {
+            "name": "Bounce Rate",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 195,
+            "unique_ratio": 0.5342,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 25.3,
+              "max": 58.1,
+              "mean": 42.66164383561642,
+              "median": 42.7,
+              "std": 6.153035338200725,
+              "p25": 38.1,
+              "p75": 46.9
+            }
+          },
+          {
+            "name": "Avg Session Duration",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 148,
+            "unique_ratio": 0.4055,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 80.0,
+              "max": 287.0,
+              "mean": 184.8,
+              "median": 182.0,
+              "std": 39.63160493329841,
+              "p25": 157.0,
+              "p75": 214.0
+            }
+          },
+          {
+            "name": "Traffic Source",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0137,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Organic Search",
+                "count": 135,
+                "frequency": 0.3699
+              },
+              {
+                "value": "Direct",
+                "count": 75,
+                "frequency": 0.2055
+              },
+              {
+                "value": "Social Media",
+                "count": 73,
+                "frequency": 0.2
+              },
+              {
+                "value": "Paid Ads",
+                "count": 45,
+                "frequency": 0.1233
+              },
+              {
+                "value": "Referral",
+                "count": 37,
+                "frequency": 0.1014
+              }
+            ]
+          },
+          {
+            "name": "Conversions",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 148,
+            "unique_ratio": 0.4055,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "78",
+                "count": 7,
+                "frequency": 0.0192
+              },
+              {
+                "value": "97",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "115",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "100",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "114",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "70",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "72",
+                "count": 5,
+                "frequency": 0.0137
+              },
+              {
+                "value": "85",
+                "count": 5,
+                "frequency": 0.0137
+              },
+              {
+                "value": "73",
+                "count": 5,
+                "frequency": 0.0137
+              },
+              {
+                "value": "95",
+                "count": 5,
+                "frequency": 0.0137
+              }
+            ]
+          },
+          {
+            "name": "Device Type",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0082,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Desktop",
+                "count": 161,
+                "frequency": 0.4411
+              },
+              {
+                "value": "Mobile",
+                "count": 146,
+                "frequency": 0.4
+              },
+              {
+                "value": "Tablet",
+                "count": 58,
+                "frequency": 0.1589
+              }
+            ]
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T06:23:00.299182+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "Bounce Rate",
+        "candidate_dimension_columns": [
+          "Traffic Source"
+        ]
+      },
+      "timestamp": "2026-12-07T06:23:00.299198+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "evaluation",
+        "metric": "Bounce Rate",
+        "group": "Traffic Source",
+        "action": "overview",
+        "column": null
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T06:23:00.299657+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "Bounce Rate",
+        "group": "Traffic Source",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 365,
+            "valid": 365,
+            "mean": 42.66164383561642,
+            "median": 42.7,
+            "total": 15571.49999999999,
+            "minimum": 25.3,
+            "maximum": 58.1
+          },
+          {
+            "overall": false,
+            "segment": "Organic Search",
+            "rows": 135,
+            "valid": 135,
+            "mean": 42.440000000000005,
+            "median": 42.7,
+            "total": 5729.400000000001,
+            "minimum": 29.2,
+            "maximum": 56.5
+          },
+          {
+            "overall": false,
+            "segment": "Direct",
+            "rows": 75,
+            "valid": 75,
+            "mean": 43.20533333333334,
+            "median": 42.8,
+            "total": 3240.4000000000005,
+            "minimum": 31.2,
+            "maximum": 54.8
+          },
+          {
+            "overall": false,
+            "segment": "Social Media",
+            "rows": 73,
+            "valid": 73,
+            "mean": 42.95068493150684,
+            "median": 42.2,
+            "total": 3135.3999999999996,
+            "minimum": 29.5,
+            "maximum": 58.1
+          },
+          {
+            "overall": false,
+            "segment": "Paid Ads",
+            "rows": 45,
+            "valid": 45,
+            "mean": 43.03777777777778,
+            "median": 43.7,
+            "total": 1936.6999999999998,
+            "minimum": 25.3,
+            "maximum": 57.9
+          },
+          {
+            "overall": false,
+            "segment": "Referral",
+            "rows": 37,
+            "valid": 37,
+            "mean": 41.34054054054053,
+            "median": 41.1,
+            "total": 1529.5999999999997,
+            "minimum": 29.6,
+            "maximum": 52.9
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T06:23:00.991841+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "evaluation",
+          "metric": "Bounce Rate",
+          "group": "Traffic Source",
+          "action": "overview",
+          "column": null
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "Bounce Rate",
+          "group": "Traffic Source",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 365,
+              "valid": 365,
+              "mean": 42.66164383561642,
+              "median": 42.7,
+              "total": 15571.49999999999,
+              "minimum": 25.3,
+              "maximum": 58.1
+            },
+            {
+              "overall": false,
+              "segment": "Organic Search",
+              "rows": 135,
+              "valid": 135,
+              "mean": 42.440000000000005,
+              "median": 42.7,
+              "total": 5729.400000000001,
+              "minimum": 29.2,
+              "maximum": 56.5
+            },
+            {
+              "overall": false,
+              "segment": "Direct",
+              "rows": 75,
+              "valid": 75,
+              "mean": 43.20533333333334,
+              "median": 42.8,
+              "total": 3240.4000000000005,
+              "minimum": 31.2,
+              "maximum": 54.8
+            },
+            {
+              "overall": false,
+              "segment": "Social Media",
+              "rows": 73,
+              "valid": 73,
+              "mean": 42.95068493150684,
+              "median": 42.2,
+              "total": 3135.3999999999996,
+              "minimum": 29.5,
+              "maximum": 58.1
+            },
+            {
+              "overall": false,
+              "segment": "Paid Ads",
+              "rows": 45,
+              "valid": 45,
+              "mean": 43.03777777777778,
+              "median": 43.7,
+              "total": 1936.6999999999998,
+              "minimum": 25.3,
+              "maximum": 57.9
+            },
+            {
+              "overall": false,
+              "segment": "Referral",
+              "rows": 37,
+              "valid": 37,
+              "mean": 41.34054054054053,
+              "median": 41.1,
+              "total": 1529.5999999999997,
+              "minimum": 29.6,
+              "maximum": 52.9
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T06:23:00.991870+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "iteration": 1,
+      "message": "Investigator choosing one follow-up from the baseline evidence.",
+      "timestamp": "2026-12-07T06:23:00.991936+00:00"
+    },
+    {
+      "event": "AI_UNAVAILABLE",
+      "message": "The AI provider was unavailable or returned invalid output. The report uses local calculations and a bounded local follow-up.",
+      "timestamp": "2026-12-07T06:23:00.992863+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "finish",
+        "column": null,
+        "reason": "The baseline already answers the descriptive question."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T06:23:00.992885+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "35e23d1e07af47e9996d9468fa597861",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "Summarise the available measure across groups",
+        "workflow_version": "bounded-v2",
+        "analysis_scope": {
+          "metric": "Bounce Rate",
+          "group": "Traffic Source",
+          "control": null
+        },
+        "ai_status": "local_only",
+        "ai_note": "The AI provider was unavailable or returned invalid output. The report uses local calculations and a bounded local follow-up.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "Bounce Rate",
+            "group": "Traffic Source",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 365,
+                "valid": 365,
+                "mean": 42.66164383561642,
+                "median": 42.7,
+                "total": 15571.49999999999,
+                "minimum": 25.3,
+                "maximum": 58.1
+              },
+              {
+                "overall": false,
+                "segment": "Organic Search",
+                "rows": 135,
+                "valid": 135,
+                "mean": 42.440000000000005,
+                "median": 42.7,
+                "total": 5729.400000000001,
+                "minimum": 29.2,
+                "maximum": 56.5
+              },
+              {
+                "overall": false,
+                "segment": "Direct",
+                "rows": 75,
+                "valid": 75,
+                "mean": 43.20533333333334,
+                "median": 42.8,
+                "total": 3240.4000000000005,
+                "minimum": 31.2,
+                "maximum": 54.8
+              },
+              {
+                "overall": false,
+                "segment": "Social Media",
+                "rows": 73,
+                "valid": 73,
+                "mean": 42.95068493150684,
+                "median": 42.2,
+                "total": 3135.3999999999996,
+                "minimum": 29.5,
+                "maximum": 58.1
+              },
+              {
+                "overall": false,
+                "segment": "Paid Ads",
+                "rows": 45,
+                "valid": 45,
+                "mean": 43.03777777777778,
+                "median": 43.7,
+                "total": 1936.6999999999998,
+                "minimum": 25.3,
+                "maximum": 57.9
+              },
+              {
+                "overall": false,
+                "segment": "Referral",
+                "rows": 37,
+                "valid": 37,
+                "mean": 41.34054054054053,
+                "median": 41.1,
+                "total": 1529.5999999999997,
+                "minimum": 29.6,
+                "maximum": 52.9
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "Mean Bounce Rate: 42.662 across 365 finite values out of 365 rows.",
+          "Across groups, mean Bounce Rate ranges from 41.341 in 'Referral' (n=37) to 43.205 in 'Direct' (n=75)."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean Bounce Rate: 42.662 across 365 finite values out of 365 rows.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Across groups, mean Bounce Rate ranges from 41.341 in 'Referral' (n=37) to 43.205 in 'Direct' (n=75).",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "Traffic Source",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+        ],
+        "answer": "Mean Bounce Rate: 42.662 across 365 finite values out of 365 rows. Across groups, mean Bounce Rate ranges from 41.341 in 'Referral' (n=37) to 43.205 in 'Direct' (n=75).",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "evaluation",
+              "metric": "Bounce Rate",
+              "group": "Traffic Source",
+              "action": "overview",
+              "column": null
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "AnalysisChoice",
+            "success": false,
+            "error_category": "daily_quota_exhausted"
+          }
+        ],
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T06:23:00.993017+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "evaluation",
+          "metric": "Bounce Rate",
+          "group": "Traffic Source",
+          "action": "overview",
+          "column": null
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "Bounce Rate",
+          "group": "Traffic Source",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 365,
+              "valid": 365,
+              "mean": 42.66164383561642,
+              "median": 42.7,
+              "total": 15571.49999999999,
+              "minimum": 25.3,
+              "maximum": 58.1
+            },
+            {
+              "overall": false,
+              "segment": "Organic Search",
+              "rows": 135,
+              "valid": 135,
+              "mean": 42.440000000000005,
+              "median": 42.7,
+              "total": 5729.400000000001,
+              "minimum": 29.2,
+              "maximum": 56.5
+            },
+            {
+              "overall": false,
+              "segment": "Direct",
+              "rows": 75,
+              "valid": 75,
+              "mean": 43.20533333333334,
+              "median": 42.8,
+              "total": 3240.4000000000005,
+              "minimum": 31.2,
+              "maximum": 54.8
+            },
+            {
+              "overall": false,
+              "segment": "Social Media",
+              "rows": 73,
+              "valid": 73,
+              "mean": 42.95068493150684,
+              "median": 42.2,
+              "total": 3135.3999999999996,
+              "minimum": 29.5,
+              "maximum": 58.1
+            },
+            {
+              "overall": false,
+              "segment": "Paid Ads",
+              "rows": 45,
+              "valid": 45,
+              "mean": 43.03777777777778,
+              "median": 43.7,
+              "total": 1936.6999999999998,
+              "minimum": 25.3,
+              "maximum": 57.9
+            },
+            {
+              "overall": false,
+              "segment": "Referral",
+              "rows": 37,
+              "valid": 37,
+              "mean": 41.34054054054053,
+              "median": 41.1,
+              "total": 1529.5999999999997,
+              "minimum": 29.6,
+              "maximum": 52.9
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T06:23:00.991870+00:00"
+    }
+  ],
+  "report": {
+    "question": "Summarise the available measure across groups",
+    "workflow_version": "bounded-v2",
+    "analysis_scope": {
+      "metric": "Bounce Rate",
+      "group": "Traffic Source",
+      "control": null
+    },
+    "ai_status": "local_only",
+    "ai_note": "The AI provider was unavailable or returned invalid output. The report uses local calculations and a bounded local follow-up.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "Bounce Rate",
+        "group": "Traffic Source",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 365,
+            "valid": 365,
+            "mean": 42.66164383561642,
+            "median": 42.7,
+            "total": 15571.49999999999,
+            "minimum": 25.3,
+            "maximum": 58.1
+          },
+          {
+            "overall": false,
+            "segment": "Organic Search",
+            "rows": 135,
+            "valid": 135,
+            "mean": 42.440000000000005,
+            "median": 42.7,
+            "total": 5729.400000000001,
+            "minimum": 29.2,
+            "maximum": 56.5
+          },
+          {
+            "overall": false,
+            "segment": "Direct",
+            "rows": 75,
+            "valid": 75,
+            "mean": 43.20533333333334,
+            "median": 42.8,
+            "total": 3240.4000000000005,
+            "minimum": 31.2,
+            "maximum": 54.8
+          },
+          {
+            "overall": false,
+            "segment": "Social Media",
+            "rows": 73,
+            "valid": 73,
+            "mean": 42.95068493150684,
+            "median": 42.2,
+            "total": 3135.3999999999996,
+            "minimum": 29.5,
+            "maximum": 58.1
+          },
+          {
+            "overall": false,
+            "segment": "Paid Ads",
+            "rows": 45,
+            "valid": 45,
+            "mean": 43.03777777777778,
+            "median": 43.7,
+            "total": 1936.6999999999998,
+            "minimum": 25.3,
+            "maximum": 57.9
+          },
+          {
+            "overall": false,
+            "segment": "Referral",
+            "rows": 37,
+            "valid": 37,
+            "mean": 41.34054054054053,
+            "median": 41.1,
+            "total": 1529.5999999999997,
+            "minimum": 29.6,
+            "maximum": 52.9
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "Mean Bounce Rate: 42.662 across 365 finite values out of 365 rows.",
+      "Across groups, mean Bounce Rate ranges from 41.341 in 'Referral' (n=37) to 43.205 in 'Direct' (n=75)."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean Bounce Rate: 42.662 across 365 finite values out of 365 rows.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Across groups, mean Bounce Rate ranges from 41.341 in 'Referral' (n=37) to 43.205 in 'Direct' (n=75).",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "Traffic Source",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+    ],
+    "answer": "Mean Bounce Rate: 42.662 across 365 finite values out of 365 rows. Across groups, mean Bounce Rate ranges from 41.341 in 'Referral' (n=37) to 43.205 in 'Direct' (n=75).",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric": "Bounce Rate",
+          "group": "Traffic Source",
+          "action": "overview",
+          "column": null
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 1,
+    "by_provider": {
+      "groq": 1
+    },
+    "requests": [
+      {
+        "provider": "groq",
+        "schema": "AnalysisChoice",
+        "success": false,
+        "error_category": "daily_quota_exhausted"
+      }
+    ],
+    "steps": 1,
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

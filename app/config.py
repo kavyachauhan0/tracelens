@@ -29,12 +29,12 @@ class Settings(BaseSettings):
     groq_reasoning_effort: Literal["low", "medium", "high"] = "low"
 
     # Retry with exponential backoff on transient LLM errors (app/llm_client.py)
-    llm_max_retries: int = 4
+    llm_max_retries: int = 1
     llm_retry_min_wait_seconds: float = 1.0
     llm_retry_max_wait_seconds: float = 20.0
     llm_rate_limit_max_wait_seconds: float = Field(default=75, gt=0, le=180)
-    llm_request_timeout_seconds: float = Field(default=35, gt=0, le=120)
-    max_llm_calls: int = Field(default=16, ge=1, le=100)
+    llm_request_timeout_seconds: float = Field(default=12, gt=0, le=120)
+    max_llm_calls: int = Field(default=3, ge=1, le=100)
 
     critic_enabled: bool = True
     critic_provider: Literal["gemini", "groq", "mock"] | None = None
@@ -42,10 +42,10 @@ class Settings(BaseSettings):
     max_critic_rounds: int = Field(default=1, ge=0, le=2)
 
     # Agent loop budgets (app/agent_engine.py)
-    max_iterations: int = Field(default=6, ge=1, le=30)
-    max_tool_calls: int = Field(default=4, ge=1, le=30)
+    max_iterations: int = Field(default=3, ge=1, le=30)
+    max_tool_calls: int = Field(default=2, ge=1, le=30)
     max_tool_errors: int = Field(default=3, ge=1, le=10)
-    investigation_timeout_seconds: int = 360
+    investigation_timeout_seconds: int = 60
 
     # Cap on rows the run_sql tool returns (app/tools.py)
     max_sql_result_rows: int = Field(default=100, ge=1, le=500)
@@ -67,6 +67,8 @@ class Settings(BaseSettings):
     duckdb_path: str = "data/warehouse.duckdb"
     trace_dir: Path = Path("data/traces")
     sandbox_dir: Path = Path("data/sandbox")
+    cache_dir: Path = Path("data/cache")
+    cache_enabled: bool = True
 
     @field_validator("critic_provider", "critic_model", "gemini_api_key", "groq_api_key", "app_access_token", mode="before")
     @classmethod

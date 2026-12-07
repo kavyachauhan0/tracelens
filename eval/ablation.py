@@ -1,4 +1,6 @@
-"""python -m eval.ablation --provider mock --repeats 2
+"""Legacy planted-factor experiment; prefer python -m eval.reliability for this workflow.
+
+python -m eval.ablation --provider mock --repeats 2
 
 Real providers require --allow-network. Scores measure exact planted-factor
 recovery and false causal conclusions, not full semantic factuality.
@@ -44,7 +46,7 @@ async def run(args):
             for repetition in range(args.repeats):
                 # Default evaluation is offline even if the developer's .env selects a real provider.
                 settings = Settings(_env_file=None if args.provider == "mock" else ".env",
-                                    llm_provider=args.provider, critic_enabled=enabled,
+                                    llm_provider=args.provider, critic_enabled=enabled, cache_enabled=False,
                                     trace_dir=output / "traces", sandbox_dir=output / "sandbox")
                 store = DatasetStore()
                 try:
@@ -95,7 +97,7 @@ async def run(args):
     for scenario in scenarios:
         lines.append(f"| {scenario.name} | {scenario.cause_column or 'none'} | {scenario.note} |")
     lines += ["","Full per-run metrics: `runs.csv`. Exact evidence, queries, critic reviews, token-free provider-attempt counters and reports: `traces/*.json`.","",
-              "Run with a real free-tier provider: `python -m eval.ablation --provider groq --allow-network --repeats 1 --output eval/results/groq`. Use your own free API key; do not enable a paid plan. A completed run can consume roughly 70–100 provider requests for one repeat, plus retries."]
+              "Run with a real free-tier provider: `python -m eval.ablation --provider groq --allow-network --repeats 1 --output eval/results/groq`. Use your own free API key; do not enable a paid plan. The bounded workflow caps each investigation at three provider attempts. This legacy factor score is not a general accuracy metric."]
     (output/"results.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(f"Wrote {output / 'results.md'}")
 

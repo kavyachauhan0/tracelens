@@ -126,9 +126,11 @@ class ToolRegistry:
 
 
 def build_default_registry() -> ToolRegistry:
+    from app.analytics import BOUNDED_ANALYSIS_TOOL
     registry = ToolRegistry()
     for tool in (INSPECT_DATASET_TOOL, DESCRIBE_DATA_TOOL, RUN_SQL_TOOL, RUN_PYTHON_TOOL, RUN_ANALYSIS_TOOL, GENERATE_PLOT_TOOL):
         registry.register(tool)
+    registry.register(BOUNDED_ANALYSIS_TOOL)
     return registry
 
 

@@ -5,7 +5,7 @@ const number = value => typeof value === "number" ? new Intl.NumberFormat("en", 
 let apiBase = localStorage.getItem("lens-api") || window.APP_CONFIG?.apiBase || "";
 let password = "", datasets = [], running = false, uploading = false, currentId = null, report = null;
 let events = [], evidence = [], config = {max_steps:8,max_files:4,max_upload_bytes:5242880};
-let streamController = null;
+let streamController = null, receivedEvents = 0;
 
 function endpoint(path) { return apiBase.replace(/\/$/, "") + path; }
 async function request(path, options = {}) {
@@ -25,6 +25,7 @@ function setBusy(value) {
   $("ask-button").disabled = running || uploading || !datasets.length;
   $("file-input").disabled = running || uploading;
   document.querySelectorAll("[data-demo],.remove-file").forEach(button => button.disabled = running || uploading);
+  document.querySelectorAll(".analysis-options select,#use-ai").forEach(el => el.disabled = running);
   $("open-settings").disabled = running;
   $("new-run").disabled = running;
 }
@@ -34,9 +35,10 @@ async function connect() {
     $("password-settings").classList.toggle("hidden", !config.password_required);
     $("access-password").disabled = !config.password_required;
     if (!config.password_required) { password = ""; $("access-password").value = ""; }
-    $("connection-status").innerHTML = `<i class="dot"></i>${esc(config.provider === "mock" ? "Offline demo" : config.provider + " connected")}`;
+    $("connection-status").innerHTML = `<i class="dot"></i>${esc(config.provider === "mock" ? "Local analysis" : config.provider + " configured")}`;
     $("stat-steps").textContent = `0 / ${config.max_steps}`;
-    $("mode-note").textContent = config.provider === "mock" ? "Demo uses a scripted comparison policy. No API calls or costs." : `Data profiles and bounded analysis results are sent to ${config.provider}${config.critic_enabled ? " and the critic" : ""}. Use non-sensitive demo data.`;
+    $("mode-note").textContent = config.provider === "mock" ? "Local mode computes real results without API calls. Configure a provider to enable the AI investigator and critic." : `Data profiles and bounded analysis results are sent to ${config.provider}${config.critic_enabled ? " and the critic" : ""}. Use non-sensitive demo data.`;
+    $("use-ai").checked = config.provider !== "mock";
     await loadHistory();
     if (config.password_required && !password) notice("This workspace needs a demo password. Enter it in Settings.");
   } catch (error) {
@@ -49,6 +51,11 @@ function renderDatasets() {
   $("stat-rows").textContent = datasets.length ? number(datasets.reduce((n,d) => n + d.profile.row_count,0)) : "—";
   $("schema-details").classList.toggle("hidden", !datasets.length);
   $("schema-list").innerHTML = datasets.map(d => `<strong style="font-size:10px">${esc(d.filename)}</strong>${d.profile.columns.map(c => `<div class="column-row"><span>${esc(c.name)}</span><span class="column-role">${esc(c.role.replaceAll("_"," "))}</span></div>`).join("")}`).join("");
+  for (const [id, filter] of [["metric-select",c=>/^(U?BIGINT|U?INTEGER|HUGEINT|SMALLINT|TINYINT|FLOAT|DOUBLE|DECIMAL|REAL)/.test(c.duckdb_type)], ["group-select",c=>c.role !== "identifier"], ["control-select",c=>c.role === "categorical_dimension" && c.unique_count <= 20]]) {
+    const select = $(id), previous = select.value;
+    select.innerHTML = '<option value="">Auto from question / none</option>' + (datasets[0]?.profile.columns || []).filter(filter).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+    if ([...select.options].some(o=>o.value === previous)) select.value = previous;
+  }
   setBusy(running);
 }
 async function uploadFiles(files) {
@@ -80,11 +87,11 @@ $("datasets").addEventListener("click", async e => {
 });
 document.querySelectorAll("[data-demo]").forEach(button => button.addEventListener("click", async () => {
   if (running || uploading) return;
-  if (datasets.length >= config.max_files) return notice(`Use up to ${config.max_files} datasets. Remove one first.`,true);
+
   uploading = true; setBusy(false); notice("Loading sample data…");
   try {
     const data = await (await request(`/demo/${button.dataset.demo}`, {method:"POST"})).json();
-    datasets.push(data); $("question-input").value = data.question; renderDatasets();
+    datasets = [data]; $("question-input").value = data.question; renderDatasets();
     notice("Sample loaded. Start the investigation when ready.");
   } catch (error) {notice(error.message,true);}
   finally {uploading = false;setBusy(false);}
@@ -115,9 +122,9 @@ document.querySelectorAll("[data-tab]").forEach(tab => {
   });
 });
 function resetWorkspace() {
-  events = []; evidence = []; report = null; currentId = null;
+  events = []; evidence = []; report = null; currentId = null; receivedEvents = 0;
   for (const id of ["report-content","timeline","evidence-content","critic-content"]) $(id).replaceChildren();
-  $("hypotheses").innerHTML = '<p class="muted">Waiting for the investigator to propose hypotheses.</p>';
+  $("hypotheses").innerHTML = '<p class="muted">Waiting for the baseline and one follow-up decision.</p>';
   $("empty-state").classList.remove("hidden"); $("evidence-empty").classList.remove("hidden");
   $("run-bar").classList.add("hidden"); $("evidence-count").textContent = "0"; $("activity-count").textContent = "0";
   $("stat-claims").textContent = "0"; $("stat-steps").textContent = `0 / ${config.max_steps}`;
@@ -137,9 +144,16 @@ $("ask-button").addEventListener("click", async () => {
   $("workspace-state").textContent = "Investigating";
   try {
     const result = await (await request("/investigations", {method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({dataset_id:datasets[0].dataset_id,dataset_ids:datasets.map(d=>d.dataset_id),question})})).json();
+      body:JSON.stringify({dataset_id:datasets[0].dataset_id,dataset_ids:datasets.map(d=>d.dataset_id),question,metric:$("metric-select").value||null,group:$("group-select").value||null,control:$("control-select").value||null,use_ai:$("use-ai").checked})})).json();
     currentId = result.investigation_id;
-    await streamEvents(currentId);
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { await streamEvents(currentId); break; }
+      catch (error) {
+        if (attempt === 2) throw error;
+        progress("Reconnecting to the running investigation...",40);
+        await new Promise(resolve=>setTimeout(resolve,1000 * (attempt + 1)));
+      }
+    }
   } catch (error) {
     progress(error.message,0,true); $("workspace-state").textContent = "Interrupted";
     addActivity("Connection or investigation error", error.message);
@@ -148,7 +162,7 @@ $("ask-button").addEventListener("click", async () => {
 });
 async function streamEvents(id) {
   streamController?.abort(); streamController = new AbortController();
-  const response = await request(`/investigations/${encodeURIComponent(id)}/events`,{signal:streamController.signal});
+  const response = await request(`/investigations/${encodeURIComponent(id)}/events?after=${receivedEvents}`,{signal:streamController.signal});
   const reader = response.body.getReader(), decoder = new TextDecoder();
   let buffer = "", finished = false;
   while (true) {
@@ -159,7 +173,7 @@ async function streamEvents(id) {
       const packet = buffer.slice(0,boundary); buffer = buffer.slice(boundary + 2);
       const line = packet.split("\n").find(l => l.startsWith("data: "));
       if (line) {
-        const event = JSON.parse(line.slice(6)); handleEvent(event);
+        const event = JSON.parse(line.slice(6)); receivedEvents++; handleEvent(event);
         if (event.event === "FINISHED") {finished = true; await reader.cancel(); return;}
       }
     }
@@ -176,21 +190,26 @@ function addActivity(title, text) {
 function handleEvent(event) {
   events.push(event);
   switch (event.event) {
-    case "STARTED": addActivity("INVESTIGATION STARTED",`${event.provider || "Agent"} investigator · critic ${event.critic_enabled ? "enabled" : "disabled"}`); break;
+    case "STARTED": addActivity("INVESTIGATION STARTED",`${event.provider || "Bounded"} investigator · critic ${event.critic_enabled ? "enabled" : "disabled"}`); break;
     case "PROFILED_DATA": addActivity("DATA PROFILED",`${number(event.row_count)} rows available for analysis.`); break;
     case "MAPPED_QUESTION": addActivity("QUESTION MAPPED", `${event.objective.objective} Metric: ${event.objective.target_metric_column || "not selected"}.`); break;
     case "GENERATING_HYPOTHESES": case "HYPOTHESIS_UPDATE": renderHypotheses(event.hypotheses); break;
-    case "PROGRESS": progress(event.stage,event.percent); break;
-    case "REPORT_STARTED": addActivity("REPORTING EXISTING EVIDENCE",event.note); break;
+    case "PROGRESS": progress(event.message || event.stage,event.percent || 40); break;
+    case "AI_UNAVAILABLE": addActivity("LOCAL RESULTS RETAINED",event.message); break;
+    case "CACHE_HIT": addActivity("CACHED RESULT",event.message); break;
+    case "ANALYSIS_CHOICE": $("hypotheses").innerHTML = `<p><strong>${esc(event.choice.action)}</strong> | ${esc(event.choice.column || "baseline sufficient")}</p><p class="muted">${esc(event.choice.reason)}</p>`; addActivity(event.ai_selected ? "AI FOLLOW-UP" : "LOCAL FOLLOW-UP",event.choice.reason); break;
+    case "PROFILE": addActivity("DATA PROFILED",`${number(event.profile.row_count)} rows available.`); break;
+    case "MAPPED": addActivity("ANALYSIS SCOPE",`${event.objective.target_metric_column || "Data quality"} by ${(event.objective.candidate_dimension_columns || []).join(", ") || "all rows"}`); break;
+    case "REPORT_STARTED": addActivity("REPORTING EXISTING EVIDENCE",event.message || event.note); break;
     case "RATE_LIMIT_WAIT":
       progress(`Waiting about ${Math.ceil(event.seconds)}s for the free API allowance — will resume automatically`,parseInt($("run-percent").textContent,10)||0);
       addActivity("FREE API COOLDOWN",`${event.provider}: ${event.note}`); break;
     case "RATE_LIMIT_RESUMED":
       progress("Continuing investigation",parseInt($("run-percent").textContent,10)||0); break;
-    case "TOOL_CALL": addActivity(`${event.step_id} · ${event.tool}`,event.reasoning); break;
+    case "TOOL_CALL": addActivity(`${event.cached ? "CACHED " : ""}${event.step_id} · ${event.tool}`,event.reasoning); break;
     case "TOOL_RESULT": evidence.push(event); renderEvidence(); addActivity(`${event.step_id} · ${event.success ? "RESULT" : "TOOL ERROR"}`,event.summary); break;
     case "TRACE_STEP": $("stat-steps").textContent = `${event.step_id.replace("s","")} / ${config.max_steps}`; break;
-    case "CRITIC_REVIEW": renderCritic(event.reviews,event.enabled); addActivity("CLAIM REVIEW",event.enabled ? `${event.reviews.length} claims reviewed independently.` : "Critic disabled for this run."); break;
+    case "CRITIC_REVIEW": renderCritic(event.reviews,event.enabled !== false); addActivity("CLAIM REVIEW",event.enabled !== false ? `${event.reviews.length} claims reviewed independently.` : "Critic disabled for this run."); break;
     case "FINISHED":
       report = event.report;
       const inconclusive = event.status !== "finished" || report?.conclusion === "inconclusive";
@@ -233,13 +252,13 @@ function renderCritic(reviews, enabled) {
 function renderReport(value, metrics = {}) {
   $("empty-state").classList.add("hidden"); $("stat-claims").textContent = value.supporting_evidence?.length || 0;
   const claims = value.supporting_evidence || [];
-  $("report-content").innerHTML = `<div class="report-heading"><h2>Investigation report</h2><span class="tag">${esc(value.confidence || "low")} confidence</span></div><p class="muted" style="font-size:11px">${esc(value.question)}</p><div class="answer">${esc(value.answer)}</div><p class="report-section-title">Findings & potential explanations</p>${claims.length ? claims.map((c,i)=>`<article class="finding"><div class="finding-top"><span class="finding-number">${i+1}</span>${esc(c.kind)}${c.factor?" · "+esc(c.factor):""}</div><p>${esc(c.claim)}</p>${c.evidence_ids.map(id=>`<button class="citation" data-cite="${esc(id)}">↗ ${esc(id)}</button>`).join("")}</article>`).join("") : '<p class="muted">No claims met the evidence requirements. The trace contains the analyses and any errors.</p>'}${value.rejected_hypotheses?.length?`<p class="report-section-title">Refuted hypotheses</p><ul class="report-list">${value.rejected_hypotheses.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${value.uncertain_hypotheses?.length?`<details><summary class="schema-toggle">Unresolved hypotheses (${value.uncertain_hypotheses.length})</summary><ul class="report-list">${value.uncertain_hypotheses.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></details>`:""}<p class="report-section-title">Limitations & confidence</p><ul class="report-list">${(value.limitations||[]).map(l=>`<li>${esc(l)}</li>`).join("")}</ul><p class="muted" style="font-size:10px">${number(metrics.steps || 0)} steps · ${number(metrics.tool_calls || 0)} tools · ${number(metrics.llm_calls || 0)} provider attempts · ${number(metrics.tool_errors || 0)} tool errors</p><div class="report-actions"><button class="ghost" id="download-trace">↓ Download JSON trace</button><button class="ghost" id="download-report">↓ Export report</button></div>`;
+  $("report-content").innerHTML = `<div class="report-heading"><h2>Investigation report</h2><span class="tag">${esc(value.cached ? "cached | " : "")}${esc(value.ai_status || "legacy report").replaceAll("_"," ")}</span></div><p class="muted" style="font-size:11px">${esc(value.question)}</p><p class="analysis-scope">Measure: <strong>${esc(value.analysis_scope?.metric || "Data quality")}</strong> | Compare by: <strong>${esc(value.analysis_scope?.group || "All rows")}</strong>${value.analysis_scope?.control ? " | Account for: <strong>"+esc(value.analysis_scope.control)+"</strong>" : ""}</p><p class="review-note">${esc(value.ai_note || "")}</p><div class="answer">${esc(value.answer)}</div>${(value.measurements||[]).map(m=>`<p class="report-section-title">${esc(m.operation)} | ${esc(m.step_id)}</p>${m.operation === "overview" && m.group ? groupChart(m.rows.filter(r=>!r.overall && r.mean !== null).map(r=>({group:r.segment ?? "(missing)",mean:r.mean}))) : ""}${table(m.rows)}${m.excluded_rows ? `<p class="muted">${number(m.excluded_rows)} rows excluded from this comparison.</p>` : ""}`).join("")}<p class="report-section-title">Computed findings</p>${claims.length ? claims.map((c,i)=>`<article class="finding"><div class="finding-top"><span class="finding-number">${i+1}</span>${esc(c.kind)} | ${value.reviewed_evidence?.some(r=>r.id===c.id) ? "AI reviewed" : value.critic_reviews?.some(r=>r.claim_id===c.id && r.verdict!=="accept") ? "Review flagged - see Activity" : "Locally computed"}${c.factor?" · "+esc(c.factor):""}</div><p>${esc(c.claim)}</p>${c.evidence_ids.map(id=>`<button class="citation" data-cite="${esc(id)}">↗ ${esc(id)}</button>`).join("")}</article>`).join("") : '<p class="muted">No claims met the evidence requirements. The trace contains the analyses and any errors.</p>'}${value.rejected_hypotheses?.length?`<p class="report-section-title">Refuted hypotheses</p><ul class="report-list">${value.rejected_hypotheses.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}${value.uncertain_hypotheses?.length?`<details><summary class="schema-toggle">Unresolved hypotheses (${value.uncertain_hypotheses.length})</summary><ul class="report-list">${value.uncertain_hypotheses.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></details>`:""}<p class="report-section-title">Limitations & confidence</p><ul class="report-list">${(value.limitations||[]).map(l=>`<li>${esc(l)}</li>`).join("")}</ul><p class="muted" style="font-size:10px">${number(metrics.steps || 0)} steps · ${number(metrics.tool_calls || 0)} tools · ${number(metrics.llm_calls || 0)} provider attempts · ${number(metrics.tool_errors || 0)} tool errors</p><div class="report-actions"><button class="ghost" id="download-trace">↓ Download JSON trace</button><button class="ghost" id="download-report">↓ Export report</button></div>`;
   $("download-trace").addEventListener("click", async()=>{try {const blob=await(await request(`/investigations/${encodeURIComponent(currentId)}/trace`)).blob();download(blob,`lens-trace-${currentId}.json`);}catch(error){notice(error.message,true);}});
   $("download-report").addEventListener("click",()=>download(new Blob([reportMarkdown(value)],{type:"text/markdown"}),"lens-report.md"));
 }
 $("report-content").addEventListener("click", e=>{const id=e.target.closest("[data-cite]")?.dataset.cite;if(id){switchTab("evidence");document.getElementById(`evidence-${id}`)?.scrollIntoView({behavior:"smooth",block:"start"});}});
 function reportMarkdown(value) {
-  return [`# Investigation report`,value.question,"",value.answer,"",`Confidence: ${value.confidence}`,"","## Findings",...(value.supporting_evidence||[]).map(c=>`- ${c.claim} [${c.evidence_ids.join(", ")}]`),"","## Refuted hypotheses",...(value.rejected_hypotheses||[]).map(h=>`- ${h}`),"","## Limitations",...(value.limitations||[]).map(l=>`- ${l}`),"","## Tools and queries",...(value.queries||[]).map(q=>`### ${q.step_id}: ${q.tool}\n\n\`\`\`\n${JSON.stringify(q.parameters,null,2)}\n\`\`\``)].join("\n");
+  return [`# Investigation report`,value.question,"",value.answer,"",`AI status: ${value.ai_status || value.confidence}`,value.ai_note || "",`Analysis scope: ${JSON.stringify(value.analysis_scope || {})}`,"","## Findings",...(value.supporting_evidence||[]).map(c=>`- ${c.claim} [${c.evidence_ids.join(", ")}]`),"","## Refuted hypotheses",...(value.rejected_hypotheses||[]).map(h=>`- ${h}`),"","## Limitations",...(value.limitations||[]).map(l=>`- ${l}`),"","## Tools and queries",...(value.queries||[]).map(q=>`### ${q.step_id}: ${q.tool}\n\n\`\`\`\n${JSON.stringify(q.parameters,null,2)}\n\`\`\``)].join("\n");
 }
 function download(blob, filename) {const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function loadHistory() {

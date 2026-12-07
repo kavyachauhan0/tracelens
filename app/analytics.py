@@ -1,0 +1,182 @@
+"""Bounded, schema-independent analysis. Models select operations, never SQL or numbers."""
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.data import NUMERIC_DUCKDB_TYPES, quote_ident
+from app.tools import Tool, ToolContext, ToolError, ToolResult, _analytical_rows
+
+
+class AnalysisChoice(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    action: Literal["finish", "compare", "mix", "correlate"] = "finish"
+    column: str | None = Field(default=None, max_length=256)
+    reason: str = Field(default="The baseline already answers the descriptive question.", max_length=300)
+
+
+class AnalysisParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    dataset_id: str
+    metric: str | None = None
+    group: str | None = None
+    action: Literal["overview", "mix", "correlate"] = "overview"
+    column: str | None = None
+
+
+def is_numeric(col):
+    return col["duckdb_type"].split("(")[0] in NUMERIC_DUCKDB_TYPES
+
+
+def resolve_columns(profile, question, selections=None):
+    """Transparent name matching; explicit UI choices override type-shape guesses."""
+    selections = selections or {}
+    cols = profile["columns"]
+    by_name = {c["name"]: c for c in cols}
+    numeric = [c for c in cols if is_numeric(c)]
+    groups = [c for c in cols if c["role"] == "categorical_dimension" and c["unique_count"] <= 20]
+    def tokens(text):
+        return {word[:-1] if len(word) > 3 and word.endswith("s") else word
+                for word in re.findall(r"[a-z0-9]+", text.lower())}
+    words = tokens(question)
+    def score(c):
+        column_words = tokens(c["name"])
+        return len(words & column_words) / max(1, len(column_words))
+    def pick(items, preferred=None):
+        if not items:
+            return None
+        ranked = sorted(items, key=lambda c: (score(c), c["role"] == preferred), reverse=True)
+        return ranked[0]["name"]
+    candidates = [c for c in numeric if c["role"] != "identifier" or score(c) > 0]
+    metric = selections.get("metric") or pick(candidates, "numeric_measure")
+    group = selections.get("group") or pick([c for c in groups if c["name"] != metric])
+    control = selections.get("control")
+    for key, name in (("metric", metric), ("group", group), ("control", control)):
+        if name is not None and name not in by_name:
+            raise ValueError(f"Unknown {key} column: {name}")
+    if metric and not is_numeric(by_name[metric]):
+        raise ValueError("Choose a numeric measure.")
+    if (group is not None and group == metric) or (control is not None and control in {metric, group}):
+        raise ValueError("Measure, group and control must be different columns.")
+    if control and (not metric or not group):
+        raise ValueError("Choose a measure and grouping column before selecting a composition control.")
+    if control and (by_name[control]["unique_count"] > 20 or by_name[group]["unique_count"] > 20):
+        raise ValueError("Composition comparisons support up to 20 distinct group and control values.")
+    return {"metric": metric, "group": group, "control": control}
+
+
+def local_followup(profile, question, scope):
+    others = [c for c in profile["columns"] if c["name"] not in {scope["metric"], scope["group"]}
+              and c["role"] == "categorical_dimension" and 1 < c["unique_count"] <= 20]
+    control = scope.get("control")
+    if not control and any(w in question.lower() for w in ("mix", "account for", "adjust", "composition")):
+        control = next((c["name"] for c in others), None)
+    if control and scope["metric"] and scope["group"]:
+        return AnalysisChoice(action="mix", column=control, reason="Check whether the composition of this column tracks the group difference.")
+    return AnalysisChoice()
+
+
+def _analyse(p: AnalysisParams, context: ToolContext):
+    profile = context.get_profile(p.dataset_id).to_llm_json()
+    names = {c["name"]: c for c in profile["columns"]}
+    for name in (p.metric, p.group, p.column):
+        if name is not None and name not in names:
+            raise ToolError(f"Unknown column: {name}")
+    table = quote_ident(context.store.table_for(p.dataset_id))
+    if p.metric is None:
+        if p.action != "overview":
+            raise ToolError("This follow-up needs a numeric measure.")
+        return ToolResult(tool_name="bounded_analysis", success=True, summary="Dataset quality overview.", data={
+            "operation": "quality", "row_count": profile["row_count"],
+            "rows": [{"column": c["name"], "type": c["duckdb_type"], "missing_percent": c["null_percentage"],
+                      "distinct": c["unique_count"]} for c in profile["columns"][:40]],
+            "columns_omitted": max(0, len(profile["columns"]) - 40)})
+    if not is_numeric(names[p.metric]):
+        raise ToolError("Measure must be numeric.")
+    metric = quote_ident(p.metric)
+    val = f"CASE WHEN isfinite(TRY_CAST({metric} AS DOUBLE)) THEN TRY_CAST({metric} AS DOUBLE) END"
+    group = quote_ident(p.group) if p.group else None
+    if p.action == "overview":
+        # UNION keeps the full-data denominator beside bounded group results.
+        stats = "count(*) AS rows, count(v) AS valid, avg(v) AS mean, median(v) AS median, sum(v) AS total, min(v) AS minimum, max(v) AS maximum"
+        grouped = "UNION ALL SELECT false, CAST(g AS VARCHAR), " + stats + " FROM base GROUP BY g" if group else ""
+        sql = f"WITH base AS (SELECT {val} AS v, {group or 'NULL'} AS g FROM {table}) SELECT true AS overall, NULL::VARCHAR AS segment, {stats} FROM base {grouped} ORDER BY overall DESC, rows DESC, segment NULLS LAST LIMIT 14"
+        raw = _analytical_rows(context, p.dataset_id, sql, limit=14)
+        rows = [dict(zip(["overall", "segment", "rows", "valid", "mean", "median", "total", "minimum", "maximum"], r)) for r in raw]
+        truncated = len(rows) > 13
+        return ToolResult(tool_name="bounded_analysis", success=True, summary="Full-data summary and up to 12 groups.",
+                          truncated=truncated, data={"operation": "overview", "metric": p.metric, "group": p.group,
+                          "rows": rows[:13], "group_limit": 12, "groups_truncated": truncated})
+    if p.action == "correlate":
+        if not p.column or p.column == p.metric or not is_numeric(names[p.column]):
+            raise ToolError("Correlation needs a different numeric column.")
+        x = quote_ident(p.column)
+        sql = f"SELECT count(*), CASE WHEN stddev_pop(v) > 0 AND stddev_pop(x) > 0 THEN corr(v, x) END FROM (SELECT {val} AS v, TRY_CAST({x} AS DOUBLE) AS x FROM {table}) WHERE v IS NOT NULL AND isfinite(x)"
+        n, corr = _analytical_rows(context, p.dataset_id, sql)[0]
+        return ToolResult(tool_name="bounded_analysis", success=True, summary="Pearson correlation over finite pairs.",
+                          data={"operation": "correlate", "metric": p.metric, "column": p.column,
+                                "rows": [{"pairs": n, "pearson_r": corr}]})
+    if not group or not p.column or p.column in {p.metric, p.group}:
+        raise ToolError("Mix analysis needs three different measure, group and control columns.")
+    if names[p.group]["unique_count"] > 20 or names[p.column]["unique_count"] > 20:
+        raise ToolError("Mix analysis supports at most 20 distinct groups and control levels.")
+    control = quote_ident(p.column)
+    sql = f"""WITH base AS (SELECT {val} AS v, {group} AS g, {control} AS c FROM {table}),
+        clean AS (SELECT * FROM base WHERE g IS NOT NULL AND c IS NOT NULL AND v IS NOT NULL),
+        pooled AS (SELECT c, avg(v) AS pooled_mean FROM clean GROUP BY c),
+        cells AS (SELECT g, c, count(*) AS n, avg(v) AS m FROM clean GROUP BY g,c)
+        SELECT CAST(g AS VARCHAR), sum(n), sum(n*m)/sum(n), sum(n*pooled_mean)/sum(n), count(*)
+        FROM cells JOIN pooled USING(c) GROUP BY g ORDER BY 3 DESC, 1"""
+    raw = _analytical_rows(context, p.dataset_id, sql, limit=20)
+    rows = [dict(zip(["segment", "valid", "actual_mean", "mix_expected_mean", "control_levels"], r)) for r in raw]
+    contrast = None
+    if len(rows) >= 2:
+        a, b = rows[0], rows[-1]
+        observed = a["actual_mean"] - b["actual_mean"]
+        expected = a["mix_expected_mean"] - b["mix_expected_mean"]
+        contrast = {"higher_group": a["segment"], "lower_group": b["segment"], "observed_gap": observed,
+                    "mix_gap": expected, "remaining_gap": observed - expected}
+    return ToolResult(tool_name="bounded_analysis", success=True, summary="Descriptive pooled-rate composition comparison.",
+                      data={"operation": "mix", "metric": p.metric, "group": p.group, "control": p.column,
+                            "rows": rows, "included_rows": sum(r["valid"] for r in rows),
+                            "excluded_rows": profile["row_count"] - sum(r["valid"] for r in rows), "contrast": contrast,
+                            "method": "Apply pooled control-level means to each group's observed control weights. Descriptive decomposition, not a causal effect."})
+
+
+BOUNDED_ANALYSIS_TOOL = Tool("bounded_analysis", "Validated summary, composition or correlation analysis.", AnalysisParams, _analyse)
+
+
+def computed_claims(observations):
+    """Every numeric sentence is formatted directly from the cited tool result."""
+    from app.llm_schemas import EvidenceItem
+    claims = []
+    def add(text, obs, kind="observation", factor=None):
+        claims.append(EvidenceItem(id=f"c{len(claims)+1}", claim=text, evidence_ids=[obs.step_id], kind=kind, factor=factor))
+    def fmt(x):
+        return f"{x:,.3f}".rstrip("0").rstrip(".")
+    for o in observations:
+        if not o.success or not o.data:
+            continue
+        d = o.data
+        if d["operation"] == "quality":
+            add(f"The dataset contains {d['row_count']:,} rows. No numeric measure was selected; this report covers data quality only.", o)
+        elif d["operation"] == "overview":
+            overall = d["rows"][0]
+            if overall["valid"]:
+                add(f"Mean {d['metric']}: {fmt(overall['mean'])} across {overall['valid']:,} finite values out of {overall['rows']:,} rows.", o)
+                groups = [r for r in d["rows"][1:] if r["valid"]]
+                if groups:
+                    hi, lo = max(groups, key=lambda r:r["mean"]), min(groups, key=lambda r:r["mean"])
+                    scope = "Among the displayed groups" if o.truncated else "Across groups"
+                    label = lambda r: "(missing)" if r["segment"] is None else repr(r["segment"])
+                    add(f"{scope}, mean {d['metric']} ranges from {fmt(lo['mean'])} in {label(lo)} (n={lo['valid']}) to {fmt(hi['mean'])} in {label(hi)} (n={hi['valid']}).", o, "association", d["group"])
+            else:
+                add(f"{d['metric']} has no finite numeric values across {overall['rows']:,} rows; no mean can be computed.", o)
+        elif d["operation"] == "mix" and d["contrast"]:
+            c = d["contrast"]
+            add(f"Using pooled {d['control']} means, the expected composition gap between {c['higher_group']!r} and {c['lower_group']!r} is {fmt(c['mix_gap'])}; their observed mean gap is {fmt(c['observed_gap'])}, leaving {fmt(c['remaining_gap'])}. This is descriptive, not a causal explanation.", o, "association", d["control"])
+        elif d["operation"] == "correlate":
+            row = d["rows"][0]
+            if row["pearson_r"] is not None:
+                add(f"Pearson correlation between {d['metric']} and {d['column']}: {fmt(row['pearson_r'])} across {row['pairs']:,} finite pairs. Correlation does not establish causation.", o, "association", d["column"])
+    return claims

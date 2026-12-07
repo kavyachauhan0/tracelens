@@ -36,6 +36,7 @@ is unit-testable with nothing but the standard library.
 from __future__ import annotations
 
 import re
+import hashlib
 from threading import RLock
 from pathlib import Path
 from typing import Literal
@@ -145,6 +146,7 @@ class DatasetStore:
         self.lock = RLock()
         self._tables: dict[str, dict] = {}  # dataset_id -> {table_name, source_filename}
         self.con.execute("CREATE TABLE IF NOT EXISTS _dataset_catalog (dataset_id VARCHAR PRIMARY KEY, table_name VARCHAR, source_filename VARCHAR)")
+        self.con.execute("CREATE TABLE IF NOT EXISTS _dataset_fingerprints (dataset_id VARCHAR PRIMARY KEY, fingerprint VARCHAR)")
         for dataset_id, table, filename in self.con.execute("SELECT * FROM _dataset_catalog").fetchall():
             self._tables[dataset_id] = {"table_name": table, "source_filename": filename}
 
@@ -179,6 +181,8 @@ class DatasetStore:
         self._tables[dataset_id] = {"table_name": table_name, "source_filename": source_filename or file_path.name}
         self.con.execute("INSERT OR REPLACE INTO _dataset_catalog VALUES (?, ?, ?)",
                          [dataset_id, table_name, source_filename or file_path.name])
+        fingerprint = hashlib.sha256(file_path.read_bytes()).hexdigest()
+        self.con.execute("INSERT OR REPLACE INTO _dataset_fingerprints VALUES (?, ?)", [dataset_id, fingerprint])
         return table_name
 
     def remove(self, dataset_id: str) -> None:
@@ -186,6 +190,7 @@ class DatasetStore:
             table = self.table_for(dataset_id)
             self.con.execute(f"DROP TABLE {quote_ident(table)}")
             self.con.execute("DELETE FROM _dataset_catalog WHERE dataset_id = ?", [dataset_id])
+            self.con.execute("DELETE FROM _dataset_fingerprints WHERE dataset_id = ?", [dataset_id])
             self._tables.pop(dataset_id, None)
 
     def table_for(self, dataset_id: str) -> str:
@@ -202,6 +207,11 @@ class DatasetStore:
 
     def known_dataset_ids(self) -> list[str]:
         return list(self._tables.keys())
+
+    def fingerprint_for(self, dataset_id: str) -> str:
+        with self.lock:
+            row = self.con.execute("SELECT fingerprint FROM _dataset_fingerprints WHERE dataset_id = ?", [dataset_id]).fetchone()
+        return row[0] if row else dataset_id  # Older immutable uploads remain scoped to their ID.
 
 
 # ============================================================================

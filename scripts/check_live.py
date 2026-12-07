@@ -10,6 +10,7 @@ from pathlib import Path
 import time
 
 from app.agent_engine import AgentLoop, Planner
+from app.bounded_workflow import bounded_settings
 from app.config import Settings
 from app.data import DatasetStore
 from app.llm_client import LLMClient
@@ -26,7 +27,7 @@ async def check(args):
     started = time.monotonic()
     try:
         store.load_csv("live_check", args.dataset)
-        client = LLMClient(settings)
+        client = LLMClient(bounded_settings(settings))
         def show_provider_event(event):
             print(json.dumps(event), flush=True)
         client.event_callbacks.append(show_provider_event)
