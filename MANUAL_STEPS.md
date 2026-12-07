@@ -119,3 +119,7 @@ The Render URL already serves the complete project; this step is optional.
 4. Open the Vercel URL and run a sample. Do not put provider keys in frontend files or Vercel public variables.
 
 Vercel hosts the UI; Render still runs the calculations and optional model requests. Both work independently of your laptop. The manual account linking, repository push and publication are your remaining deployment actions.
+
+## Five final sample checks
+
+Use [DEPLOYMENT_CHECKS.md](DEPLOYMENT_CHECKS.md) for one question per built-in dataset and its expected numbers, explanation and limitations.
