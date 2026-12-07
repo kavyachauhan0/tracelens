@@ -62,7 +62,7 @@ Load Ecommerce and ask:
 
 > What is the total total_amount by region? Which region contributes the most?
 
-The sample total is **334,011.09**. North contributes **106,188.36**, about **31.79%**. Open an evidence link to inspect the calculation. [Five verification questions](DEPLOYMENT_CHECKS.md) cover all sample datasets.
+The sample total is **334,011.09**. North contributes **106,188.36**, about **31.79%**. Open an evidence link to inspect the calculation. Other sample checks: 139/500 missing support resolution times (27.8%), 159/700 churned subscriptions (22.71%), and Paid Ads with average conversions of 125.22.
 
 ## Tests and evaluation
 
@@ -74,11 +74,11 @@ The sample total is **334,011.09**. North contributes **106,188.36**, about **31
 
 Tests cover analytical results, input validation, wrong critic verdicts, API failures, cache behavior, streaming/history and isolated tool execution. The question evaluation checks results against independent Python CSV/statistics calculations and verifies evidence references. Generated results go to ignored `data/evaluations/`.
 
-See [verification](docs/verification.md) and the [checked sample results](eval/results/current-summary.json). These checks cover the supported workflow; they are not a universal accuracy benchmark.
+The full regression suite passed 193 tests after the release cleanup. See the [checked sample results](eval/results/current-summary.json). These checks cover the supported workflow; they are not a universal accuracy benchmark.
 
 ## Stack and structure
 
-**FastAPI ? DuckDB ? SQLite/SQLAlchemy ? Pydantic ? Groq/Gemini adapters ? HTML/CSS/JavaScript**
+**FastAPI | DuckDB | SQLite/SQLAlchemy | Pydantic | Groq/Gemini adapters | HTML/CSS/JavaScript**
 
 | Location | Purpose |
 |---|---|
@@ -91,8 +91,8 @@ See [verification](docs/verification.md) and the [checked sample results](eval/r
 
 ## Deploy and boundaries
 
-The API serves the frontend, so one Render Docker web service is enough. The image uses `requirements-linux.lock`; your laptop and local Docker can be off after deployment. [MANUAL_STEPS.md](MANUAL_STEPS.md) contains setup and deployment instructions. [GITHUB_UPLOAD.md](GITHUB_UPLOAD.md) contains the exact first-push steps for this repository.
+The API serves the frontend, so one Render Docker web service is enough. The image uses `requirements-linux.lock`; your laptop and local Docker can be off after deployment. Connect this repository to Render as a Blueprint using the root `render.yaml`. The service starts with `LLM_PROVIDER=mock`; add `GROQ_API_KEY`, `GROQ_MODEL` and `LLM_PROVIDER=groq` privately in the hosting environment to enable AI assistance. Keep the UI Backend URL empty when it runs with this API.
 
 This is a shared portfolio demo with one investigation at a time. Use synthetic data. It analyses the primary CSV and does not perform automatic joins, question-driven row/date filtering, forecasting or causal inference. Column matching is a heuristic; explicit column selections are available. AI-assisted runs send metadata and bounded aggregates to the provider. Free hosting can sleep and lose temporary uploads/history/cache; provider quotas and account billing rules still apply.
 
-[Architecture](docs/architecture.md) ? [Code walkthrough](LEARNING_GUIDE.md) ? [API limits](FREE_TIER_GUIDE.md) ? [MIT license](LICENSE)
+[Architecture](docs/architecture.md) | [MIT license](LICENSE)
