@@ -182,6 +182,11 @@ function handleEvent(event) {
     case "GENERATING_HYPOTHESES": case "HYPOTHESIS_UPDATE": renderHypotheses(event.hypotheses); break;
     case "PROGRESS": progress(event.stage,event.percent); break;
     case "REPORT_STARTED": addActivity("REPORTING EXISTING EVIDENCE",event.note); break;
+    case "RATE_LIMIT_WAIT":
+      progress(`Waiting about ${Math.ceil(event.seconds)}s for the free API allowance — will resume automatically`,parseInt($("run-percent").textContent,10)||0);
+      addActivity("FREE API COOLDOWN",`${event.provider}: ${event.note}`); break;
+    case "RATE_LIMIT_RESUMED":
+      progress("Continuing investigation",parseInt($("run-percent").textContent,10)||0); break;
     case "TOOL_CALL": addActivity(`${event.step_id} · ${event.tool}`,event.reasoning); break;
     case "TOOL_RESULT": evidence.push(event); renderEvidence(); addActivity(`${event.step_id} · ${event.success ? "RESULT" : "TOOL ERROR"}`,event.summary); break;
     case "TRACE_STEP": $("stat-steps").textContent = `${event.step_id.replace("s","")} / ${config.max_steps}`; break;

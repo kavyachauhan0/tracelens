@@ -204,7 +204,11 @@ async def test_critic_handling_and_context_separation(context,verdict,expected):
     assert len(events[-1]["report"]["confirmed_findings"]) == expected
     prompts = [p for name,_,p in provider.inputs if name=="CriticResponse"]
     assert len(prompts)==1 and "Private investigation question" not in prompts[0]
-    assert "hypotheses" not in prompts[0] and '"mean": 9.75' in prompts[0]
+    from app.llm_providers import _find_first_json_object
+    batch = _find_first_json_object(prompts[0], required_key="evidence")
+    assert "hypotheses" not in prompts[0]
+    assert batch["evidence"]["s1"]["data"]["columns"] == ["mean", "n"]
+    assert batch["evidence"]["s1"]["data"]["rows"] == [[9.75, 4]]
 
 
 async def test_critic_followup_is_bounded(context):
@@ -277,7 +281,8 @@ async def test_step_limit_reviews_existing_evidence_instead_of_dropping_it(conte
     assert sum(name == "CriticResponse" for name,_,_ in provider.inputs) == 1
     assert all(e["event"] != "TOOL_CALL" for e in events[next(i for i,e in enumerate(events) if e["event"] == "REPORT_STARTED") + 1:])
     prompts = [p for name,_,p in provider.inputs if name == "AgentDecision"]
-    assert '"actions_remaining_including_this_one": 1' in prompts[-1]
+    from app.llm_providers import _find_first_json_object
+    assert _find_first_json_object(prompts[-1], required_key="budget")["budget"]["actions_remaining_including_this_one"] == 1
 
 
 async def test_provider_budget_reserves_calls_for_report_and_critic(context):
@@ -296,6 +301,13 @@ async def test_tool_limit_still_produces_reviewed_partial_report(context):
     assert events[-1]["status"] == "budget_exceeded"
     assert events[-1]["metrics"]["tool_calls"] == 1
     assert events[-1]["report"]["supporting_evidence"][0]["evidence_ids"] == ["s1"]
+
+
+async def test_tool_limit_does_not_block_a_final_decision(context):
+    events = await run_script(context, ScriptProvider(), max_tool_calls=1)
+    assert events[-1]["status"] == "finished"
+    assert events[-1]["metrics"]["tool_calls"] == 1
+    assert events[-1]["report"]["confirmed_findings"]
 
 
 async def test_error_limit_without_evidence_does_not_invent_a_report(context):

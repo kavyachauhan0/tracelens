@@ -16,6 +16,7 @@ import asyncio
 import json
 import re
 from abc import ABC, abstractmethod
+from app.prompt_context import dumps, compact_schema
 
 
 class LLMProviderError(Exception):
@@ -23,10 +24,26 @@ class LLMProviderError(Exception):
     fix — network error, auth failure, content filtered, etc.
     app/llm_client.py catches this to decide whether to fall back."""
 
-    def __init__(self, message: str, *, retryable: bool = True, category: str = "provider_error"):
+    def __init__(self, message: str, *, retryable: bool = True, category: str = "provider_error",
+                 retry_after_seconds: float | None = None):
         super().__init__(message)
         self.retryable = retryable
         self.category = category
+        self.retry_after_seconds = retry_after_seconds
+
+
+def _duration_seconds(value) -> float | None:
+    """Parse provider durations such as 735ms, 7.66s or 1m2.5s."""
+    if value is None:
+        return None
+    text = str(value).strip().lower()
+    try:
+        return max(0, float(text))
+    except ValueError:
+        matches = re.findall(r"(\d+(?:\.\d+)?)\s*(ms|s|m|h)", text)
+        if not matches:
+            return None
+        return sum(float(number) * {"ms": .001, "s": 1, "m": 60, "h": 3600}[unit] for number, unit in matches)
 
 
 def _provider_error(provider: str, exc: Exception) -> LLMProviderError:
@@ -39,11 +56,32 @@ def _provider_error(provider: str, exc: Exception) -> LLMProviderError:
             f"{provider} free daily request quota is exhausted. Wait for the provider's quota reset "
             "or configure another free provider. Any completed analyses are available in the Evidence tab.",
             retryable=False, category="daily_quota_exhausted")
+    rate_limited = "429" in text or "rate_limit_exceeded" in text or "resource_exhausted" in text
+    if rate_limited:
+        size = re.search(r"limit\s*:?\s*([\d,]+).*?requested\s*:?\s*([\d,]+)", text, re.S)
+        if size and int(size[2].replace(",", "")) > int(size[1].replace(",", "")):
+            return LLMProviderError(
+                f"{provider} request is larger than the free token allowance for one minute. "
+                "Use a smaller result/profile or a model with an adequate free token limit; waiting cannot fit this request.",
+                retryable=False, category="request_too_large")
+        headers = getattr(getattr(exc, "response", None), "headers", {}) or {}
+        delays = [_duration_seconds(headers.get("retry-after"))]
+        # Token reset is relevant for TPM; request-reset can refer to a whole day.
+        if "token" in text:
+            delays.append(_duration_seconds(headers.get("x-ratelimit-reset-tokens")))
+        hint = re.search(r"(?:try again|retry)\s+in\s+((?:\d+(?:\.\d+)?\s*(?:ms|s|m|h)\s*)+)", text)
+        if hint:
+            delays.append(_duration_seconds(hint[1]))
+        delay = max((d for d in delays if d is not None), default=60)
+        return LLMProviderError(
+            f"{provider} temporary free-tier rate limit reached. Waiting for the allowance to reset before retrying.",
+            category="rate_limited", retry_after_seconds=delay)
     return LLMProviderError(f"{provider} API call failed: {message}")
 
 
 class LLMProvider(ABC):
     name: str
+    last_usage: dict | None = None
 
     @abstractmethod
     async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
@@ -232,7 +270,10 @@ class MockLLMProvider(LLMProvider):
             data = observation.get("data") or {}
             groups = data.get("groups", [])
             if observation.get("success") and data.get("rows"):
-                claims.append({"claim": "Observed aggregate result: " + json.dumps(data["rows"]),
+                rows = data["rows"]
+                if isinstance(rows[0], list):
+                    rows = [dict(zip(data["columns"], row)) for row in rows]
+                claims.append({"claim": "Observed aggregate result: " + json.dumps(rows),
                                "evidence_ids": [observation["step_id"]], "kind": "observation"})
             if observation.get("success") and len(groups) >= 2:
                 first, last = groups[0], groups[-1]
@@ -320,7 +361,7 @@ class GeminiProvider(LLMProvider):
 class GroqProvider(LLMProvider):
     name = "groq"
 
-    def __init__(self, api_key: str, model: str):
+    def __init__(self, api_key: str, model: str, max_completion_tokens: int = 2048, reasoning_effort: str = "low"):
         if not api_key:
             raise LLMProviderError("GROQ_API_KEY is not set.")
         try:
@@ -329,20 +370,27 @@ class GroqProvider(LLMProvider):
             raise LLMProviderError("The 'groq' package isn't installed. Run: pip install groq") from exc
         self._client = Groq(api_key=api_key, timeout=35, max_retries=0)
         self._model = model
+        self._max_completion_tokens = max_completion_tokens
+        self._reasoning_effort = reasoning_effort
 
     async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
+        self.last_usage = None
         try:
+            options = {"max_completion_tokens": self._max_completion_tokens, "tool_choice": "none"}
+            if self._model.startswith("openai/gpt-oss"):
+                options.update(reasoning_effort=self._reasoning_effort, include_reasoning=False)
             response = await asyncio.to_thread(
                 self._client.chat.completions.create,
                 model=self._model,
                 messages=[
-                    {"role": "system", "content": f"{system_prompt}\nReturn only JSON matching this schema: {json.dumps(json_schema)}\nDo not call native tools; describe the next action in JSON."},
+                    {"role": "system", "content": f"{system_prompt}\nReturn only JSON matching this schema: {dumps(compact_schema(json_schema))}\nDo not call native tools; describe the next action in JSON."},
                     {"role": "user", "content": user_prompt},
                 ],
                 # Some Groq-hosted reasoning models emit native tool calls even
                 # when the application is using structured JSON, so use the
                 # provider's simpler JSON mode and validate with Pydantic below.
                 response_format={"type": "json_object"},
+                **options,
             )
         except Exception as exc:
             raise _provider_error("Groq", exc) from exc
@@ -350,4 +398,7 @@ class GroqProvider(LLMProvider):
         content = response.choices[0].message.content if response.choices else None
         if not content:
             raise LLMProviderError("Groq returned an empty response.")
+        if response.usage:
+            self.last_usage = {"input_tokens": response.usage.prompt_tokens or 0,
+                               "output_tokens": response.usage.completion_tokens or 0}
         return content

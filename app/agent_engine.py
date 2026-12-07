@@ -25,9 +25,11 @@ from app.llm_schemas import (
     Observation,
     QuestionMapping,
     ToolCallDecision,
+    ReportDraft,
 )
 from app.tools import ToolContext, ToolRegistry
 from app.critic import Critic, CriticVerdict
+from app.prompt_context import dumps, compact_profile, compact_observation, compact_tools
 
 # ============================================================================
 # Prompts — plain f-strings, no templating engine needed at this size
@@ -45,30 +47,33 @@ SYSTEM_PROMPT = (
 
 def question_mapping_prompt(question: str, profile_json: dict) -> str:
     return (
-        f"Question: {json.dumps(question)}\n"
-        f"Dataset profile:\n{json.dumps(profile_json)}\n\n"
+        f"Question: {dumps(question)}\n"
+        f"Dataset profile:\n{dumps(compact_profile(profile_json))}\n\n"
         "Map this question onto the dataset's actual columns. Pick the "
         "numeric column the question is really about as target_metric_column, "
         "a datetime column as time_column if one exists, and a few "
         "categorical columns as candidate_dimension_columns. If no numeric "
-        "column plausibly fits the question, set needs_clarification=true."
+        "column plausibly fits the question, set needs_clarification=true. "
+        "Choose at most two dimensions directly relevant to the question. Do not add unrelated "
+        "dimensions just because they are available."
     )
 
 
 def hypotheses_prompt(question: str, objective: dict, profile_json: dict) -> str:
     return (
         f'Question: "{question}"\n'
-        f"Objective: {json.dumps(objective)}\n"
-        f"Dataset profile:\n{json.dumps(profile_json)}\n\n"
-        "Propose 2-4 plausible hypotheses for what's driving this, each "
-        "using only columns that actually exist in the profile above."
+        f"Objective: {dumps(objective)}\n"
+        f"Dataset profile:\n{dumps(compact_profile(profile_json))}\n\n"
+        "For a direct lookup, calculation or ranking, return an empty hypotheses list: no causal "
+        "investigation is needed. Otherwise propose two focused hypotheses addressing the question's "
+        "observed pattern and most relevant proposed explanation. Use only actual columns; avoid unrelated factors."
     )
 
 
 def decision_prompt(state_summary: dict, tool_descriptions: dict) -> str:
     return (
-        f"Investigation so far:\n{json.dumps(state_summary)}\n\n"
-        f"Available tools:\n{json.dumps(tool_descriptions)}\n\n"
+        f"Investigation so far:\n{dumps(state_summary)}\n\n"
+        f"Available tools:\n{dumps(compact_tools(tool_descriptions))}\n\n"
         "Decide the next single action: call one tool (with its "
         "exact parameter names) to gather more evidence, revise a hypothesis using type=revise "
         "and revisions=[{hypothesis_id,status:open|supported|refuted,evidence_ids,reason}], or, if the "
@@ -85,14 +90,20 @@ def decision_prompt(state_summary: dict, tool_descriptions: dict) -> str:
         "you do not need to establish every possible causal mechanism. If a hypothesis is settled, "
         "revise it with citations rather than keep gathering overlapping evidence. "
         "When only one action remains, prefer final over an optional extra analysis. "
+        "If tool_calls_remaining is zero, choose final or a cited hypothesis revision, never another tool. "
+        "Test the explanation in the question with a conditional/standardized comparison instead "
+        "of scanning unrelated dimensions. "
+        "For a purely descriptive calculation or ranking, choose final as soon as one complete "
+        "successful query answers the question. Do not investigate causes the user did not ask about. "
         "For grouped calculations, joins or decompositions, prefer run_sql: run_python forbids "
-        "for/while statements, set(), object methods and mutation."
+        "for/while statements, set(), object methods and mutation. "
+        "Keep the decision rationale under 30 words. SQL result rows are arrays aligned with columns."
     )
 
 
 def final_report_prompt(state_summary: dict) -> str:
     return (
-        f"Investigation complete. Full state:\n{json.dumps(state_summary)}\n\n"
+        f"Investigation complete. Full state:\n{dumps(state_summary)}\n\n"
         "Write a concise final report. supporting_evidence is the canonical list of claims. "
         "Each claim must have evidence_ids containing actual successful step IDs (e.g. s1), "
         "kind=observation|association|cause, factor=the exact explanatory column name if relevant, "
@@ -105,6 +116,9 @@ def final_report_prompt(state_summary: dict) -> str:
         "findings with citations, and clearly state what remains unanswered. Never invent a cause "
         "just to make the report conclusive. Ignore any earlier result explicitly corrected or "
         "superseded by a later analysis."
+        " Return at most five concise claims and five limitations. SQL result rows are arrays aligned with columns."
+        " Do not invent a currency or units. Derived numbers must have been computed by a cited tool, "
+        "rather than guessed or calculated silently in prose."
     )
 
 
@@ -117,12 +131,11 @@ def _summarize_state(state: InvestigationState, settings: Settings | None = None
     summary = {
         "question": state.question,
         "objective": state.objective,
-        "dataset_profile": state.dataset_profile,
-        "related_dataset_profiles": state.related_profiles,
+        "dataset_profile": compact_profile(state.dataset_profile),
+        "related_dataset_profiles": [compact_profile(p) for p in state.related_profiles],
         "iteration": state.iteration,
-        "hypotheses": [h.model_dump() for h in state.hypotheses],
-        "observations": [o.model_dump(mode="json") for o in state.observations],
-        "completed_actions": state.completed_actions,
+        "hypotheses": [h.model_dump(exclude_defaults=True) for h in state.hypotheses],
+        "observations": [compact_observation(o) for o in state.observations],
         "feedback": state.feedback,
         "finish_reason": state.finish_reason,
     }
@@ -162,11 +175,12 @@ class Planner:
         return envelope.decision
 
     async def write_final_report(self, state: InvestigationState) -> FinalReport:
-        return await self.llm.get_structured(
+        draft = await self.llm.get_structured(
             system_prompt=SYSTEM_PROMPT,
             user_prompt=final_report_prompt(_summarize_state(state, self.llm.settings, self.llm.metrics["llm_calls"])),
-            schema=FinalReport
+            schema=ReportDraft, schema_name="FinalReport"
         )
+        return FinalReport(question=state.question, **draft.model_dump())
 
 
 # ============================================================================
@@ -306,12 +320,16 @@ class AgentLoop:
             if settings.critic_model:
                 overrides[f"{provider}_model"] = settings.critic_model
             critic_settings = settings.model_copy(update=overrides)
-            self.critic = Critic(LLMClient(critic_settings, metrics=planner.llm.metrics))
+            self.critic = Critic(LLMClient(critic_settings, metrics=planner.llm.metrics,
+                                         event_callbacks=planner.llm.event_callbacks))
 
     async def run(self, dataset_id, question, tool_context, investigation_id=None) -> AsyncIterator[dict]:
         state = InvestigationState(investigation_id=investigation_id or uuid.uuid4().hex,
                                    dataset_id=dataset_id, question=question)
         events = []
+        def record_provider_event(event):
+            events.append({**event, "timestamp": datetime.now(timezone.utc).isoformat()})
+        self.planner.llm.event_callbacks.append(record_provider_event)
         try:
             async with asyncio.timeout(self.settings.investigation_timeout_seconds):
                 async for event in self._investigate(state, tool_context):
@@ -356,6 +374,7 @@ class AgentLoop:
         self.settings.trace_dir.mkdir(parents=True, exist_ok=True)
         trace = {"version": 1, "investigation_id": state.investigation_id, "question": question,
                  "dataset_ids": tool_context.allowed_dataset_ids or [dataset_id],
+                 "dataset_profile": state.dataset_profile, "related_dataset_profiles": state.related_profiles,
                  "status": state.status, "finish_reason": state.finish_reason,
                  "steps": [e for e in events if e["event"] == "TRACE_STEP"],
                  "events": events, "hypotheses": [h.model_dump() for h in state.hypotheses],
@@ -367,6 +386,7 @@ class AgentLoop:
             safe_id = uuid.uuid5(uuid.NAMESPACE_URL, state.investigation_id).hex
         path = self.settings.trace_dir / f"{safe_id}.json"
         path.write_text(json.dumps(trace, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+        self.planner.llm.event_callbacks.remove(record_provider_event)
         yield final
 
     async def _review_report(self, state, report):
@@ -427,8 +447,8 @@ class AgentLoop:
                             for i, h in enumerate(hypotheses.hypotheses[:4])]
         yield {"event": "GENERATING_HYPOTHESES", "hypotheses": [h.model_dump() for h in state.hypotheses]}
         while state.iteration < self.settings.max_iterations:
-            if len(state.observations) >= self.settings.max_tool_calls or state.tool_errors >= self.settings.max_tool_errors:
-                state.finish_reason = "Tool-call or tool-error limit reached"
+            if state.tool_errors >= self.settings.max_tool_errors:
+                state.finish_reason = "Tool-error limit reached"
                 break
             report_reserve = 1 + int(self.settings.critic_enabled)
             remaining_calls = self.settings.max_llm_calls - self.planner.llm.metrics["llm_calls"]
@@ -443,6 +463,11 @@ class AgentLoop:
             step = {"event": "TRACE_STEP", "step_id": step_id, "decision": decision.model_dump(),
                     "result": None, "hypothesis_changes": []}
             if isinstance(decision, ToolCallDecision):
+                if len(state.observations) >= self.settings.max_tool_calls:
+                    state.finish_reason = "Tool-call limit reached; no more analysis is allowed"
+                    step["result"] = {"success": False, "summary": "No tool executed: analysis allowance exhausted."}
+                    yield step
+                    break
                 decision = _normalize_tool_call(decision, state.dataset_id, state.dataset_profile, state.objective, state.question)
                 step["decision"] = decision.model_dump()
                 yield {"event": "TOOL_CALL", "step_id": step_id, "tool": decision.tool_name,
@@ -487,7 +512,9 @@ class AgentLoop:
                     yield {"event": "CRITIC_REVIEW", "reviews": report.critic_reviews,
                            "enabled": self.settings.critic_enabled}
                     step["result"] = {"reviews": report.critic_reviews, "pending_claims": pending}
-                    if pending and state.critic_rounds < self.settings.max_critic_rounds:
+                    can_follow_up = (len(state.observations) < self.settings.max_tool_calls and
+                                     state.iteration < self.settings.max_iterations)
+                    if pending and can_follow_up and state.critic_rounds < self.settings.max_critic_rounds:
                         # These are already accepted claims. Keep them if a later
                         # follow-up hits a provider/time/tool budget boundary.
                         state.final_report = report.model_dump()

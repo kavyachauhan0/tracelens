@@ -78,3 +78,34 @@ def test_demo_endpoint_and_concurrency(api):
     main.active_investigation="another-run"
     assert client.post("/investigations",json={"dataset_id":data["dataset_id"],"question":"why?"}).status_code==429
     assert client.delete(f"/datasets/{data['dataset_id']}").status_code==409
+
+
+def test_free_tier_wait_events_reach_stream_history_and_trace(api, monkeypatch):
+    from app.llm_client import LLMClient
+    from app.llm_providers import MockLLMProvider, LLMProviderError
+    client, main = api
+    class RateLimitedMock(MockLLMProvider):
+        failed = False
+        async def complete_json(self, **kwargs):
+            if kwargs["schema_name"] == "AgentDecision" and not self.failed:
+                self.failed = True
+                raise LLMProviderError("Temporary quota", category="rate_limited", retry_after_seconds=.01)
+            return await super().complete_json(**kwargs)
+    created = []
+    async def fake_sleep(seconds): pass
+    def make_client(settings):
+        llm = LLMClient(settings, primary=RateLimitedMock(), sleep=fake_sleep)
+        created.append(llm)
+        return llm
+    monkeypatch.setattr(main, "LLMClient", make_client)
+    data = client.post("/demo/orders").json()
+    run_id = client.post("/investigations", json={"dataset_id": data["dataset_id"],
+                                                  "question": data["question"]}).json()["investigation_id"]
+    stream = client.get(f"/investigations/{run_id}/events").text
+    events = [json.loads(line[6:]) for line in stream.splitlines() if line.startswith("data: ")]
+    assert sum(e["event"] == "RATE_LIMIT_WAIT" for e in events) == 1
+    assert sum(e["event"] == "RATE_LIMIT_RESUMED" for e in events) == 1
+    assert events[-1]["status"] == "finished" and events[-1]["report"]["supporting_evidence"]
+    trace = client.get(f"/investigations/{run_id}/trace").json()
+    assert sum(e["event"] == "RATE_LIMIT_WAIT" for e in trace["events"]) == 1
+    assert created[0].event_callbacks == []

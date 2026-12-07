@@ -12,6 +12,10 @@ services:
       - key: APP_ACCESS_TOKEN
         value: ""
       - key: MAX_ITERATIONS
-        value: "8"
+        value: "6"
+      - key: MAX_TOOL_CALLS
+        value: "4"
       - key: MAX_LLM_CALLS
-        value: "24"
+        value: "16"
+      - key: INVESTIGATION_TIMEOUT_SECONDS
+        value: "360"

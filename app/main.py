@@ -193,6 +193,12 @@ async def start_investigation(req: StartInvestigationRequest, background_tasks: 
     async def run_and_record():
         global active_investigation
         collected = []
+        def publish_provider_event(event):
+            from datetime import datetime, timezone
+            stamped = {**event, "timestamp": datetime.now(timezone.utc).isoformat()}
+            investigation_events[investigation_id].append(stamped)
+            collected.append(stamped)
+        loop.planner.llm.event_callbacks.append(publish_provider_event)
         try:
             async for event in loop.run(req.dataset_id, req.question, context, investigation_id=investigation_id):
                 investigation_events[investigation_id].append(event)
@@ -202,6 +208,8 @@ async def start_investigation(req: StartInvestigationRequest, background_tasks: 
             failure = {"event": "FINISHED", "status": "failed", "reason": str(exc), "report": None}
             investigation_events[investigation_id].append(failure)
             collected.append(failure)
+        finally:
+            loop.planner.llm.event_callbacks.remove(publish_provider_event)
 
         session = None
         try:
@@ -248,6 +256,8 @@ async def stream_events(investigation_id: str):
 
     async def event_generator():
         sent = 0
+        heartbeat_at = asyncio.get_running_loop().time()
+        yield ": connected\n\n"
         while True:
             events = investigation_events.get(investigation_id, [])
             while sent < len(events):
@@ -256,6 +266,10 @@ async def stream_events(investigation_id: str):
                 sent += 1
                 if finished:
                     return
+            if asyncio.get_running_loop().time() - heartbeat_at >= 10:
+                # Keep proxies/browser connections alive during free-tier waits.
+                yield ": keep-alive\n\n"
+                heartbeat_at = asyncio.get_running_loop().time()
             await asyncio.sleep(0.3)
 
     return StreamingResponse(event_generator(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

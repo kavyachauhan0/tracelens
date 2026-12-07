@@ -116,6 +116,19 @@ class EvidenceItem(BaseModel):
     hypothesis_id: str = ""
 
 
+class DraftClaim(BaseModel):
+    claim: str
+    evidence_ids: list[str]
+    kind: Literal["observation", "association", "cause"] = "observation"
+    factor: str | None = None
+
+
+class ReportDraft(BaseModel):
+    """The model generates claims, not duplicate display fields or trace copies."""
+    supporting_evidence: list[DraftClaim] = Field(default_factory=list, max_length=5)
+    limitations: list[str] = Field(default_factory=list, max_length=5)
+
+
 class FinalReport(BaseModel):
     question: str
     confirmed_findings: list[str] = Field(default_factory=list, description="Observed: raw numbers, not interpretation.")

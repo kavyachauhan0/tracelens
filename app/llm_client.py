@@ -63,7 +63,9 @@ def _build_provider(name: str, settings: Settings) -> LLMProvider:
     if name == "groq":
         from app.llm_providers import GroqProvider
 
-        return GroqProvider(api_key=settings.groq_api_key, model=settings.groq_model)
+        return GroqProvider(api_key=settings.groq_api_key, model=settings.groq_model,
+                            max_completion_tokens=settings.groq_max_completion_tokens,
+                            reasoning_effort=settings.groq_reasoning_effort)
     raise ValueError(f"Unknown LLM provider: {name!r}")
 
 
@@ -75,6 +77,8 @@ class LLMClient:
         primary: LLMProvider | None = None,
         fallback: LLMProvider | None = None,
         metrics: dict | None = None,
+        event_callbacks: list | None = None,
+        sleep=None,
     ):
         """primary/fallback are override hooks for tests — pass
         `LLMClient(primary=MockLLMProvider())` to sidestep Settings/env vars
@@ -82,6 +86,8 @@ class LLMClient:
         retry/validation logic in this file."""
         self.settings = settings or get_settings()
         self.metrics = metrics if metrics is not None else {"llm_calls": 0, "by_provider": {}}
+        self.event_callbacks = event_callbacks if event_callbacks is not None else []
+        self.sleep = sleep or asyncio.sleep
         self.primary = primary or _build_provider(self.settings.llm_provider, self.settings)
 
         if fallback is not None:
@@ -147,24 +153,81 @@ class LLMClient:
         self, provider: LLMProvider, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str
     ) -> str:
         settings = self.settings
+        waiting = False
+        backoff = wait_exponential_jitter(initial=settings.llm_retry_min_wait_seconds,
+                                         max=settings.llm_retry_max_wait_seconds)
+        def emit(event):
+            for callback in self.event_callbacks:
+                callback(event)
+
+        def retry_delay(retry_state):
+            exc = retry_state.outcome.exception()
+            delay = backoff(retry_state)
+            if isinstance(exc, LLMProviderError) and exc.category == "rate_limited":
+                delay = max(delay, (exc.retry_after_seconds or 1) + 1)
+                if retry_state.attempt_number >= 2:
+                    # A repeated short hint can be too optimistic while an
+                    # organization's token bucket is still recovering.
+                    delay = max(delay, 60)
+                delay = min(delay, settings.llm_rate_limit_max_wait_seconds)
+            return delay
+
+        def before_sleep(retry_state):
+            nonlocal waiting
+            exc = retry_state.outcome.exception()
+            if isinstance(exc, LLMProviderError) and exc.category == "rate_limited":
+                waiting = True
+                seconds = retry_state.next_action.sleep
+                self.metrics["rate_limit_waits"] = self.metrics.get("rate_limit_waits", 0) + 1
+                self.metrics["rate_limit_wait_seconds"] = round(self.metrics.get("rate_limit_wait_seconds", 0) + seconds, 2)
+                emit({"event": "RATE_LIMIT_WAIT", "provider": provider.name, "seconds": round(seconds, 1),
+                      "note": "Waiting for the free per-minute allowance; this investigation will resume automatically."})
+
         async def counted_call(**kwargs):
+            nonlocal waiting
+            if waiting:
+                emit({"event": "RATE_LIMIT_RESUMED", "provider": provider.name})
+                waiting = False
             if self.metrics["llm_calls"] >= settings.max_llm_calls:
                 raise StructuredOutputError("LLM call budget exhausted.")
             self.metrics["llm_calls"] += 1
             counts = self.metrics["by_provider"]
             counts[provider.name] = counts.get(provider.name, 0) + 1
+            request = {"provider": provider.name, "schema": schema_name}
+            self.metrics.setdefault("requests", []).append(request)
             try:
-                return await asyncio.wait_for(provider.complete_json(**kwargs), settings.llm_request_timeout_seconds)
+                raw = await asyncio.wait_for(provider.complete_json(**kwargs), settings.llm_request_timeout_seconds)
+                request["success"] = True
+                if provider.last_usage:
+                    for key, count in provider.last_usage.items():
+                        self.metrics[key] = self.metrics.get(key, 0) + count
+                        request[key] = count
+                return raw
             except asyncio.TimeoutError as exc:
+                request.update(success=False, error_category="request_timeout")
                 raise LLMProviderError("Provider request timed out.") from exc
+            except LLMProviderError as exc:
+                request.update(success=False, error_category=exc.category)
+                raise
 
         retrying_call = retry(
             stop=stop_after_attempt(settings.llm_max_retries),
-            wait=wait_exponential_jitter(initial=settings.llm_retry_min_wait_seconds, max=settings.llm_retry_max_wait_seconds),
+            wait=retry_delay,
+            before_sleep=before_sleep,
+            sleep=self.sleep,
             retry=retry_if_exception(lambda exc: isinstance(exc, LLMProviderError) and exc.retryable),
             reraise=True,  # re-raise the underlying LLMProviderError, not tenacity's RetryError,
             # so _call_with_fallback's `except LLMProviderError` above actually catches it.
         )(counted_call)
-        return await retrying_call(
-            system_prompt=system_prompt, user_prompt=user_prompt, json_schema=json_schema, schema_name=schema_name
-        )
+        try:
+            return await retrying_call(
+                system_prompt=system_prompt, user_prompt=user_prompt, json_schema=json_schema, schema_name=schema_name
+            )
+        except LLMProviderError as exc:
+            if exc.category == "rate_limited":
+                raise LLMProviderError(
+                    f"{provider.name} free per-minute allowance is still unavailable after bounded retries. "
+                    "Try again after the allowance resets; completed analyses remain in Evidence.",
+                    retryable=False, category="rate_limit_exhausted",
+                    retry_after_seconds=exc.retry_after_seconds) from exc
+            raise
