@@ -2,7 +2,7 @@
 
 A small, inspectable agent that investigates uploaded CSVs: it chooses analyses, observes actual results, revises hypotheses, and submits cited claims to an independent critic.
 
-**Start with [MANUAL_STEPS.md](MANUAL_STEPS.md).** It contains local setup, free hosting, API-key setup, evaluation commands, and a demo checklist. [LEARNING_GUIDE.md](LEARNING_GUIDE.md) explains the project in a one-day study plan. The original findings are in [AUDIT.md](AUDIT.md).
+**For free API use, start with [FREE_TIER_GUIDE.md](FREE_TIER_GUIDE.md).** For general setup and hosting, see [MANUAL_STEPS.md](MANUAL_STEPS.md). It contains local setup, free hosting, API-key setup, evaluation commands, and a demo checklist. [LEARNING_GUIDE.md](LEARNING_GUIDE.md) explains the project in a one-day study plan. The original findings are in [AUDIT.md](AUDIT.md).
 
 ![Lens investigation studio](docs/screenshots/studio.png)
 
@@ -32,7 +32,7 @@ flowchart TD
 
 ## Deliberately small stack
 
-Python/FastAPI, DuckDB for uploaded tables, SQLite/SQLAlchemy for history, Pydantic for contracts, and plain HTML/CSS/JavaScript. No agent framework, queue, vector database, frontend build tool, or paid service is required. Provider calls use Gemini or Groq with bounded retries, schema repair and optional Gemini → Groq fallback. Model names remain configurable.
+Python/FastAPI, DuckDB for uploaded tables, SQLite/SQLAlchemy for history, Pydantic for contracts, and plain HTML/CSS/JavaScript. No agent framework, queue, vector database, frontend build tool, or paid service is required. Provider calls use Gemini or Groq with bounded retries, provider-directed cooldowns, compact prompts, schema repair and optional Gemini → Groq fallback. Model names remain configurable.
 
 | File | Responsibility |
 |---|---|
@@ -42,7 +42,8 @@ Python/FastAPI, DuckDB for uploaded tables, SQLite/SQLAlchemy for history, Pydan
 | `app/sandbox.py`, `app/sandbox_worker.py` | Child-process boundary, scoped snapshots, restricted Python and limits |
 | `app/data.py` | CSV ingestion, persisted dataset catalog and schema-derived column profiles |
 | `app/llm_schemas.py`, `app/agent_state.py` | Typed decisions, observations, claims and investigation state |
-| `app/llm_client.py`, `app/llm_providers.py` | Provider adapters, retries, fallback, JSON validation, request budgets and counters |
+| `app/llm_client.py`, `app/llm_providers.py` | Provider adapters, free-tier cooldowns, fallback, JSON validation, output/request budgets and token counters |
+| `app/prompt_context.py` | Smaller schema/profile views and lossless SQL row compaction for free APIs |
 | `app/main.py`, `app/db.py` | Upload/start/SSE/history/export endpoints and persistence |
 | `frontend/` | Responsive studio, result tables, charts, citations, hypotheses, critic reviews and downloads |
 | `eval/` | Synthetic ground truth, ON/OFF ablations, actual results and traces |
@@ -100,7 +101,7 @@ This is a **mock structural benchmark**, not real-model accuracy. The critic did
 
 The older `python -m app.evaluation` sample-file smoke benchmark remains available. Its word-overlap/keyword metrics are legacy proxies; prefer the planted-data ablation for comparisons.
 
-Latest local verification: **121 offline tests passed**, plus a headless Chromium UI check, one successful live Gemini investigation, and a network-disabled Docker smoke check under 512 MB / one CPU. The Docker check exercises HTTP/SSE/history/trace plus SQL and restricted Python workers. See [verification details](docs/verification.md).
+Latest local verification: **137 offline tests passed**, plus a headless Chromium UI check, one successful live Gemini investigation, and a network-disabled Docker smoke check under 512 MB / one CPU. The Docker check exercises HTTP/SSE/history/trace plus SQL and restricted Python workers. See [verification details](docs/verification.md).
 
 ## Free deployment and practical limits
 
@@ -111,3 +112,8 @@ Render's free service sleeps after 15 idle minutes and uses ephemeral storage. U
 The application intentionally supports **one active investigation and one server worker**. It is a shared portfolio workspace, not a multi-user product. It has bounded uploads and retained histories, with no password required for the public demo and no per-user authorization, distributed jobs, or durable free cloud storage. The restricted-language sandbox is not a general-purpose hostile-code hosting platform; Linux adds CPU/address-space limits, while Windows relies on language validation and the parent wall timeout. Do not remove the AST restrictions to run arbitrary generated code.
 
 A [budget-exhaustion regression](eval/results/budget-regression/results.md) documents the fix for empty reports after successful analyses. The exact live retest reached the configured Gemini project's free daily quota, so a new real-model report could not be verified in that retest.
+
+
+Free Groq recovery was checked with actual provider calls on 2026-12-07. A descriptive regional comparison finished in **54.78 seconds**, including a **45-second cooldown**, with five accepted cited findings. The original explanatory order-mix question produced three accepted **partial** findings in **148.64 seconds**, with unsupported explanations withheld. These individual checks do not establish general accuracy. Actual traces and token/wait metrics are in [Groq free-tier results](eval/results/groq-free-tier/results.md).
+
+The default free-tier budgets are six planning actions, four analytical tool calls, 16 shared provider attempts and a six-minute total timeout. Temporary per-minute limits now pause/resume visibly; daily exhaustion stops with an actionable message. Full original results remain in the trace. The model receives all analytical values in compact row arrays, and the critic sees each cited evidence step once. The public demo still has one active investigation and shared finite API quotas; no paid upgrade or additional API key is required for cooldown recovery.

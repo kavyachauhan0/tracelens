@@ -17,9 +17,9 @@ Read [the README](../README.md) for the diagram and [the learning guide](../LEAR
 |---|---|
 | Upload | 5 MiB per file; up to 4 selected files; 20 retained datasets |
 | Investigations | One active run; one Uvicorn worker |
-| Steps / tools / errors | 8 / 8 / 3 |
-| Overall investigation | 180 seconds, including setup/report/critic |
-| Provider | 35-second awaited request timeout; 4 retry attempts per provider; total 24 provider attempts across investigator and critic |
+| Steps / tools / errors | 6 / 4 / 3 |
+| Overall investigation | 360 seconds, including setup/report/critic and free-tier waits |
+| Provider | 35-second awaited request timeout; 4 retry attempts per provider; total 16 provider attempts across investigator and critic |
 | Critic follow-ups | At most 1 evidence request round |
 | SQL | Selected-table snapshots; DuckDB external access/extensions disabled; 96 MiB engine memory; 100 returned rows |
 | Restricted Python | At most first 5,000 rows; immutable mapping/tuples; AST/import/builtin allowlist |
@@ -44,3 +44,12 @@ A provider SDK running in a background thread may finish after an async cancella
 Citation checks validate provenance rather than numeric entailment. Critic judgments can be wrong. Multiple comparisons, nonrepresentative first-N samples, restricted group outputs, missing time baselines, join multiplicity, and unmeasured confounders can still invalidate interpretations. Ordinary observational CSVs rarely establish causal identification. The confidence labels are not calibrated probabilities.
 
 The mock policy tests integration and never substitutes for a failing real provider. Synthetic evaluation ground truth remains in `eval/`; it is not supplied to the investigator. Factor/segment recovery and wrong causal-factor rates are limited proxies. Their actual run outputs and limitations are recorded together.
+
+
+## Free-tier request handling
+
+`prompt_context.py` removes redundant schema metadata and duplicated state/query copies. Profile views retain column identity/type/role/statistics and a few labelled category examples. SQL evidence uses a column list plus row arrays, preserving every returned value. Full profiles and original result objects remain in the trace. `ReportDraft` asks the model only for claims/limitations, leaving display fields and trace copies to deterministic Python. Critic batches share a step-ID evidence map rather than repeating the same query result for each claim.
+
+Groq output defaults to 2,048 tokens; GPT-OSS models use low reasoning effort. Temporary 429 errors carry parsed Retry-After/token-reset/body durations. Waits happen outside individual request timeouts, but inside the overall investigation timeout. Repeated temporary limits wait for a longer reset interval, bounded at 75 seconds per retry. Daily exhaustion and individually oversized requests are not retried as minute-window problems. Exhausted retry errors explicitly say the run is no longer resuming automatically.
+
+Investigator/critic share progress callbacks, which publish cooldown/resume events to live SSE, stored history and traces. Ten-second SSE heartbeat comments keep the connection active while awaiting a reset. Provider metrics record actual request attempts and reported input/output token usage on successful Groq responses; failed-response usage can be unknown. A tool-call cap does not block a final decision or cited revision; an attempted extra tool is blocked and the report is finalized from reviewed evidence.

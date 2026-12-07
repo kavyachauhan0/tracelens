@@ -2,7 +2,7 @@
 
 Deploy the whole app as one Render free web service. Render runs its own copy of the code and Docker image, so your laptop can be switched off afterward. You do not need to run Docker Desktop, Uvicorn, VS Code, a tunnel, or a separate frontend on your laptop to keep the deployed app available.
 
-The local checks have passed: 121 tests, a live Gemini investigation, and a Docker smoke check under 512 MB RAM / one CPU. The actual Render URL still needs the final check after you deploy it.
+Local checks include offline tests, live Gemini/Groq investigations and a Docker smoke check under 512 MB RAM / one CPU. For free Groq use, follow [FREE_TIER_GUIDE.md](FREE_TIER_GUIDE.md), including the six-minute timeout that accommodates visible per-minute cooldowns. The actual Render URL still needs the final check after you deploy it.
 
 ## 1. Install dependencies locally
 

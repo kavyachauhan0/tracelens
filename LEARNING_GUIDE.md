@@ -120,3 +120,12 @@ First run real-model ablations and inspect failures. Then improve the determinis
 “Built an autonomous CSV investigation agent with dynamic SQL/Python tool use, evidence-linked reports, an independent claim critic, live execution traces, and a reproducible critic ablation harness using FastAPI and DuckDB.”
 
 Add measured latency/accuracy improvements only after running genuine provider experiments. If asked about AI-assisted development, explain the assistance honestly and demonstrate that you can modify and defend the implementation.
+
+
+## Explain the free-tier design
+
+The providers impose token-per-minute and daily allowances. A temporary per-minute error is a scheduling constraint: the client reads the reset timing, emits a visible cooldown event, waits asynchronously and retries within a bounded overall timeout. A daily allowance cannot be restored by a short retry, and a single oversized request cannot be made to fit simply by waiting.
+
+We reduce avoidable prompt size rather than hide evidence: schemas lose repetitive metadata, queries appear once in state, SQL table keys are transmitted once as columns, and repeated critic citations share one evidence map. All actual analytical rows/values remain available to the model, and the full result is kept in the trace. A smaller report schema and bounded output reduce generated tokens. Free-tier settings favor four focused analyses and preserve calls for the report/critic; they do not guarantee that every explanatory question can be resolved.
+
+The real Groq descriptive check completed with five accepted findings after one cooldown. The order-mix explanation remained partial despite accepted descriptive numbers. Use that distinction in an interview: successful integration and faithful reporting are different from causal accuracy.

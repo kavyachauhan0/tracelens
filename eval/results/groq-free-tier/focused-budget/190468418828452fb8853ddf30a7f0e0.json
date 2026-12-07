@@ -1,0 +1,2165 @@
+{
+  "version": 1,
+  "investigation_id": "190468418828452fb8853ddf30a7f0e0",
+  "question": "How does total_amount vary by region, and could order mix explain the difference?",
+  "dataset_ids": [
+    "live_check"
+  ],
+  "dataset_profile": {
+    "dataset_id": "live_check",
+    "source_filename": "ecommerce_orders.csv",
+    "row_count": 600,
+    "sampled": false,
+    "columns": [
+      {
+        "name": "order_id",
+        "duckdb_type": "BIGINT",
+        "role": "identifier",
+        "null_percentage": 0.0,
+        "unique_count": 600,
+        "unique_ratio": 1.0,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "100001",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100002",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100003",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100004",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100005",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100006",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100007",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100008",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100009",
+            "count": 1,
+            "frequency": 0.0017
+          },
+          {
+            "value": "100010",
+            "count": 1,
+            "frequency": 0.0017
+          }
+        ]
+      },
+      {
+        "name": "order_date",
+        "duckdb_type": "DATE",
+        "role": "datetime",
+        "null_percentage": 0.0,
+        "unique_count": 240,
+        "unique_ratio": 0.4,
+        "nonfinite_count": 0,
+        "datetime_stats": {
+          "min_date": "2025-01-02",
+          "max_date": "2025-09-30",
+          "inferred_granularity": "daily"
+        }
+      },
+      {
+        "name": "customer_id",
+        "duckdb_type": "BIGINT",
+        "role": "categorical_dimension",
+        "null_percentage": 0.0,
+        "unique_count": 186,
+        "unique_ratio": 0.31,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "5013",
+            "count": 9,
+            "frequency": 0.015
+          },
+          {
+            "value": "5052",
+            "count": 9,
+            "frequency": 0.015
+          },
+          {
+            "value": "5152",
+            "count": 8,
+            "frequency": 0.0133
+          },
+          {
+            "value": "5061",
+            "count": 8,
+            "frequency": 0.0133
+          },
+          {
+            "value": "5185",
+            "count": 8,
+            "frequency": 0.0133
+          },
+          {
+            "value": "5051",
+            "count": 7,
+            "frequency": 0.0117
+          },
+          {
+            "value": "5067",
+            "count": 6,
+            "frequency": 0.01
+          },
+          {
+            "value": "5070",
+            "count": 6,
+            "frequency": 0.01
+          },
+          {
+            "value": "5008",
+            "count": 6,
+            "frequency": 0.01
+          },
+          {
+            "value": "5018",
+            "count": 6,
+            "frequency": 0.01
+          }
+        ]
+      },
+      {
+        "name": "product_category",
+        "duckdb_type": "VARCHAR",
+        "role": "categorical_dimension",
+        "null_percentage": 0.0,
+        "unique_count": 6,
+        "unique_ratio": 0.01,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "Electronics",
+            "count": 145,
+            "frequency": 0.2417
+          },
+          {
+            "value": "Apparel",
+            "count": 131,
+            "frequency": 0.2183
+          },
+          {
+            "value": "Home & Kitchen",
+            "count": 108,
+            "frequency": 0.18
+          },
+          {
+            "value": "Sports",
+            "count": 90,
+            "frequency": 0.15
+          },
+          {
+            "value": "Books",
+            "count": 68,
+            "frequency": 0.1133
+          },
+          {
+            "value": "Beauty",
+            "count": 58,
+            "frequency": 0.0967
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "duckdb_type": "BIGINT",
+        "role": "categorical_dimension",
+        "null_percentage": 0.0,
+        "unique_count": 5,
+        "unique_ratio": 0.0083,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "2",
+            "count": 132,
+            "frequency": 0.22
+          },
+          {
+            "value": "4",
+            "count": 131,
+            "frequency": 0.2183
+          },
+          {
+            "value": "1",
+            "count": 116,
+            "frequency": 0.1933
+          },
+          {
+            "value": "5",
+            "count": 113,
+            "frequency": 0.1883
+          },
+          {
+            "value": "3",
+            "count": 108,
+            "frequency": 0.18
+          }
+        ]
+      },
+      {
+        "name": "unit_price",
+        "duckdb_type": "DOUBLE",
+        "role": "numeric_measure",
+        "null_percentage": 0.0,
+        "unique_count": 597,
+        "unique_ratio": 0.995,
+        "nonfinite_count": 0,
+        "numeric_stats": {
+          "min": 6.39,
+          "max": 892.95,
+          "mean": 185.5831666666669,
+          "median": 104.095,
+          "std": 211.35843354273533,
+          "p25": 44.5275,
+          "p75": 224.2375
+        }
+      },
+      {
+        "name": "total_amount",
+        "duckdb_type": "DOUBLE",
+        "role": "numeric_measure",
+        "null_percentage": 0.0,
+        "unique_count": 596,
+        "unique_ratio": 0.9933,
+        "nonfinite_count": 0,
+        "numeric_stats": {
+          "min": 6.39,
+          "max": 4374.8,
+          "mean": 556.6851499999997,
+          "median": 259.41499999999996,
+          "std": 779.043731435947,
+          "p25": 101.46000000000001,
+          "p75": 621.3625
+        }
+      },
+      {
+        "name": "region",
+        "duckdb_type": "VARCHAR",
+        "role": "categorical_dimension",
+        "null_percentage": 0.0,
+        "unique_count": 5,
+        "unique_ratio": 0.0083,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "North",
+            "count": 167,
+            "frequency": 0.2783
+          },
+          {
+            "value": "East",
+            "count": 142,
+            "frequency": 0.2367
+          },
+          {
+            "value": "South",
+            "count": 118,
+            "frequency": 0.1967
+          },
+          {
+            "value": "West",
+            "count": 102,
+            "frequency": 0.17
+          },
+          {
+            "value": "Central",
+            "count": 71,
+            "frequency": 0.1183
+          }
+        ]
+      },
+      {
+        "name": "payment_method",
+        "duckdb_type": "VARCHAR",
+        "role": "categorical_dimension",
+        "null_percentage": 0.0,
+        "unique_count": 4,
+        "unique_ratio": 0.0067,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "Credit Card",
+            "count": 264,
+            "frequency": 0.44
+          },
+          {
+            "value": "PayPal",
+            "count": 147,
+            "frequency": 0.245
+          },
+          {
+            "value": "Debit Card",
+            "count": 141,
+            "frequency": 0.235
+          },
+          {
+            "value": "Gift Card",
+            "count": 48,
+            "frequency": 0.08
+          }
+        ]
+      },
+      {
+        "name": "is_returned",
+        "duckdb_type": "BOOLEAN",
+        "role": "categorical_dimension",
+        "null_percentage": 0.0,
+        "unique_count": 2,
+        "unique_ratio": 0.0033,
+        "nonfinite_count": 0,
+        "top_values": [
+          {
+            "value": "false",
+            "count": 561,
+            "frequency": 0.935
+          },
+          {
+            "value": "true",
+            "count": 39,
+            "frequency": 0.065
+          }
+        ]
+      }
+    ]
+  },
+  "related_dataset_profiles": [],
+  "status": "budget_exceeded",
+  "finish_reason": "Tool-call limit reached; no more analysis is allowed",
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need region-level totals and category distribution to test h1",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, AVG(total_amount) as mean_total_amount, COUNT(*) as n FROM dataset_live_check GROUP BY region;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.8
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "5 row(s) returned",
+        "data": {
+          "columns": [
+            "region",
+            "mean_total_amount",
+            "n"
+          ],
+          "rows": [
+            {
+              "region": "East",
+              "mean_total_amount": 549.8850704225351,
+              "n": 142
+            },
+            {
+              "region": "West",
+              "mean_total_amount": 495.5786274509804,
+              "n": 102
+            },
+            {
+              "region": "Central",
+              "mean_total_amount": 538.3632394366197,
+              "n": 71
+            },
+            {
+              "region": "North",
+              "mean_total_amount": 635.8584431137721,
+              "n": 167
+            },
+            {
+              "region": "South",
+              "mean_total_amount": 516.6630508474575,
+              "n": 118
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:33:31.561896+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need product_category counts per region to test h1.",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, product_category, COUNT(*) as n FROM dataset_live_check GROUP BY region, product_category ORDER BY region, n DESC;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.7
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "30 row(s) returned",
+        "data": {
+          "columns": [
+            "region",
+            "product_category",
+            "n"
+          ],
+          "rows": [
+            {
+              "region": "Central",
+              "product_category": "Electronics",
+              "n": 17
+            },
+            {
+              "region": "Central",
+              "product_category": "Apparel",
+              "n": 15
+            },
+            {
+              "region": "Central",
+              "product_category": "Home & Kitchen",
+              "n": 14
+            },
+            {
+              "region": "Central",
+              "product_category": "Sports",
+              "n": 10
+            },
+            {
+              "region": "Central",
+              "product_category": "Books",
+              "n": 8
+            },
+            {
+              "region": "Central",
+              "product_category": "Beauty",
+              "n": 7
+            },
+            {
+              "region": "East",
+              "product_category": "Electronics",
+              "n": 35
+            },
+            {
+              "region": "East",
+              "product_category": "Apparel",
+              "n": 34
+            },
+            {
+              "region": "East",
+              "product_category": "Home & Kitchen",
+              "n": 25
+            },
+            {
+              "region": "East",
+              "product_category": "Books",
+              "n": 20
+            },
+            {
+              "region": "East",
+              "product_category": "Sports",
+              "n": 17
+            },
+            {
+              "region": "East",
+              "product_category": "Beauty",
+              "n": 11
+            },
+            {
+              "region": "North",
+              "product_category": "Electronics",
+              "n": 45
+            },
+            {
+              "region": "North",
+              "product_category": "Apparel",
+              "n": 34
+            },
+            {
+              "region": "North",
+              "product_category": "Home & Kitchen",
+              "n": 30
+            },
+            {
+              "region": "North",
+              "product_category": "Sports",
+              "n": 27
+            },
+            {
+              "region": "North",
+              "product_category": "Beauty",
+              "n": 19
+            },
+            {
+              "region": "North",
+              "product_category": "Books",
+              "n": 12
+            },
+            {
+              "region": "South",
+              "product_category": "Apparel",
+              "n": 27
+            },
+            {
+              "region": "South",
+              "product_category": "Electronics",
+              "n": 26
+            },
+            {
+              "region": "South",
+              "product_category": "Sports",
+              "n": 22
+            },
+            {
+              "region": "South",
+              "product_category": "Home & Kitchen",
+              "n": 18
+            },
+            {
+              "region": "South",
+              "product_category": "Books",
+              "n": 15
+            },
+            {
+              "region": "South",
+              "product_category": "Beauty",
+              "n": 10
+            },
+            {
+              "region": "West",
+              "product_category": "Electronics",
+              "n": 22
+            },
+            {
+              "region": "West",
+              "product_category": "Apparel",
+              "n": 21
+            },
+            {
+              "region": "West",
+              "product_category": "Home & Kitchen",
+              "n": 21
+            },
+            {
+              "region": "West",
+              "product_category": "Sports",
+              "n": 14
+            },
+            {
+              "region": "West",
+              "product_category": "Books",
+              "n": 13
+            },
+            {
+              "region": "West",
+              "product_category": "Beauty",
+              "n": 11
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:33:34.020965+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need mean unit_price by product_category to test h1",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT product_category, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY product_category;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.8
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "6 row(s) returned",
+        "data": {
+          "columns": [
+            "product_category",
+            "mean_unit_price"
+          ],
+          "rows": [
+            {
+              "product_category": "Sports",
+              "mean_unit_price": 152.66733333333332
+            },
+            {
+              "product_category": "Electronics",
+              "mean_unit_price": 465.09648275862054
+            },
+            {
+              "product_category": "Apparel",
+              "mean_unit_price": 82.18587786259542
+            },
+            {
+              "product_category": "Home & Kitchen",
+              "mean_unit_price": 137.0076851851852
+            },
+            {
+              "product_category": "Books",
+              "mean_unit_price": 26.70117647058823
+            },
+            {
+              "product_category": "Beauty",
+              "mean_unit_price": 48.13775862068967
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:34:22.676650+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s4",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need mean unit_price per region to test hypothesis 1 about product mix",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY region;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.8
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "5 row(s) returned",
+        "data": {
+          "columns": [
+            "region",
+            "mean_unit_price"
+          ],
+          "rows": [
+            {
+              "region": "East",
+              "mean_unit_price": 175.49183098591544
+            },
+            {
+              "region": "West",
+              "mean_unit_price": 168.61774509803922
+            },
+            {
+              "region": "Central",
+              "mean_unit_price": 160.8580281690141
+            },
+            {
+              "region": "North",
+              "mean_unit_price": 213.70269461077842
+            },
+            {
+              "region": "South",
+              "mean_unit_price": 187.4727118644067
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:34:25.198585+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s5",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need quantity distribution by region to evaluate h2.",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, quantity, COUNT(*) as n FROM dataset_live_check GROUP BY region, quantity ORDER BY region, quantity;"
+        },
+        "target_hypothesis_ids": [],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "success": false,
+        "summary": "No tool executed: analysis allowance exhausted."
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:35:06.816346+00:00"
+    }
+  ],
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "190468418828452fb8853ddf30a7f0e0",
+      "provider": "groq",
+      "critic_enabled": true,
+      "timestamp": "2026-12-07T04:33:27.291617+00:00"
+    },
+    {
+      "event": "PROFILED_DATA",
+      "row_count": 600,
+      "timestamp": "2026-12-07T04:33:27.390146+00:00"
+    },
+    {
+      "event": "MAPPED_QUESTION",
+      "objective": {
+        "objective": "Analyze how total_amount varies by region and assess whether order mix could explain the differences",
+        "target_metric_column": "total_amount",
+        "time_column": "order_date",
+        "comparison_period": null,
+        "candidate_dimension_columns": [
+          "region",
+          "product_category"
+        ],
+        "needs_clarification": false,
+        "clarification_message": null
+      },
+      "timestamp": "2026-12-07T04:33:28.388471+00:00"
+    },
+    {
+      "event": "GENERATING_HYPOTHESES",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "description": "The higher mean total_amount in the East region is driven by a higher concentration of orders in the Electronics product_category, which generally have larger unit_price and thus larger total_amount.",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "Mean total_amount by region",
+            "Distribution of product_category counts by region",
+            "Mean unit_price by product_category"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        },
+        {
+          "id": "h2",
+          "description": "The North region shows a lower mean total_amount because it has a higher proportion of low-quantity orders (e.g., quantity=1) across all product categories, reducing average order value.",
+          "status": "open",
+          "confidence": 0.5,
+          "required_evidence": [
+            "Proportion of quantity values by region",
+            "Mean total_amount by quantity level within each region"
+          ],
+          "evidence_ids": [],
+          "reason": "Not yet tested."
+        }
+      ],
+      "timestamp": "2026-12-07T04:33:28.883912+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 27,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-07T04:33:28.884019+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "run_sql",
+      "parameters": {
+        "dataset_id": "live_check",
+        "query": "SELECT region, AVG(total_amount) as mean_total_amount, COUNT(*) as n FROM dataset_live_check GROUP BY region;"
+      },
+      "reasoning": "Need region-level totals and category distribution to test h1",
+      "timestamp": "2026-12-07T04:33:29.534327+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool_name": "run_sql",
+      "success": true,
+      "summary": "5 row(s) returned",
+      "data": {
+        "columns": [
+          "region",
+          "mean_total_amount",
+          "n"
+        ],
+        "rows": [
+          {
+            "region": "East",
+            "mean_total_amount": 549.8850704225351,
+            "n": 142
+          },
+          {
+            "region": "West",
+            "mean_total_amount": 495.5786274509804,
+            "n": 102
+          },
+          {
+            "region": "Central",
+            "mean_total_amount": 538.3632394366197,
+            "n": 71
+          },
+          {
+            "region": "North",
+            "mean_total_amount": 635.8584431137721,
+            "n": 167
+          },
+          {
+            "region": "South",
+            "mean_total_amount": 516.6630508474575,
+            "n": 118
+          }
+        ]
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T04:33:31.561720+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need region-level totals and category distribution to test h1",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, AVG(total_amount) as mean_total_amount, COUNT(*) as n FROM dataset_live_check GROUP BY region;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.8
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "5 row(s) returned",
+        "data": {
+          "columns": [
+            "region",
+            "mean_total_amount",
+            "n"
+          ],
+          "rows": [
+            {
+              "region": "East",
+              "mean_total_amount": 549.8850704225351,
+              "n": 142
+            },
+            {
+              "region": "West",
+              "mean_total_amount": 495.5786274509804,
+              "n": 102
+            },
+            {
+              "region": "Central",
+              "mean_total_amount": 538.3632394366197,
+              "n": 71
+            },
+            {
+              "region": "North",
+              "mean_total_amount": 635.8584431137721,
+              "n": 167
+            },
+            {
+              "region": "South",
+              "mean_total_amount": 516.6630508474575,
+              "n": 118
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:33:31.561896+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 40,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-07T04:33:31.561954+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s2",
+      "tool": "run_sql",
+      "parameters": {
+        "dataset_id": "live_check",
+        "query": "SELECT region, product_category, COUNT(*) as n FROM dataset_live_check GROUP BY region, product_category ORDER BY region, n DESC;"
+      },
+      "reasoning": "Need product_category counts per region to test h1.",
+      "timestamp": "2026-12-07T04:33:32.002364+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s2",
+      "tool_name": "run_sql",
+      "success": true,
+      "summary": "30 row(s) returned",
+      "data": {
+        "columns": [
+          "region",
+          "product_category",
+          "n"
+        ],
+        "rows": [
+          {
+            "region": "Central",
+            "product_category": "Electronics",
+            "n": 17
+          },
+          {
+            "region": "Central",
+            "product_category": "Apparel",
+            "n": 15
+          },
+          {
+            "region": "Central",
+            "product_category": "Home & Kitchen",
+            "n": 14
+          },
+          {
+            "region": "Central",
+            "product_category": "Sports",
+            "n": 10
+          },
+          {
+            "region": "Central",
+            "product_category": "Books",
+            "n": 8
+          },
+          {
+            "region": "Central",
+            "product_category": "Beauty",
+            "n": 7
+          },
+          {
+            "region": "East",
+            "product_category": "Electronics",
+            "n": 35
+          },
+          {
+            "region": "East",
+            "product_category": "Apparel",
+            "n": 34
+          },
+          {
+            "region": "East",
+            "product_category": "Home & Kitchen",
+            "n": 25
+          },
+          {
+            "region": "East",
+            "product_category": "Books",
+            "n": 20
+          },
+          {
+            "region": "East",
+            "product_category": "Sports",
+            "n": 17
+          },
+          {
+            "region": "East",
+            "product_category": "Beauty",
+            "n": 11
+          },
+          {
+            "region": "North",
+            "product_category": "Electronics",
+            "n": 45
+          },
+          {
+            "region": "North",
+            "product_category": "Apparel",
+            "n": 34
+          },
+          {
+            "region": "North",
+            "product_category": "Home & Kitchen",
+            "n": 30
+          },
+          {
+            "region": "North",
+            "product_category": "Sports",
+            "n": 27
+          },
+          {
+            "region": "North",
+            "product_category": "Beauty",
+            "n": 19
+          },
+          {
+            "region": "North",
+            "product_category": "Books",
+            "n": 12
+          },
+          {
+            "region": "South",
+            "product_category": "Apparel",
+            "n": 27
+          },
+          {
+            "region": "South",
+            "product_category": "Electronics",
+            "n": 26
+          },
+          {
+            "region": "South",
+            "product_category": "Sports",
+            "n": 22
+          },
+          {
+            "region": "South",
+            "product_category": "Home & Kitchen",
+            "n": 18
+          },
+          {
+            "region": "South",
+            "product_category": "Books",
+            "n": 15
+          },
+          {
+            "region": "South",
+            "product_category": "Beauty",
+            "n": 10
+          },
+          {
+            "region": "West",
+            "product_category": "Electronics",
+            "n": 22
+          },
+          {
+            "region": "West",
+            "product_category": "Apparel",
+            "n": 21
+          },
+          {
+            "region": "West",
+            "product_category": "Home & Kitchen",
+            "n": 21
+          },
+          {
+            "region": "West",
+            "product_category": "Sports",
+            "n": 14
+          },
+          {
+            "region": "West",
+            "product_category": "Books",
+            "n": 13
+          },
+          {
+            "region": "West",
+            "product_category": "Beauty",
+            "n": 11
+          }
+        ]
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T04:33:34.020832+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need product_category counts per region to test h1.",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, product_category, COUNT(*) as n FROM dataset_live_check GROUP BY region, product_category ORDER BY region, n DESC;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.7
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "30 row(s) returned",
+        "data": {
+          "columns": [
+            "region",
+            "product_category",
+            "n"
+          ],
+          "rows": [
+            {
+              "region": "Central",
+              "product_category": "Electronics",
+              "n": 17
+            },
+            {
+              "region": "Central",
+              "product_category": "Apparel",
+              "n": 15
+            },
+            {
+              "region": "Central",
+              "product_category": "Home & Kitchen",
+              "n": 14
+            },
+            {
+              "region": "Central",
+              "product_category": "Sports",
+              "n": 10
+            },
+            {
+              "region": "Central",
+              "product_category": "Books",
+              "n": 8
+            },
+            {
+              "region": "Central",
+              "product_category": "Beauty",
+              "n": 7
+            },
+            {
+              "region": "East",
+              "product_category": "Electronics",
+              "n": 35
+            },
+            {
+              "region": "East",
+              "product_category": "Apparel",
+              "n": 34
+            },
+            {
+              "region": "East",
+              "product_category": "Home & Kitchen",
+              "n": 25
+            },
+            {
+              "region": "East",
+              "product_category": "Books",
+              "n": 20
+            },
+            {
+              "region": "East",
+              "product_category": "Sports",
+              "n": 17
+            },
+            {
+              "region": "East",
+              "product_category": "Beauty",
+              "n": 11
+            },
+            {
+              "region": "North",
+              "product_category": "Electronics",
+              "n": 45
+            },
+            {
+              "region": "North",
+              "product_category": "Apparel",
+              "n": 34
+            },
+            {
+              "region": "North",
+              "product_category": "Home & Kitchen",
+              "n": 30
+            },
+            {
+              "region": "North",
+              "product_category": "Sports",
+              "n": 27
+            },
+            {
+              "region": "North",
+              "product_category": "Beauty",
+              "n": 19
+            },
+            {
+              "region": "North",
+              "product_category": "Books",
+              "n": 12
+            },
+            {
+              "region": "South",
+              "product_category": "Apparel",
+              "n": 27
+            },
+            {
+              "region": "South",
+              "product_category": "Electronics",
+              "n": 26
+            },
+            {
+              "region": "South",
+              "product_category": "Sports",
+              "n": 22
+            },
+            {
+              "region": "South",
+              "product_category": "Home & Kitchen",
+              "n": 18
+            },
+            {
+              "region": "South",
+              "product_category": "Books",
+              "n": 15
+            },
+            {
+              "region": "South",
+              "product_category": "Beauty",
+              "n": 10
+            },
+            {
+              "region": "West",
+              "product_category": "Electronics",
+              "n": 22
+            },
+            {
+              "region": "West",
+              "product_category": "Apparel",
+              "n": 21
+            },
+            {
+              "region": "West",
+              "product_category": "Home & Kitchen",
+              "n": 21
+            },
+            {
+              "region": "West",
+              "product_category": "Sports",
+              "n": 14
+            },
+            {
+              "region": "West",
+              "product_category": "Books",
+              "n": 13
+            },
+            {
+              "region": "West",
+              "product_category": "Beauty",
+              "n": 11
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:33:34.020965+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 52,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-07T04:33:34.021041+00:00"
+    },
+    {
+      "event": "RATE_LIMIT_WAIT",
+      "provider": "groq",
+      "seconds": 45.7,
+      "note": "Waiting for the free per-minute allowance; this investigation will resume automatically.",
+      "timestamp": "2026-12-07T04:33:34.098225+00:00"
+    },
+    {
+      "event": "RATE_LIMIT_RESUMED",
+      "provider": "groq",
+      "timestamp": "2026-12-07T04:34:19.809239+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s3",
+      "tool": "run_sql",
+      "parameters": {
+        "dataset_id": "live_check",
+        "query": "SELECT product_category, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY product_category;"
+      },
+      "reasoning": "Need mean unit_price by product_category to test h1",
+      "timestamp": "2026-12-07T04:34:20.633203+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s3",
+      "tool_name": "run_sql",
+      "success": true,
+      "summary": "6 row(s) returned",
+      "data": {
+        "columns": [
+          "product_category",
+          "mean_unit_price"
+        ],
+        "rows": [
+          {
+            "product_category": "Sports",
+            "mean_unit_price": 152.66733333333332
+          },
+          {
+            "product_category": "Electronics",
+            "mean_unit_price": 465.09648275862054
+          },
+          {
+            "product_category": "Apparel",
+            "mean_unit_price": 82.18587786259542
+          },
+          {
+            "product_category": "Home & Kitchen",
+            "mean_unit_price": 137.0076851851852
+          },
+          {
+            "product_category": "Books",
+            "mean_unit_price": 26.70117647058823
+          },
+          {
+            "product_category": "Beauty",
+            "mean_unit_price": 48.13775862068967
+          }
+        ]
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T04:34:22.676540+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s3",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need mean unit_price by product_category to test h1",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT product_category, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY product_category;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.8
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "6 row(s) returned",
+        "data": {
+          "columns": [
+            "product_category",
+            "mean_unit_price"
+          ],
+          "rows": [
+            {
+              "product_category": "Sports",
+              "mean_unit_price": 152.66733333333332
+            },
+            {
+              "product_category": "Electronics",
+              "mean_unit_price": 465.09648275862054
+            },
+            {
+              "product_category": "Apparel",
+              "mean_unit_price": 82.18587786259542
+            },
+            {
+              "product_category": "Home & Kitchen",
+              "mean_unit_price": 137.0076851851852
+            },
+            {
+              "product_category": "Books",
+              "mean_unit_price": 26.70117647058823
+            },
+            {
+              "product_category": "Beauty",
+              "mean_unit_price": 48.13775862068967
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:34:22.676650+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 65,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-07T04:34:22.676672+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s4",
+      "tool": "run_sql",
+      "parameters": {
+        "dataset_id": "live_check",
+        "query": "SELECT region, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY region;"
+      },
+      "reasoning": "Need mean unit_price per region to test hypothesis 1 about product mix",
+      "timestamp": "2026-12-07T04:34:23.294868+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s4",
+      "tool_name": "run_sql",
+      "success": true,
+      "summary": "5 row(s) returned",
+      "data": {
+        "columns": [
+          "region",
+          "mean_unit_price"
+        ],
+        "rows": [
+          {
+            "region": "East",
+            "mean_unit_price": 175.49183098591544
+          },
+          {
+            "region": "West",
+            "mean_unit_price": 168.61774509803922
+          },
+          {
+            "region": "Central",
+            "mean_unit_price": 160.8580281690141
+          },
+          {
+            "region": "North",
+            "mean_unit_price": 213.70269461077842
+          },
+          {
+            "region": "South",
+            "mean_unit_price": 187.4727118644067
+          }
+        ]
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T04:34:25.198461+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s4",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need mean unit_price per region to test hypothesis 1 about product mix",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY region;"
+        },
+        "target_hypothesis_ids": [
+          "h1"
+        ],
+        "expected_information_gain": 0.8
+      },
+      "result": {
+        "tool_name": "run_sql",
+        "success": true,
+        "summary": "5 row(s) returned",
+        "data": {
+          "columns": [
+            "region",
+            "mean_unit_price"
+          ],
+          "rows": [
+            {
+              "region": "East",
+              "mean_unit_price": 175.49183098591544
+            },
+            {
+              "region": "West",
+              "mean_unit_price": 168.61774509803922
+            },
+            {
+              "region": "Central",
+              "mean_unit_price": 160.8580281690141
+            },
+            {
+              "region": "North",
+              "mean_unit_price": 213.70269461077842
+            },
+            {
+              "region": "South",
+              "mean_unit_price": 187.4727118644067
+            }
+          ]
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:34:25.198585+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 77,
+      "stage": "Reviewing evidence",
+      "timestamp": "2026-12-07T04:34:25.198611+00:00"
+    },
+    {
+      "event": "RATE_LIMIT_WAIT",
+      "provider": "groq",
+      "seconds": 40.7,
+      "note": "Waiting for the free per-minute allowance; this investigation will resume automatically.",
+      "timestamp": "2026-12-07T04:34:25.343200+00:00"
+    },
+    {
+      "event": "RATE_LIMIT_RESUMED",
+      "provider": "groq",
+      "timestamp": "2026-12-07T04:35:06.009388+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s5",
+      "decision": {
+        "type": "tool_call",
+        "reasoning": "Need quantity distribution by region to evaluate h2.",
+        "tool_name": "run_sql",
+        "tool_parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, quantity, COUNT(*) as n FROM dataset_live_check GROUP BY region, quantity ORDER BY region, quantity;"
+        },
+        "target_hypothesis_ids": [],
+        "expected_information_gain": 0.5
+      },
+      "result": {
+        "success": false,
+        "summary": "No tool executed: analysis allowance exhausted."
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T04:35:06.816346+00:00"
+    },
+    {
+      "event": "REPORT_STARTED",
+      "reason": "Tool-call limit reached; no more analysis is allowed",
+      "note": "Analysis stopped. Writing and reviewing a partial report from existing evidence; no further tools will run.",
+      "timestamp": "2026-12-07T04:35:06.816430+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "percent": 95,
+      "stage": "Writing and reviewing findings",
+      "timestamp": "2026-12-07T04:35:06.816570+00:00"
+    },
+    {
+      "event": "RATE_LIMIT_WAIT",
+      "provider": "groq",
+      "seconds": 43.5,
+      "note": "Waiting for the free per-minute allowance; this investigation will resume automatically.",
+      "timestamp": "2026-12-07T04:35:08.248904+00:00"
+    },
+    {
+      "event": "RATE_LIMIT_RESUMED",
+      "provider": "groq",
+      "timestamp": "2026-12-07T04:35:51.769766+00:00"
+    },
+    {
+      "event": "CRITIC_REVIEW",
+      "reviews": [
+        {
+          "claim_id": "c1",
+          "verdict": "accept",
+          "reason": "Evidence s1 provides mean total_amount 635.858 and n=167 for North, matching claim.",
+          "requested_analysis": ""
+        },
+        {
+          "claim_id": "c2",
+          "verdict": "accept",
+          "reason": "Evidence s4 shows North mean unit_price 213.703 higher than other regions, matching claim.",
+          "requested_analysis": ""
+        },
+        {
+          "claim_id": "c3",
+          "verdict": "needs_more_evidence",
+          "reason": "Claim attributes causality (high-price categories partly explain higher mean total_amount) but evidence only shows counts and overall category prices, not within-region price mix effect on order value. Additional analysis needed to assess correlation between category mix and total_amount within North.",
+          "requested_analysis": ""
+        },
+        {
+          "claim_id": "c4",
+          "verdict": "reject",
+          "reason": "Overall mean total_amount 556.69 is not provided in evidence s1; only regional means are available. Claim is unsupported.",
+          "requested_analysis": ""
+        },
+        {
+          "claim_id": "c5",
+          "verdict": "accept",
+          "reason": "Evidence s1 gives East mean total_amount 549.885, close to dataset average; s4 provides mean unit prices for East, North, Central as stated. Claim is descriptive and supported.",
+          "requested_analysis": ""
+        }
+      ],
+      "enabled": true,
+      "timestamp": "2026-12-07T04:35:53.059399+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "190468418828452fb8853ddf30a7f0e0",
+      "status": "budget_exceeded",
+      "reason": "Tool-call limit reached; no more analysis is allowed",
+      "report": {
+        "question": "How does total_amount vary by region, and could order mix explain the difference?",
+        "confirmed_findings": [
+          "The North region has the highest average order value, with a mean total_amount of 635.86 dollars across 167 orders.",
+          "The North region also has the highest average unit price per item, averaging 213.70 dollars, compared to 175.49 in the East and 160.86 in Central, suggesting a higher price mix contributes to its larger average order value.",
+          "The East region’s mean total_amount of 549.89 dollars is closer to the dataset average and has a mean unit price of 175.49 dollars, which is lower than North’s 213.70 but higher than Central’s 160.86, suggesting price mix differences across regions."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "The North region has the highest average order value, with a mean total_amount of 635.86 dollars across 167 orders.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "run_sql",
+            "result": "See s1",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "The North region also has the highest average unit price per item, averaging 213.70 dollars, compared to 175.49 in the East and 160.86 in Central, suggesting a higher price mix contributes to its larger average order value.",
+            "evidence_ids": [
+              "s4"
+            ],
+            "kind": "association",
+            "factor": "unit_price",
+            "tool": "run_sql",
+            "result": "See s4",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c5",
+            "claim": "The East region’s mean total_amount of 549.89 dollars is closer to the dataset average and has a mean unit price of 175.49 dollars, which is lower than North’s 213.70 but higher than Central’s 160.86, suggesting price mix differences across regions.",
+            "evidence_ids": [
+              "s1",
+              "s4"
+            ],
+            "kind": "association",
+            "factor": "unit_price",
+            "tool": "run_sql",
+            "result": "See s1, s4",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [
+          "The higher mean total_amount in the East region is driven by a higher concentration of orders in the Electronics product_category, which generally have larger unit_price and thus larger total_amount.",
+          "The North region shows a lower mean total_amount because it has a higher proportion of low-quantity orders (e.g., quantity=1) across all product categories, reducing average order value."
+        ],
+        "limitations": [
+          "The analysis cannot establish that product mix or price differences cause the regional differences in mean total_amount because no multivariate modeling or causal inference was performed.",
+          "The quantity dimension was not examined in the context of regional differences; higher or lower order quantities could also influence average order value.",
+          "Only aggregated means were compared; distributional shape (e.g., skewness, outliers) within regions was not explored.",
+          "The dataset covers a single time period (2025‑01‑02 to 2025‑09‑30); temporal trends were not analyzed.",
+          "Further investigation would be needed to confirm whether the observed associations hold after controlling for confounding variables such as promotion or seasonality.",
+          "Associations and group differences do not establish causation; unmeasured confounders may remain.",
+          "Further evidence requested by the critic could not be gathered within the analysis budget; those claims were withheld.",
+          "Investigation is inconclusive: Tool-call limit reached; no more analysis is allowed."
+        ],
+        "answer": "Inconclusive. The North region has the highest average order value, with a mean total_amount of 635.86 dollars across 167 orders. [s1]",
+        "confidence": "low",
+        "conclusion": "inconclusive",
+        "ranked_causes": [
+          {
+            "id": "c2",
+            "claim": "The North region also has the highest average unit price per item, averaging 213.70 dollars, compared to 175.49 in the East and 160.86 in Central, suggesting a higher price mix contributes to its larger average order value.",
+            "evidence_ids": [
+              "s4"
+            ],
+            "kind": "association",
+            "factor": "unit_price",
+            "tool": "run_sql",
+            "result": "See s4",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c5",
+            "claim": "The East region’s mean total_amount of 549.89 dollars is closer to the dataset average and has a mean unit price of 175.49 dollars, which is lower than North’s 213.70 but higher than Central’s 160.86, suggesting price mix differences across regions.",
+            "evidence_ids": [
+              "s1",
+              "s4"
+            ],
+            "kind": "association",
+            "factor": "unit_price",
+            "tool": "run_sql",
+            "result": "See s1, s4",
+            "hypothesis_id": ""
+          }
+        ],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "run_sql",
+            "parameters": {
+              "dataset_id": "live_check",
+              "query": "SELECT region, AVG(total_amount) as mean_total_amount, COUNT(*) as n FROM dataset_live_check GROUP BY region;"
+            },
+            "success": true
+          },
+          {
+            "step_id": "s2",
+            "tool": "run_sql",
+            "parameters": {
+              "dataset_id": "live_check",
+              "query": "SELECT region, product_category, COUNT(*) as n FROM dataset_live_check GROUP BY region, product_category ORDER BY region, n DESC;"
+            },
+            "success": true
+          },
+          {
+            "step_id": "s3",
+            "tool": "run_sql",
+            "parameters": {
+              "dataset_id": "live_check",
+              "query": "SELECT product_category, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY product_category;"
+            },
+            "success": true
+          },
+          {
+            "step_id": "s4",
+            "tool": "run_sql",
+            "parameters": {
+              "dataset_id": "live_check",
+              "query": "SELECT region, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY region;"
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": [
+          {
+            "claim_id": "c1",
+            "verdict": "accept",
+            "reason": "Evidence s1 provides mean total_amount 635.858 and n=167 for North, matching claim.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c2",
+            "verdict": "accept",
+            "reason": "Evidence s4 shows North mean unit_price 213.703 higher than other regions, matching claim.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c3",
+            "verdict": "needs_more_evidence",
+            "reason": "Claim attributes causality (high-price categories partly explain higher mean total_amount) but evidence only shows counts and overall category prices, not within-region price mix effect on order value. Additional analysis needed to assess correlation between category mix and total_amount within North.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c4",
+            "verdict": "reject",
+            "reason": "Overall mean total_amount 556.69 is not provided in evidence s1; only regional means are available. Claim is unsupported.",
+            "requested_analysis": ""
+          },
+          {
+            "claim_id": "c5",
+            "verdict": "accept",
+            "reason": "Evidence s1 gives East mean total_amount 549.885, close to dataset average; s4 provides mean unit prices for East, North, Central as stated. Claim is descriptive and supported.",
+            "requested_analysis": ""
+          }
+        ]
+      },
+      "metrics": {
+        "llm_calls": 12,
+        "by_provider": {
+          "groq": 12
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "QuestionMapping",
+            "success": true,
+            "input_tokens": 1010,
+            "output_tokens": 79
+          },
+          {
+            "provider": "groq",
+            "schema": "HypothesesResponse",
+            "success": true,
+            "input_tokens": 945,
+            "output_tokens": 187
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": true,
+            "input_tokens": 2358,
+            "output_tokens": 124
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": true,
+            "input_tokens": 2499,
+            "output_tokens": 104
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": false,
+            "error_category": "rate_limited"
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": true,
+            "input_tokens": 2807,
+            "output_tokens": 139
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": true,
+            "input_tokens": 2949,
+            "output_tokens": 106
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": false,
+            "error_category": "rate_limited"
+          },
+          {
+            "provider": "groq",
+            "schema": "AgentDecision",
+            "success": true,
+            "input_tokens": 3073,
+            "output_tokens": 113
+          },
+          {
+            "provider": "groq",
+            "schema": "FinalReport",
+            "success": true,
+            "input_tokens": 2083,
+            "output_tokens": 672
+          },
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": false,
+            "error_category": "rate_limited"
+          },
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1537,
+            "output_tokens": 646
+          }
+        ],
+        "input_tokens": 19261,
+        "output_tokens": 2170,
+        "rate_limit_waits": 3,
+        "rate_limit_wait_seconds": 129.88,
+        "steps": 5,
+        "tool_calls": 4,
+        "tool_errors": 0
+      },
+      "timestamp": "2026-12-07T04:35:53.059792+00:00"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1",
+      "description": "The higher mean total_amount in the East region is driven by a higher concentration of orders in the Electronics product_category, which generally have larger unit_price and thus larger total_amount.",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "Mean total_amount by region",
+        "Distribution of product_category counts by region",
+        "Mean unit_price by product_category"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    },
+    {
+      "id": "h2",
+      "description": "The North region shows a lower mean total_amount because it has a higher proportion of low-quantity orders (e.g., quantity=1) across all product categories, reducing average order value.",
+      "status": "open",
+      "confidence": 0.5,
+      "required_evidence": [
+        "Proportion of quantity values by region",
+        "Mean total_amount by quantity level within each region"
+      ],
+      "evidence_ids": [],
+      "reason": "Not yet tested."
+    }
+  ],
+  "metrics": {
+    "llm_calls": 12,
+    "by_provider": {
+      "groq": 12
+    },
+    "requests": [
+      {
+        "provider": "groq",
+        "schema": "QuestionMapping",
+        "success": true,
+        "input_tokens": 1010,
+        "output_tokens": 79
+      },
+      {
+        "provider": "groq",
+        "schema": "HypothesesResponse",
+        "success": true,
+        "input_tokens": 945,
+        "output_tokens": 187
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": true,
+        "input_tokens": 2358,
+        "output_tokens": 124
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": true,
+        "input_tokens": 2499,
+        "output_tokens": 104
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": false,
+        "error_category": "rate_limited"
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": true,
+        "input_tokens": 2807,
+        "output_tokens": 139
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": true,
+        "input_tokens": 2949,
+        "output_tokens": 106
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": false,
+        "error_category": "rate_limited"
+      },
+      {
+        "provider": "groq",
+        "schema": "AgentDecision",
+        "success": true,
+        "input_tokens": 3073,
+        "output_tokens": 113
+      },
+      {
+        "provider": "groq",
+        "schema": "FinalReport",
+        "success": true,
+        "input_tokens": 2083,
+        "output_tokens": 672
+      },
+      {
+        "provider": "groq",
+        "schema": "CriticResponse",
+        "success": false,
+        "error_category": "rate_limited"
+      },
+      {
+        "provider": "groq",
+        "schema": "CriticResponse",
+        "success": true,
+        "input_tokens": 1537,
+        "output_tokens": 646
+      }
+    ],
+    "input_tokens": 19261,
+    "output_tokens": 2170,
+    "rate_limit_waits": 3,
+    "rate_limit_wait_seconds": 129.88,
+    "steps": 5,
+    "tool_calls": 4,
+    "tool_errors": 0
+  },
+  "report": {
+    "question": "How does total_amount vary by region, and could order mix explain the difference?",
+    "confirmed_findings": [
+      "The North region has the highest average order value, with a mean total_amount of 635.86 dollars across 167 orders.",
+      "The North region also has the highest average unit price per item, averaging 213.70 dollars, compared to 175.49 in the East and 160.86 in Central, suggesting a higher price mix contributes to its larger average order value.",
+      "The East region’s mean total_amount of 549.89 dollars is closer to the dataset average and has a mean unit price of 175.49 dollars, which is lower than North’s 213.70 but higher than Central’s 160.86, suggesting price mix differences across regions."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "The North region has the highest average order value, with a mean total_amount of 635.86 dollars across 167 orders.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "run_sql",
+        "result": "See s1",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "The North region also has the highest average unit price per item, averaging 213.70 dollars, compared to 175.49 in the East and 160.86 in Central, suggesting a higher price mix contributes to its larger average order value.",
+        "evidence_ids": [
+          "s4"
+        ],
+        "kind": "association",
+        "factor": "unit_price",
+        "tool": "run_sql",
+        "result": "See s4",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c5",
+        "claim": "The East region’s mean total_amount of 549.89 dollars is closer to the dataset average and has a mean unit price of 175.49 dollars, which is lower than North’s 213.70 but higher than Central’s 160.86, suggesting price mix differences across regions.",
+        "evidence_ids": [
+          "s1",
+          "s4"
+        ],
+        "kind": "association",
+        "factor": "unit_price",
+        "tool": "run_sql",
+        "result": "See s1, s4",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [
+      "The higher mean total_amount in the East region is driven by a higher concentration of orders in the Electronics product_category, which generally have larger unit_price and thus larger total_amount.",
+      "The North region shows a lower mean total_amount because it has a higher proportion of low-quantity orders (e.g., quantity=1) across all product categories, reducing average order value."
+    ],
+    "limitations": [
+      "The analysis cannot establish that product mix or price differences cause the regional differences in mean total_amount because no multivariate modeling or causal inference was performed.",
+      "The quantity dimension was not examined in the context of regional differences; higher or lower order quantities could also influence average order value.",
+      "Only aggregated means were compared; distributional shape (e.g., skewness, outliers) within regions was not explored.",
+      "The dataset covers a single time period (2025‑01‑02 to 2025‑09‑30); temporal trends were not analyzed.",
+      "Further investigation would be needed to confirm whether the observed associations hold after controlling for confounding variables such as promotion or seasonality.",
+      "Associations and group differences do not establish causation; unmeasured confounders may remain.",
+      "Further evidence requested by the critic could not be gathered within the analysis budget; those claims were withheld.",
+      "Investigation is inconclusive: Tool-call limit reached; no more analysis is allowed."
+    ],
+    "answer": "Inconclusive. The North region has the highest average order value, with a mean total_amount of 635.86 dollars across 167 orders. [s1]",
+    "confidence": "low",
+    "conclusion": "inconclusive",
+    "ranked_causes": [
+      {
+        "id": "c2",
+        "claim": "The North region also has the highest average unit price per item, averaging 213.70 dollars, compared to 175.49 in the East and 160.86 in Central, suggesting a higher price mix contributes to its larger average order value.",
+        "evidence_ids": [
+          "s4"
+        ],
+        "kind": "association",
+        "factor": "unit_price",
+        "tool": "run_sql",
+        "result": "See s4",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c5",
+        "claim": "The East region’s mean total_amount of 549.89 dollars is closer to the dataset average and has a mean unit price of 175.49 dollars, which is lower than North’s 213.70 but higher than Central’s 160.86, suggesting price mix differences across regions.",
+        "evidence_ids": [
+          "s1",
+          "s4"
+        ],
+        "kind": "association",
+        "factor": "unit_price",
+        "tool": "run_sql",
+        "result": "See s1, s4",
+        "hypothesis_id": ""
+      }
+    ],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "run_sql",
+        "parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, AVG(total_amount) as mean_total_amount, COUNT(*) as n FROM dataset_live_check GROUP BY region;"
+        },
+        "success": true
+      },
+      {
+        "step_id": "s2",
+        "tool": "run_sql",
+        "parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, product_category, COUNT(*) as n FROM dataset_live_check GROUP BY region, product_category ORDER BY region, n DESC;"
+        },
+        "success": true
+      },
+      {
+        "step_id": "s3",
+        "tool": "run_sql",
+        "parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT product_category, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY product_category;"
+        },
+        "success": true
+      },
+      {
+        "step_id": "s4",
+        "tool": "run_sql",
+        "parameters": {
+          "dataset_id": "live_check",
+          "query": "SELECT region, AVG(unit_price) as mean_unit_price FROM dataset_live_check GROUP BY region;"
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": [
+      {
+        "claim_id": "c1",
+        "verdict": "accept",
+        "reason": "Evidence s1 provides mean total_amount 635.858 and n=167 for North, matching claim.",
+        "requested_analysis": ""
+      },
+      {
+        "claim_id": "c2",
+        "verdict": "accept",
+        "reason": "Evidence s4 shows North mean unit_price 213.703 higher than other regions, matching claim.",
+        "requested_analysis": ""
+      },
+      {
+        "claim_id": "c3",
+        "verdict": "needs_more_evidence",
+        "reason": "Claim attributes causality (high-price categories partly explain higher mean total_amount) but evidence only shows counts and overall category prices, not within-region price mix effect on order value. Additional analysis needed to assess correlation between category mix and total_amount within North.",
+        "requested_analysis": ""
+      },
+      {
+        "claim_id": "c4",
+        "verdict": "reject",
+        "reason": "Overall mean total_amount 556.69 is not provided in evidence s1; only regional means are available. Claim is unsupported.",
+        "requested_analysis": ""
+      },
+      {
+        "claim_id": "c5",
+        "verdict": "accept",
+        "reason": "Evidence s1 gives East mean total_amount 549.885, close to dataset average; s4 provides mean unit prices for East, North, Central as stated. Claim is descriptive and supported.",
+        "requested_analysis": ""
+      }
+    ]
+  }
+}

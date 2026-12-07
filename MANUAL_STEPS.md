@@ -1,6 +1,6 @@
 # Manual steps — run and deploy Lens
 
-Everything you need to do yourself is collected here. For the shortest path using the live-tested Gemini configuration, follow [DEPLOY_TRACELENS.md](DEPLOY_TRACELENS.md). The application code and offline evaluation are already implemented. Use demo mode first, then connect a real free-tier model.
+Everything you need to do yourself is collected here. For the current free Groq settings, cooldown behavior and one-question test workflow, start with [FREE_TIER_GUIDE.md](FREE_TIER_GUIDE.md). For hosting, follow [DEPLOY_TRACELENS.md](DEPLOY_TRACELENS.md). The application code and offline evaluation are already implemented.
 
 ## 1. Replace the old API keys
 
