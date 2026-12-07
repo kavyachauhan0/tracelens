@@ -2,7 +2,7 @@
 
 **An agentic AI app that turns CSV questions into clear, evidence-backed answers.**
 
-[Try the live demo](https://tracelens-rkqi.onrender.com/) ? [Architecture](docs/architecture.md)
+[Try the live demo](https://tracelens-rkqi.onrender.com/)
 
 Upload a CSV or choose a sample dataset, ask a question in plain English, and explore the answer alongside the calculations that support it. TraceLens combines an AI investigator and a separate critic role with reproducible data analysis.
 
@@ -16,7 +16,7 @@ Upload a CSV or choose a sample dataset, ask a question in plain English, and ex
 - Streams investigation progress and provides history, report exports and JSON traces.
 - Includes five sample datasets: ecommerce, student grades, support tickets, subscription churn and website traffic.
 
-**Try this:** Load Ecommerce and ask, ?What is the total total_amount by region? Which region contributes the most??
+**Try this:** Load Ecommerce and ask: What is the total total_amount by region? Which region contributes the most?
 
 ## Main workflow
 
@@ -40,35 +40,6 @@ Caching, provider cooldowns and a shared three-attempt limit keep API usage boun
 | Persistence | SQLite, SQLAlchemy |
 | Frontend | HTML, CSS, JavaScript, Server-Sent Events (SSE) |
 | Testing and deployment | pytest, Docker, Render |
-
-## Run locally
-
-Requires Python 3.12 or 3.13. From PowerShell:
-
-```powershell
-git clone https://github.com/kavyachauhan0/tracelens.git
-cd tracelens
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-Add your Groq and optional Gemini keys to `.env` for AI assistance. Keep existing `.env` files when updating a checkout; never commit API keys. Set `LLM_PROVIDER=mock` for local calculations without model calls.
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
-
-Open **http://localhost:8000**. The frontend and API run together.
-
-## Validation
-
-The regression suite passed **208 tests**, covering calculations, evidence references, API failures, provider routing, caching and HTTP/SSE behavior. Question evaluations compare results with independent Python reference calculations.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pytest -q
-```
 
 ## Demo scope
 
