@@ -36,7 +36,7 @@ async function connect() {
     $("access-password").disabled = !config.password_required;
     if (!config.password_required) { password = ""; $("access-password").value = ""; }
     $("connection-status").innerHTML = `<i class="dot"></i>${esc(config.provider === "mock" ? "Local analysis" : config.provider + " configured")}`;
-    $("stat-steps").textContent = `0 / ${config.max_steps}`;
+    $("stat-steps").textContent = "0";
     $("mode-note").textContent = config.provider === "mock" ? "Local mode computes real results without API calls. Configure a provider to enable the AI investigator and critic." : `Data profiles and bounded analysis results are sent to ${config.provider}${config.critic_enabled ? " and the critic" : ""}. Use non-sensitive demo data.`;
     $("use-ai").checked = config.provider !== "mock";
     await loadHistory();
@@ -51,7 +51,7 @@ function renderDatasets() {
   $("stat-rows").textContent = datasets.length ? number(datasets.reduce((n,d) => n + d.profile.row_count,0)) : "—";
   $("schema-details").classList.toggle("hidden", !datasets.length);
   $("schema-list").innerHTML = datasets.map(d => `<strong style="font-size:10px">${esc(d.filename)}</strong>${d.profile.columns.map(c => `<div class="column-row"><span>${esc(c.name)}</span><span class="column-role">${esc(c.role.replaceAll("_"," "))}</span></div>`).join("")}`).join("");
-  for (const [id, filter] of [["metric-select",c=>/^(U?BIGINT|U?INTEGER|HUGEINT|SMALLINT|TINYINT|FLOAT|DOUBLE|DECIMAL|REAL)/.test(c.duckdb_type)], ["group-select",c=>c.role !== "identifier"], ["control-select",c=>c.role === "categorical_dimension" && c.unique_count <= 20]]) {
+  for (const [id, filter] of [["metric-select",c=>/^(U?BIGINT|U?INTEGER|HUGEINT|SMALLINT|TINYINT|FLOAT|DOUBLE|DECIMAL|REAL|BOOLEAN)/.test(c.duckdb_type)], ["group-select",c=>c.role !== "identifier"], ["control-select",c=>c.role === "categorical_dimension" && c.unique_count <= 20]]) {
     const select = $(id), previous = select.value;
     select.innerHTML = '<option value="">Auto from question / none</option>' + (datasets[0]?.profile.columns || []).filter(filter).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
     if ([...select.options].some(o=>o.value === previous)) select.value = previous;
@@ -91,7 +91,7 @@ document.querySelectorAll("[data-demo]").forEach(button => button.addEventListen
   uploading = true; setBusy(false); notice("Loading sample data…");
   try {
     const data = await (await request(`/demo/${button.dataset.demo}`, {method:"POST"})).json();
-    datasets = [data]; $("question-input").value = data.question; renderDatasets();
+    if (report) resetWorkspace(); datasets = [data]; $("question-input").value = data.question; renderDatasets();
     notice("Sample loaded. Start the investigation when ready.");
   } catch (error) {notice(error.message,true);}
   finally {uploading = false;setBusy(false);}
@@ -127,7 +127,7 @@ function resetWorkspace() {
   $("hypotheses").innerHTML = '<p class="muted">Waiting for the baseline and one follow-up decision.</p>';
   $("empty-state").classList.remove("hidden"); $("evidence-empty").classList.remove("hidden");
   $("run-bar").classList.add("hidden"); $("evidence-count").textContent = "0"; $("activity-count").textContent = "0";
-  $("stat-claims").textContent = "0"; $("stat-steps").textContent = `0 / ${config.max_steps}`;
+  $("stat-claims").textContent = "0"; $("stat-steps").textContent = "0";
   $("workspace-state").textContent = "Ready to explore"; switchTab("report");
 }
 $("new-run").addEventListener("click", () => {if (!running) {resetWorkspace(); $("question-input").focus();}});
@@ -208,14 +208,19 @@ function handleEvent(event) {
       progress("Continuing investigation",parseInt($("run-percent").textContent,10)||0); break;
     case "TOOL_CALL": addActivity(`${event.cached ? "CACHED " : ""}${event.step_id} · ${event.tool}`,event.reasoning); break;
     case "TOOL_RESULT": evidence.push(event); renderEvidence(); addActivity(`${event.step_id} · ${event.success ? "RESULT" : "TOOL ERROR"}`,event.summary); break;
-    case "TRACE_STEP": $("stat-steps").textContent = `${event.step_id.replace("s","")} / ${config.max_steps}`; break;
+    case "TRACE_STEP": $("stat-steps").textContent = event.step_id.replace("s",""); break;
     case "CRITIC_REVIEW": renderCritic(event.reviews,event.enabled !== false); addActivity("CLAIM REVIEW",event.enabled !== false ? `${event.reviews.length} claims reviewed independently.` : "Critic disabled for this run."); break;
     case "FINISHED":
       report = event.report;
+      if (["unsupported","needs_selection"].includes(report?.answer_status)) {
+        progress(report.answer_status === "needs_selection" ? "Choose an analysis measure" : "Question outside supported scope",100,true);
+        $("workspace-state").textContent = report.answer_status === "needs_selection" ? "Choose measure" : "Unsupported question";
+        renderReport(report,event.metrics); addActivity("SCOPE CHECK",event.reason); setBusy(false); switchTab("report"); loadHistory(); break;
+      }
       const inconclusive = event.status !== "finished" || report?.conclusion === "inconclusive";
       const partial = inconclusive && Boolean(report?.supporting_evidence?.length);
       progress(event.status === "failed" ? (event.reason || "Investigation failed") : partial ? "Investigation stopped — reviewed partial findings below" : inconclusive ? "Investigation inconclusive — see limitations" : "Investigation complete",100,true);
-      $("workspace-state").textContent = partial ? "Partial findings" : inconclusive ? "Inconclusive" : "Complete";
+      $("workspace-state").textContent = report?.answer_status === "limited" ? "Limited comparison" : partial ? "Partial findings" : inconclusive ? "Inconclusive" : "Complete";
       if (report) renderReport(report,event.metrics);
       addActivity("FINISHED",event.reason || event.status); setBusy(false); switchTab("report"); loadHistory(); break;
   }

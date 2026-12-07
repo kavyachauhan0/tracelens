@@ -1,0 +1,1048 @@
+{
+  "version": 2,
+  "workflow": "release-v4",
+  "investigation_id": "604394c68ac94adcb83c1a782dddeae2",
+  "question": "How many subscriptions have churned?",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "604394c68ac94adcb83c1a782dddeae2",
+      "question": "How many subscriptions have churned?",
+      "max_steps": 3,
+      "provider": "mock",
+      "critic_enabled": false,
+      "timestamp": "2026-12-07T08:12:38.997311+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "release_churn_count",
+        "source_filename": "subscription_churn.csv",
+        "row_count": 700,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "subscription_id",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 700,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "300001",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300002",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300003",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300004",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300005",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300006",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300007",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300008",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300009",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300010",
+                "count": 1,
+                "frequency": 0.0014
+              }
+            ]
+          },
+          {
+            "name": "customer_email",
+            "duckdb_type": "VARCHAR",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 700,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "user0@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user1@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user2@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user3@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user4@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user5@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user6@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user7@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user8@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user9@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              }
+            ]
+          },
+          {
+            "name": "signup_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 374,
+            "unique_ratio": 0.5343,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2024-06-01",
+              "max_date": "2025-09-23",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "cancellation_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 77.29,
+            "unique_count": 143,
+            "unique_ratio": 0.2043,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2024-06-30",
+              "max_date": "2026-06-09",
+              "inferred_granularity": "irregular"
+            }
+          },
+          {
+            "name": "plan_type",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0043,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Basic",
+                "count": 348,
+                "frequency": 0.4971
+              },
+              {
+                "value": "Pro",
+                "count": 252,
+                "frequency": 0.36
+              },
+              {
+                "value": "Enterprise",
+                "count": 100,
+                "frequency": 0.1429
+              }
+            ]
+          },
+          {
+            "name": "monthly_revenue",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 613,
+            "unique_ratio": 0.8757,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 8.02,
+              "max": 199.31,
+              "mean": 37.834371428571444,
+              "median": 25.3,
+              "std": 44.17471840678991,
+              "p25": 11.265,
+              "p75": 38.86
+            }
+          },
+          {
+            "name": "user_country",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 10,
+            "unique_ratio": 0.0143,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "USA",
+                "count": 81,
+                "frequency": 0.1157
+              },
+              {
+                "value": "France",
+                "count": 77,
+                "frequency": 0.11
+              },
+              {
+                "value": "India",
+                "count": 76,
+                "frequency": 0.1086
+              },
+              {
+                "value": "Germany",
+                "count": 69,
+                "frequency": 0.0986
+              },
+              {
+                "value": "Mexico",
+                "count": 69,
+                "frequency": 0.0986
+              },
+              {
+                "value": "Japan",
+                "count": 68,
+                "frequency": 0.0971
+              },
+              {
+                "value": "UK",
+                "count": 67,
+                "frequency": 0.0957
+              },
+              {
+                "value": "Canada",
+                "count": 66,
+                "frequency": 0.0943
+              },
+              {
+                "value": "Brazil",
+                "count": 66,
+                "frequency": 0.0943
+              },
+              {
+                "value": "Australia",
+                "count": 61,
+                "frequency": 0.0871
+              }
+            ]
+          },
+          {
+            "name": "is_churned",
+            "duckdb_type": "BOOLEAN",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 2,
+            "unique_ratio": 0.0029,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "false",
+                "count": 541,
+                "frequency": 0.7729
+              },
+              {
+                "value": "true",
+                "count": 159,
+                "frequency": 0.2271
+              }
+            ]
+          },
+          {
+            "name": "support_tickets_count",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 6,
+            "unique_ratio": 0.0086,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "1",
+                "count": 243,
+                "frequency": 0.3471
+              },
+              {
+                "value": "0",
+                "count": 208,
+                "frequency": 0.2971
+              },
+              {
+                "value": "2",
+                "count": 158,
+                "frequency": 0.2257
+              },
+              {
+                "value": "3",
+                "count": 71,
+                "frequency": 0.1014
+              },
+              {
+                "value": "4",
+                "count": 17,
+                "frequency": 0.0243
+              },
+              {
+                "value": "5",
+                "count": 3,
+                "frequency": 0.0043
+              }
+            ]
+          },
+          {
+            "name": "login_frequency_per_week",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 92,
+            "unique_ratio": 0.1314,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 0.0,
+              "max": 9.9,
+              "mean": 3.9707142857142883,
+              "median": 3.9,
+              "std": 1.9852418502745788,
+              "p25": 2.6,
+              "p75": 5.3
+            }
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T08:12:39.028835+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "is_churned",
+        "candidate_dimension_columns": [
+          "plan_type"
+        ]
+      },
+      "timestamp": "2026-12-07T08:12:39.028848+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "release_churn_count",
+        "metric": "is_churned",
+        "group": "plan_type",
+        "action": "overview",
+        "column": null,
+        "columns": [],
+        "statistic": "true_count"
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T08:12:39.029254+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "is_churned",
+        "group": "plan_type",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 700,
+            "valid": 700,
+            "mean": 22.714285714285715,
+            "median": 0.0,
+            "total": 15900.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 700,
+            "true_count": 159
+          },
+          {
+            "overall": false,
+            "segment": "Basic",
+            "rows": 348,
+            "valid": 348,
+            "mean": 21.264367816091955,
+            "median": 0.0,
+            "total": 7400.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 348,
+            "true_count": 74
+          },
+          {
+            "overall": false,
+            "segment": "Pro",
+            "rows": 252,
+            "valid": 252,
+            "mean": 24.206349206349206,
+            "median": 0.0,
+            "total": 6100.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 252,
+            "true_count": 61
+          },
+          {
+            "overall": false,
+            "segment": "Enterprise",
+            "rows": 100,
+            "valid": 100,
+            "mean": 24.0,
+            "median": 0.0,
+            "total": 2400.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 100,
+            "true_count": 24
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "true_count",
+        "binary_outcome": true,
+        "unit": "percent"
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T08:12:39.774831+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_churn_count",
+          "metric": "is_churned",
+          "group": "plan_type",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "true_count"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "is_churned",
+          "group": "plan_type",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 700,
+              "valid": 700,
+              "mean": 22.714285714285715,
+              "median": 0.0,
+              "total": 15900.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 700,
+              "true_count": 159
+            },
+            {
+              "overall": false,
+              "segment": "Basic",
+              "rows": 348,
+              "valid": 348,
+              "mean": 21.264367816091955,
+              "median": 0.0,
+              "total": 7400.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 348,
+              "true_count": 74
+            },
+            {
+              "overall": false,
+              "segment": "Pro",
+              "rows": 252,
+              "valid": 252,
+              "mean": 24.206349206349206,
+              "median": 0.0,
+              "total": 6100.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 252,
+              "true_count": 61
+            },
+            {
+              "overall": false,
+              "segment": "Enterprise",
+              "rows": 100,
+              "valid": 100,
+              "mean": 24.0,
+              "median": 0.0,
+              "total": 2400.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 100,
+              "true_count": 24
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "true_count",
+          "binary_outcome": true,
+          "unit": "percent"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T08:12:39.774888+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "finish",
+        "column": null,
+        "columns": [],
+        "reason": "The baseline directly computes the requested summary statistic."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T08:12:39.774947+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "604394c68ac94adcb83c1a782dddeae2",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "How many subscriptions have churned?",
+        "workflow_version": "release-v4",
+        "answer_status": "answered",
+        "answer_sentences": [
+          {
+            "id": "local-answer",
+            "text": "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records. Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348).",
+            "finding_ids": [
+              "c1",
+              "c2"
+            ],
+            "evidence_ids": [
+              "s1"
+            ]
+          }
+        ],
+        "answer_source": "local",
+        "analysis_scope": {
+          "metric": "is_churned",
+          "group": "plan_type",
+          "control": null,
+          "statistic": "true_count",
+          "needs_metric_selection": false
+        },
+        "ai_status": "local_only",
+        "ai_note": "Computed locally. AI assistance was not requested or no provider was configured.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "is_churned",
+            "group": "plan_type",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 700,
+                "valid": 700,
+                "mean": 22.714285714285715,
+                "median": 0.0,
+                "total": 15900.0,
+                "minimum": 0.0,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 700,
+                "true_count": 159
+              },
+              {
+                "overall": false,
+                "segment": "Basic",
+                "rows": 348,
+                "valid": 348,
+                "mean": 21.264367816091955,
+                "median": 0.0,
+                "total": 7400.0,
+                "minimum": 0.0,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 348,
+                "true_count": 74
+              },
+              {
+                "overall": false,
+                "segment": "Pro",
+                "rows": 252,
+                "valid": 252,
+                "mean": 24.206349206349206,
+                "median": 0.0,
+                "total": 6100.0,
+                "minimum": 0.0,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 252,
+                "true_count": 61
+              },
+              {
+                "overall": false,
+                "segment": "Enterprise",
+                "rows": 100,
+                "valid": 100,
+                "mean": 24.0,
+                "median": 0.0,
+                "total": 2400.0,
+                "minimum": 0.0,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 100,
+                "true_count": 24
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false,
+            "statistic": "true_count",
+            "binary_outcome": true,
+            "unit": "percent"
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records.",
+          "Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348)."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348).",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "plan_type",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+        ],
+        "answer": "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records. Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348).",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "release_churn_count",
+              "metric": "is_churned",
+              "group": "plan_type",
+              "action": "overview",
+              "column": null,
+              "columns": [],
+              "statistic": "true_count"
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T08:12:39.775521+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_churn_count",
+          "metric": "is_churned",
+          "group": "plan_type",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "true_count"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "is_churned",
+          "group": "plan_type",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 700,
+              "valid": 700,
+              "mean": 22.714285714285715,
+              "median": 0.0,
+              "total": 15900.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 700,
+              "true_count": 159
+            },
+            {
+              "overall": false,
+              "segment": "Basic",
+              "rows": 348,
+              "valid": 348,
+              "mean": 21.264367816091955,
+              "median": 0.0,
+              "total": 7400.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 348,
+              "true_count": 74
+            },
+            {
+              "overall": false,
+              "segment": "Pro",
+              "rows": 252,
+              "valid": 252,
+              "mean": 24.206349206349206,
+              "median": 0.0,
+              "total": 6100.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 252,
+              "true_count": 61
+            },
+            {
+              "overall": false,
+              "segment": "Enterprise",
+              "rows": 100,
+              "valid": 100,
+              "mean": 24.0,
+              "median": 0.0,
+              "total": 2400.0,
+              "minimum": 0.0,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 100,
+              "true_count": 24
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "true_count",
+          "binary_outcome": true,
+          "unit": "percent"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T08:12:39.774888+00:00"
+    }
+  ],
+  "report": {
+    "question": "How many subscriptions have churned?",
+    "workflow_version": "release-v4",
+    "answer_status": "answered",
+    "answer_sentences": [
+      {
+        "id": "local-answer",
+        "text": "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records. Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348).",
+        "finding_ids": [
+          "c1",
+          "c2"
+        ],
+        "evidence_ids": [
+          "s1"
+        ]
+      }
+    ],
+    "answer_source": "local",
+    "analysis_scope": {
+      "metric": "is_churned",
+      "group": "plan_type",
+      "control": null,
+      "statistic": "true_count",
+      "needs_metric_selection": false
+    },
+    "ai_status": "local_only",
+    "ai_note": "Computed locally. AI assistance was not requested or no provider was configured.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "is_churned",
+        "group": "plan_type",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 700,
+            "valid": 700,
+            "mean": 22.714285714285715,
+            "median": 0.0,
+            "total": 15900.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 700,
+            "true_count": 159
+          },
+          {
+            "overall": false,
+            "segment": "Basic",
+            "rows": 348,
+            "valid": 348,
+            "mean": 21.264367816091955,
+            "median": 0.0,
+            "total": 7400.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 348,
+            "true_count": 74
+          },
+          {
+            "overall": false,
+            "segment": "Pro",
+            "rows": 252,
+            "valid": 252,
+            "mean": 24.206349206349206,
+            "median": 0.0,
+            "total": 6100.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 252,
+            "true_count": 61
+          },
+          {
+            "overall": false,
+            "segment": "Enterprise",
+            "rows": 100,
+            "valid": 100,
+            "mean": 24.0,
+            "median": 0.0,
+            "total": 2400.0,
+            "minimum": 0.0,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 100,
+            "true_count": 24
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "true_count",
+        "binary_outcome": true,
+        "unit": "percent"
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records.",
+      "Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348)."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348).",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "plan_type",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+    ],
+    "answer": "True-outcome count for is_churned: 159. There are 700 finite values, 0 missing values and 0 non-finite values out of 700 records. Across groups, true count for is_churned ranges from 24 in 'Enterprise' (records=100, finite n=100) to 74 in 'Basic' (records=348, finite n=348).",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "release_churn_count",
+          "metric": "is_churned",
+          "group": "plan_type",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "true_count"
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 0,
+    "by_provider": {},
+    "steps": 1,
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

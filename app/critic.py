@@ -15,9 +15,16 @@ or windows, and aggregation/confounding (including Simpson's paradox). A correla
 establish a cause. Accept accurately scoped descriptive observations; request stratified evidence
 before accepting a driver explanation when confounding is plausible. Reject invented numbers and
 causal conclusions unsupported by a suitable design. Give a short reason and, when evidence is
-missing, a specific follow-up analysis. Claims with a-prefixed ids or local-answer are the proposed
+missing, a specific follow-up analysis. Claims with a-prefixed ids, computed-context or local-answer are the proposed
 natural-language answer: check their meaning and every number against the cited evidence too.
 Reject an answer that presents an untested factor as an explanation. Keep each reason under 12 words.
+Zero composition residuals do not show that the control explains the difference or rules out other
+influences. Check warnings: no shared control levels prevents separation, and sole contributors
+make a matching benchmark circular. Reject 'fully explained' or 'no unexplained difference' claims.
+Check the requested statistic: a total, count, percentage or median is not a mean. Quartile ties may
+make groups larger than one quarter. Do not accept a conclusion based on a rejected supporting finding.
+Do not rank a numeric correlation against categorical mean gaps as a single strongest predictor.
+Describe numeric relationships and observed categorical contrasts separately. Missing outcomes limit coverage.
 Do not assume a planted cause or invent data."""
 
 

@@ -1,6 +1,6 @@
 # Manual setup and deployment - current bounded workflow
 
-The project has been updated locally. Your provider keys and model choices were preserved. Operational limits in your existing `.env` were adjusted to the bounded workflow. No Ollama installation is needed.
+The release audit is complete: 168 tests, 15 offline question cases and nine final live cases passed. The project has been updated locally. Your provider keys and model choices were preserved. Operational limits in your existing `.env` were adjusted to the bounded workflow. No Ollama installation is needed.
 
 ## 1. Restart locally
 
@@ -8,11 +8,11 @@ Stop the old server with Ctrl+C. From Windows PowerShell:
 
 ```powershell
 Set-Location 'C:\data investigation agent'
-.\venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+# Your current working environment needs no additional packages for this update.
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Use the explicit `venv` Python path. Your global Python installation had different dependencies and did not run the asynchronous tests correctly. If this is a fresh checkout, run `python -m venv venv` first; copy `.env.example` only if `.env` does not exist.
+Use the explicit `venv` Python path. Your global Python installation had different dependencies and did not run the asynchronous tests correctly. If this is a fresh checkout, run `python -m venv venv` first; install dependencies with `.\venv\Scripts\python.exe -m pip install -r requirements-dev.txt`, and copy `.env.example` only if `.env` does not exist.
 
 Open http://localhost:8000 and hard-refresh with Ctrl+F5. Leave the backend URL empty in Settings for this single-service setup.
 
@@ -44,9 +44,11 @@ Keep your own model choice if different. `GROQ_FALLBACK_ENABLED=false` disables 
 
 ## 3. Try the demo
 
+The final workflow cache version invalidates earlier reports; old history is retained. All five sample datasets (Ecommerce, Support, Students, Churn, Traffic) are available in the UI.
+
 The latest report starts with Your answer: a natural-language explanation with per-sentence evidence links. Findings follow it; raw tables are under Explore calculations and data tables. Old two-request reports remain in history but will not be reused by the new workflow cache. Run a new investigation after restarting and hard-refreshing.
 
-For Students, the question about higher scores now checks candidate factors such as study hours and attendance, rather than stopping after subject averages. A normal AI run uses three requests (analysis choice, answer draft, independent review), with four attempts maximum including repair.
+For Students, the question about higher scores now checks candidate factors such as study hours and attendance, rather than stopping after subject averages. A normal AI run uses two or three requests: direct non-mean summaries skip planning; harder questions choose a follow-up before drafting and independent review. Four attempts is the maximum including repair. Totals/counts/rates now use the requested statistic. Teacher/subject overlap warnings, outcome-like labels and missing outcomes are explicit. A limited comparison is a valid scoped result, not evidence that a cause has been established.
 
 
 1. Choose Ecommerce, then Start investigation. Expected scope: `total_amount` by `region`.
@@ -62,7 +64,7 @@ The comparison uses all rows in the primary CSV. Dates, filters and arbitrary ca
 
 ```powershell
 .\venv\Scripts\python.exe -m pytest -q
-.\venv\Scripts\python.exe -m eval.reliability
+.\venv\Scripts\python.exe -m eval.release_review
 # One opt-in live check; consumes API quota unless cached:
 .\venv\Scripts\python.exe -m scripts.check_live --allow-network
 ```
@@ -93,7 +95,7 @@ Use your actual username/repository URL and authenticate when prompted. Do not u
 1. Sign in at https://render.com and connect the GitHub repository.
 2. Choose New > Blueprint, select the repository/current branch and root `render.yaml`.
 3. Confirm the service is on the Free plan. The blueprint creates one Docker web service. It needs no paid disk, database or worker.
-4. Deploy. Render builds the image remotely; local Docker can stay off.
+4. Deploy. Render builds the image remotely using requirements-linux.lock; local Docker can stay off. Commit the lock file and current Dockerfile before pushing.
 5. In the service's Environment settings, change `LLM_PROVIDER` from `mock` to `groq`. Enter `GROQ_API_KEY` privately and `GROQ_MODEL` using your model choice. Keep `CRITIC_ENABLED=true`, `CRITIC_PROVIDER`/`CRITIC_MODEL` blank, and `APP_ACCESS_TOKEN` blank. Operational settings are in the blueprint; add `GROQ_REASONING_EFFORT=low` if desired.
 6. Save/redeploy. Open the supplied HTTPS Render URL. Leave the UI's Backend URL empty because API and UI run together.
 7. Test a sample from another device, inspect its status/citations, and test again after turning your laptop off. Visitors need only the URL and browser.

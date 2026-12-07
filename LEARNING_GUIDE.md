@@ -29,3 +29,13 @@ A concise interview explanation:
 > I built a bounded data-investigation agent with separate investigator and critic roles. The investigator chooses one analytical follow-up using actual results. Validated code computes the numbers and generates cited findings. An independent prompt reviews them. Request budgets, caching and an explicitly labelled local fallback make the demo usable under free API quotas.
 
 Be candid about tradeoffs: the workflow covers descriptive group comparisons, correlations and composition checks. It does not answer arbitrary questions, infer causality, or guarantee hosting uptime. A critic can miss mistakes. The tests measure specific arithmetic and failure behavior; one successful live run is not a general reasoning benchmark.
+
+## Release audit lessons
+
+Read `app/question_scope.py`: a request for a total is different from a mean, and unsupported forecasts/date filters are declined before any model call. Boolean outcomes are represented as true-outcome percentages; differences use percentage points. An unmatched outcome asks the user to choose a measure.
+
+For teacher/subject comparisons, check shared control levels. If each compared teacher is the sole contributor to a different subject mean, the pooled benchmark reproduces the gap by construction. A zero arithmetic residual is not a complete explanation. Numeric facts, overlap warnings and independent Python checks therefore matter even when the critic says accept.
+
+Factor screening includes numeric and categorical candidates. Ordered outcome bands are flagged as possible label leakage; that heuristic is not proof that a field was derived from the outcome. Pairwise correlations and categorical mean gaps cannot be ranked as a single adjusted predictor-importance measure.
+
+The [release audit](eval/results/release-audit/results.md) shows actual questions, fixes, reference calculations and live usage. In an interview, explain these boundaries directly. The Docker dependency lock makes the verified Linux build reproducible; your laptop is not part of the hosted request path.

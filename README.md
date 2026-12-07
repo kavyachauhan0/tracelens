@@ -29,10 +29,10 @@ A reviewed result for the same uploaded dataset, question and selections is cach
 
 ## Scope
 
-- Mean, median, totals, ranges and finite sample counts, overall and by group; at most 12 displayed groups.
+- Mean, median, totals, record/positive-outcome counts, missing-value counts/percentages, binary outcome rates, ranges and finite sample counts, overall and by group; at most 12 displayed groups.
 - One bounded follow-up: screen up to five candidate factors, compare another grouping, calculate a correlation, or check a descriptive composition benchmark. Broad factor questions cannot stop at unrelated group averages.
-- Two separate AI roles, normally **three requests total**, with a shared hard maximum of four provider attempts including JSON repair. There are no automatic quota retry loops in this workflow.
-- Rate limits, missing keys, timeouts and invalid model output retain local measurements. Local-only results are explicitly labelled and do not claim AI review.
+- Two separate AI roles, normally **two or three requests total**, with a shared hard maximum of four provider attempts including JSON repair. There are no automatic quota retry loops in this workflow.
+- Rate limits, missing keys, timeouts and invalid model output retain local measurements. Unsupported forecasts/filters make no model calls; ambiguous outcomes ask for a measure. Composition overlap and possible outcome-label leakage receive explicit warnings. Local-only results are explicitly labelled and do not claim AI review.
 - Rejected or pending critic findings are marked separately from accepted findings. Raw measurements remain available for inspection.
 - Full-data aggregates over the primary CSV. Automatic joins, date filtering, forecasting and causal discovery are outside this workflow. Check the displayed scope; column selection is a transparent heuristic, not general language understanding.
 
@@ -45,6 +45,7 @@ FastAPI, DuckDB, SQLite/SQLAlchemy, Pydantic and plain HTML/CSS/JavaScript. No a
 | `app/main.py` | Upload, investigation, streaming, history and export API |
 | `app/bounded_workflow.py` | Baseline, one agent decision, follow-up, critic and report |
 | `app/analytics.py` | Column matching, typed operations, controlled SQL, numeric claim formatting |
+| `app/question_scope.py` | Explicit supported summaries, unsupported requests and statistic selection |
 | `app/answering.py` | Question-focused answer drafting, fact references, numeric checks and local narration |
 | `app/critic.py` | Independent review using claims and cited evidence only |
 | `app/llm_client.py`, `app/llm_providers.py` | Provider adapters, JSON validation, request metrics and repair |
@@ -68,11 +69,11 @@ Open http://localhost:8000. No key is required for local calculations. To enable
 
 ## Verification
 
-See [the current verification record](docs/verification.md) and [the live integration evidence](eval/results/question-answer-students/results.md). The current student-question live check completed in 5.75 seconds with three Groq requests, 3,917 reported tokens, four supporting findings and three answer sentences accepted by the critic. Earlier ecommerce checks used the preceding workflow and are labelled historical. These are individual integration checks, not a general accuracy or uptime guarantee.
+See [the current verification record](docs/verification.md) and [the live integration evidence](eval/results/release-audit/results.md). The release audit passed 168 regression tests, 15 offline question cases and nine final live Groq cases across all five datasets. See the numerical checks, actual answers, issues repaired and limits in the [release audit](eval/results/release-audit/results.md). Earlier workflow results are archived separately. These are individual integration checks, not a general accuracy or uptime guarantee.
 
 ```powershell
 .\venv\Scripts\python.exe -m pytest -q
-.\venv\Scripts\python.exe -m eval.reliability
+.\venv\Scripts\python.exe -m eval.release_review
 # Optional: one live run consuming your configured API quota
 .\venv\Scripts\python.exe -m scripts.check_live --allow-network
 ```
@@ -81,6 +82,6 @@ The reliability evaluation checks actual arithmetic against independent Python c
 
 ## Deployment boundaries
 
-The simplest deployment is one free Render Docker web service serving both API and UI. Render builds Docker in the cloud: your laptop and local Docker can be off. Vercel can optionally host the static UI; it still needs the backend. No hosting resources have been published by the local verification.
+The simplest deployment is one free Render Docker web service serving both API and UI. The Docker image uses the tested Linux dependency lock. Render builds Docker in the cloud: your laptop and local Docker can be off. Vercel can optionally host the static UI; it still needs the backend. No hosting resources have been published by the local verification.
 
 Free APIs retain quotas. Free hosting can sleep, restart and lose ephemeral history/cache/uploads. A local fallback preserves analysis when the model is unavailable; it cannot preserve a server that is down. Public history is shared: use sample or synthetic data. Model-assisted runs send column metadata and bounded aggregated results to your configured provider. Ollama has not been added.

@@ -194,6 +194,7 @@ async def test_local_mode_completes_across_five_schemas(context, name):
     context.settings.llm_provider = "mock"
     context.store.load_csv("odd", Path("sample_data")/f"{name}.csv")
     context._profile_cache.clear()
-    final = (await run(context, selections={}))[-1]
+    metrics={"ecommerce_orders":"total_amount","support_tickets":"resolution_time_hours","student_grades":"score","subscription_churn":"is_churned","website_traffic":"Page Views"}
+    final = (await run(context, selections={"metric":metrics[name]}))[-1]
     assert final["status"] == "finished" and final["report"]["supporting_evidence"]
     assert final["metrics"]["tool_errors"] == 0

@@ -1,0 +1,1774 @@
+{
+  "version": 2,
+  "workflow": "release-v4",
+  "investigation_id": "b9e105c8094344d5afb0f3624680d3a9",
+  "question": "What is associated with higher student scores? Compare study hours and attendance, without claiming causation.",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "b9e105c8094344d5afb0f3624680d3a9",
+      "question": "What is associated with higher student scores? Compare study hours and attendance, without claiming causation.",
+      "max_steps": 3,
+      "provider": "mock",
+      "critic_enabled": false,
+      "timestamp": "2026-12-07T08:12:29.316414+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "release_student_factors",
+        "source_filename": "student_grades.csv",
+        "row_count": 450,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "student_id",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 90,
+            "unique_ratio": 0.2,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "1",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "2",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "3",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "4",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "5",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "6",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "7",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "8",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "9",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "10",
+                "count": 5,
+                "frequency": 0.0111
+              }
+            ]
+          },
+          {
+            "name": "exam_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 21,
+            "unique_ratio": 0.0467,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2025-05-01",
+              "max_date": "2025-05-21",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "subject",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0111,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Math",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Science",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "English",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "History",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Art",
+                "count": 90,
+                "frequency": 0.2
+              }
+            ]
+          },
+          {
+            "name": "score",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 237,
+            "unique_ratio": 0.5267,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 40.8,
+              "max": 100.0,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "std": 8.167598039105199,
+              "p25": 64.1,
+              "p75": 74.0
+            }
+          },
+          {
+            "name": "grade_letter",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0111,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "D",
+                "count": 194,
+                "frequency": 0.4311
+              },
+              {
+                "value": "C",
+                "count": 164,
+                "frequency": 0.3644
+              },
+              {
+                "value": "F",
+                "count": 50,
+                "frequency": 0.1111
+              },
+              {
+                "value": "B",
+                "count": 37,
+                "frequency": 0.0822
+              },
+              {
+                "value": "A",
+                "count": 5,
+                "frequency": 0.0111
+              }
+            ]
+          },
+          {
+            "name": "study_hours_per_week",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 54,
+            "unique_ratio": 0.12,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 0.5,
+              "max": 11.5,
+              "mean": 5.932222222222222,
+              "median": 5.85,
+              "std": 2.702008626426635,
+              "p25": 3.5,
+              "p75": 8.3
+            }
+          },
+          {
+            "name": "attendance_percentage",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 70,
+            "unique_ratio": 0.1556,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 73.1,
+              "max": 98.4,
+              "mean": 86.76444444444469,
+              "median": 87.25,
+              "std": 6.217918749891068,
+              "p25": 83.0,
+              "p75": 91.2
+            }
+          },
+          {
+            "name": "teacher",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 7,
+            "unique_ratio": 0.0156,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Mr. Grant",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Ms. Foster",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Mr. Evans",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Mr. Alan",
+                "count": 49,
+                "frequency": 0.1089
+              },
+              {
+                "value": "Ms. Diaz",
+                "count": 49,
+                "frequency": 0.1089
+              },
+              {
+                "value": "Ms. Brooks",
+                "count": 41,
+                "frequency": 0.0911
+              },
+              {
+                "value": "Dr. Chen",
+                "count": 41,
+                "frequency": 0.0911
+              }
+            ]
+          },
+          {
+            "name": "class_section",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0067,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "C",
+                "count": 175,
+                "frequency": 0.3889
+              },
+              {
+                "value": "A",
+                "count": 160,
+                "frequency": 0.3556
+              },
+              {
+                "value": "B",
+                "count": 115,
+                "frequency": 0.2556
+              }
+            ]
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T08:12:29.340104+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "score",
+        "candidate_dimension_columns": [
+          "subject"
+        ]
+      },
+      "timestamp": "2026-12-07T08:12:29.340119+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "release_student_factors",
+        "metric": "score",
+        "group": "subject",
+        "action": "overview",
+        "column": null,
+        "columns": [],
+        "statistic": "mean"
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T08:12:29.340576+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "score",
+        "group": "subject",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 450,
+            "valid": 450,
+            "mean": 69.42422222222218,
+            "median": 69.25,
+            "total": 31240.899999999983,
+            "minimum": 40.8,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 450
+          },
+          {
+            "overall": false,
+            "segment": "Art",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.0555555555556,
+            "median": 68.44999999999999,
+            "total": 6215.000000000004,
+            "minimum": 50.6,
+            "maximum": 87.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "English",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.43333333333334,
+            "median": 70.75,
+            "total": 6339.0,
+            "minimum": 40.8,
+            "maximum": 88.9,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "History",
+            "rows": 90,
+            "valid": 90,
+            "mean": 67.75444444444445,
+            "median": 67.7,
+            "total": 6097.900000000001,
+            "minimum": 49.9,
+            "maximum": 83.7,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "Math",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.63666666666667,
+            "median": 69.6,
+            "total": 6267.3,
+            "minimum": 51.2,
+            "maximum": 90.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "Science",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.24111111111114,
+            "median": 69.45,
+            "total": 6321.700000000003,
+            "minimum": 48.7,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "mean",
+        "binary_outcome": false,
+        "unit": "unspecified"
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T08:12:30.063113+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_student_factors",
+          "metric": "score",
+          "group": "subject",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "score",
+          "group": "subject",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 450,
+              "valid": 450,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "total": 31240.899999999983,
+              "minimum": 40.8,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 450
+            },
+            {
+              "overall": false,
+              "segment": "Art",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.0555555555556,
+              "median": 68.44999999999999,
+              "total": 6215.000000000004,
+              "minimum": 50.6,
+              "maximum": 87.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "English",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.43333333333334,
+              "median": 70.75,
+              "total": 6339.0,
+              "minimum": 40.8,
+              "maximum": 88.9,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "History",
+              "rows": 90,
+              "valid": 90,
+              "mean": 67.75444444444445,
+              "median": 67.7,
+              "total": 6097.900000000001,
+              "minimum": 49.9,
+              "maximum": 83.7,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "Math",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.63666666666667,
+              "median": 69.6,
+              "total": 6267.3,
+              "minimum": 51.2,
+              "maximum": 90.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "Science",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.24111111111114,
+              "median": 69.45,
+              "total": 6321.700000000003,
+              "minimum": 48.7,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "mean",
+          "binary_outcome": false,
+          "unit": "unspecified"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T08:12:30.063142+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "associations",
+        "column": null,
+        "columns": [
+          "study_hours_per_week",
+          "attendance_percentage",
+          "subject",
+          "grade_letter"
+        ],
+        "reason": "Compare candidate factors against the outcome; group averages alone do not answer this question."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T08:12:30.063244+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s2",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "release_student_factors",
+        "metric": "score",
+        "group": "subject",
+        "action": "associations",
+        "column": null,
+        "columns": [
+          "study_hours_per_week",
+          "attendance_percentage",
+          "subject",
+          "grade_letter"
+        ],
+        "statistic": "mean"
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 2,
+      "timestamp": "2026-12-07T08:12:30.063368+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s2",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Screened candidate factors using correlations and outcome comparisons.",
+      "data": {
+        "operation": "associations",
+        "metric": "score",
+        "rows": [
+          {
+            "factor": "study_hours_per_week",
+            "factor_type": "numeric",
+            "pairs": 450,
+            "correlation": 0.32950398867316294,
+            "lower_mean": 66.47391304347829,
+            "upper_mean": 72.836,
+            "lower_n": 115,
+            "upper_n": 125,
+            "lower_cutoff": 3.5,
+            "upper_cutoff": 8.3,
+            "gap": 6.362086956521708,
+            "lower_group": null,
+            "upper_group": null,
+            "possible_outcome_label": false
+          },
+          {
+            "factor": "attendance_percentage",
+            "factor_type": "numeric",
+            "pairs": 450,
+            "correlation": 0.05882731568254386,
+            "lower_mean": 68.77304347826089,
+            "upper_mean": 69.37826086956521,
+            "lower_n": 115,
+            "upper_n": 115,
+            "lower_cutoff": 83.0,
+            "upper_cutoff": 91.2,
+            "gap": 0.605217391304322,
+            "lower_group": null,
+            "upper_group": null,
+            "possible_outcome_label": false
+          },
+          {
+            "factor": "subject",
+            "factor_type": "categorical",
+            "pairs": 450,
+            "correlation": null,
+            "lower_mean": 67.75444444444445,
+            "upper_mean": 70.43333333333334,
+            "lower_n": 90,
+            "upper_n": 90,
+            "lower_cutoff": null,
+            "upper_cutoff": null,
+            "gap": 2.678888888888892,
+            "lower_group": "History",
+            "upper_group": "English",
+            "possible_outcome_label": false
+          },
+          {
+            "factor": "grade_letter",
+            "factor_type": "categorical",
+            "pairs": 450,
+            "correlation": null,
+            "lower_mean": 55.84799999999999,
+            "upper_mean": 95.38,
+            "lower_n": 50,
+            "upper_n": 5,
+            "lower_cutoff": null,
+            "upper_cutoff": null,
+            "gap": 39.532000000000004,
+            "lower_group": "F",
+            "upper_group": "A",
+            "possible_outcome_label": true
+          }
+        ],
+        "binary_outcome": false,
+        "unit": "unspecified",
+        "tested_columns": [
+          "study_hours_per_week",
+          "attendance_percentage",
+          "subject",
+          "grade_letter"
+        ],
+        "warnings": [
+          "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+        ],
+        "method": "Unadjusted pairwise associations; numeric comparisons use bottom/top factor quartile cutoffs, including ties. Categorical groups need at least five rows. Perfectly separated outcome-like categories are flagged, not assumed external drivers. Counts are records, not independent entities."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T08:12:30.785183+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_student_factors",
+          "metric": "score",
+          "group": "subject",
+          "action": "associations",
+          "column": null,
+          "columns": [
+            "study_hours_per_week",
+            "attendance_percentage",
+            "subject",
+            "grade_letter"
+          ],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Screened candidate factors using correlations and outcome comparisons.",
+        "data": {
+          "operation": "associations",
+          "metric": "score",
+          "rows": [
+            {
+              "factor": "study_hours_per_week",
+              "factor_type": "numeric",
+              "pairs": 450,
+              "correlation": 0.32950398867316294,
+              "lower_mean": 66.47391304347829,
+              "upper_mean": 72.836,
+              "lower_n": 115,
+              "upper_n": 125,
+              "lower_cutoff": 3.5,
+              "upper_cutoff": 8.3,
+              "gap": 6.362086956521708,
+              "lower_group": null,
+              "upper_group": null,
+              "possible_outcome_label": false
+            },
+            {
+              "factor": "attendance_percentage",
+              "factor_type": "numeric",
+              "pairs": 450,
+              "correlation": 0.05882731568254386,
+              "lower_mean": 68.77304347826089,
+              "upper_mean": 69.37826086956521,
+              "lower_n": 115,
+              "upper_n": 115,
+              "lower_cutoff": 83.0,
+              "upper_cutoff": 91.2,
+              "gap": 0.605217391304322,
+              "lower_group": null,
+              "upper_group": null,
+              "possible_outcome_label": false
+            },
+            {
+              "factor": "subject",
+              "factor_type": "categorical",
+              "pairs": 450,
+              "correlation": null,
+              "lower_mean": 67.75444444444445,
+              "upper_mean": 70.43333333333334,
+              "lower_n": 90,
+              "upper_n": 90,
+              "lower_cutoff": null,
+              "upper_cutoff": null,
+              "gap": 2.678888888888892,
+              "lower_group": "History",
+              "upper_group": "English",
+              "possible_outcome_label": false
+            },
+            {
+              "factor": "grade_letter",
+              "factor_type": "categorical",
+              "pairs": 450,
+              "correlation": null,
+              "lower_mean": 55.84799999999999,
+              "upper_mean": 95.38,
+              "lower_n": 50,
+              "upper_n": 5,
+              "lower_cutoff": null,
+              "upper_cutoff": null,
+              "gap": 39.532000000000004,
+              "lower_group": "F",
+              "upper_group": "A",
+              "possible_outcome_label": true
+            }
+          ],
+          "binary_outcome": false,
+          "unit": "unspecified",
+          "tested_columns": [
+            "study_hours_per_week",
+            "attendance_percentage",
+            "subject",
+            "grade_letter"
+          ],
+          "warnings": [
+            "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+          ],
+          "method": "Unadjusted pairwise associations; numeric comparisons use bottom/top factor quartile cutoffs, including ties. Categorical groups need at least five rows. Perfectly separated outcome-like categories are flagged, not assumed external drivers. Counts are records, not independent entities."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T08:12:30.785203+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "b9e105c8094344d5afb0f3624680d3a9",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "What is associated with higher student scores? Compare study hours and attendance, without claiming causation.",
+        "workflow_version": "release-v4",
+        "answer_status": "limited",
+        "answer_sentences": [
+          {
+            "id": "local-answer",
+            "text": "The clearest measured relationship links higher score to higher study hours per week. Records in the highest quarter of study hours per week averaged 72.836 score, compared with 66.474 in the lowest quarter. Attendance percentage showed a much weaker positive relationship (correlation 0.059). These are associations in the recorded data, not proof that changing a factor changes the outcome.",
+            "finding_ids": [
+              "c3",
+              "c4",
+              "c5",
+              "c6"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          }
+        ],
+        "answer_source": "local",
+        "analysis_scope": {
+          "metric": "score",
+          "group": "subject",
+          "control": null,
+          "statistic": "mean",
+          "needs_metric_selection": false
+        },
+        "ai_status": "local_only",
+        "ai_note": "Computed locally. AI assistance was not requested or no provider was configured.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "score",
+            "group": "subject",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 450,
+                "valid": 450,
+                "mean": 69.42422222222218,
+                "median": 69.25,
+                "total": 31240.899999999983,
+                "minimum": 40.8,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 450
+              },
+              {
+                "overall": false,
+                "segment": "Art",
+                "rows": 90,
+                "valid": 90,
+                "mean": 69.0555555555556,
+                "median": 68.44999999999999,
+                "total": 6215.000000000004,
+                "minimum": 50.6,
+                "maximum": 87.6,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90
+              },
+              {
+                "overall": false,
+                "segment": "English",
+                "rows": 90,
+                "valid": 90,
+                "mean": 70.43333333333334,
+                "median": 70.75,
+                "total": 6339.0,
+                "minimum": 40.8,
+                "maximum": 88.9,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90
+              },
+              {
+                "overall": false,
+                "segment": "History",
+                "rows": 90,
+                "valid": 90,
+                "mean": 67.75444444444445,
+                "median": 67.7,
+                "total": 6097.900000000001,
+                "minimum": 49.9,
+                "maximum": 83.7,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90
+              },
+              {
+                "overall": false,
+                "segment": "Math",
+                "rows": 90,
+                "valid": 90,
+                "mean": 69.63666666666667,
+                "median": 69.6,
+                "total": 6267.3,
+                "minimum": 51.2,
+                "maximum": 90.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90
+              },
+              {
+                "overall": false,
+                "segment": "Science",
+                "rows": 90,
+                "valid": 90,
+                "mean": 70.24111111111114,
+                "median": 69.45,
+                "total": 6321.700000000003,
+                "minimum": 48.7,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false,
+            "statistic": "mean",
+            "binary_outcome": false,
+            "unit": "unspecified"
+          },
+          {
+            "step_id": "s2",
+            "operation": "associations",
+            "metric": "score",
+            "rows": [
+              {
+                "factor": "study_hours_per_week",
+                "factor_type": "numeric",
+                "pairs": 450,
+                "correlation": 0.32950398867316294,
+                "lower_mean": 66.47391304347829,
+                "upper_mean": 72.836,
+                "lower_n": 115,
+                "upper_n": 125,
+                "lower_cutoff": 3.5,
+                "upper_cutoff": 8.3,
+                "gap": 6.362086956521708,
+                "lower_group": null,
+                "upper_group": null,
+                "possible_outcome_label": false
+              },
+              {
+                "factor": "attendance_percentage",
+                "factor_type": "numeric",
+                "pairs": 450,
+                "correlation": 0.05882731568254386,
+                "lower_mean": 68.77304347826089,
+                "upper_mean": 69.37826086956521,
+                "lower_n": 115,
+                "upper_n": 115,
+                "lower_cutoff": 83.0,
+                "upper_cutoff": 91.2,
+                "gap": 0.605217391304322,
+                "lower_group": null,
+                "upper_group": null,
+                "possible_outcome_label": false
+              },
+              {
+                "factor": "subject",
+                "factor_type": "categorical",
+                "pairs": 450,
+                "correlation": null,
+                "lower_mean": 67.75444444444445,
+                "upper_mean": 70.43333333333334,
+                "lower_n": 90,
+                "upper_n": 90,
+                "lower_cutoff": null,
+                "upper_cutoff": null,
+                "gap": 2.678888888888892,
+                "lower_group": "History",
+                "upper_group": "English",
+                "possible_outcome_label": false
+              },
+              {
+                "factor": "grade_letter",
+                "factor_type": "categorical",
+                "pairs": 450,
+                "correlation": null,
+                "lower_mean": 55.84799999999999,
+                "upper_mean": 95.38,
+                "lower_n": 50,
+                "upper_n": 5,
+                "lower_cutoff": null,
+                "upper_cutoff": null,
+                "gap": 39.532000000000004,
+                "lower_group": "F",
+                "upper_group": "A",
+                "possible_outcome_label": true
+              }
+            ],
+            "binary_outcome": false,
+            "unit": "unspecified",
+            "tested_columns": [
+              "study_hours_per_week",
+              "attendance_percentage",
+              "subject",
+              "grade_letter"
+            ],
+            "warnings": [
+              "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+            ],
+            "method": "Unadjusted pairwise associations; numeric comparisons use bottom/top factor quartile cutoffs, including ties. Categorical groups need at least five rows. Perfectly separated outcome-like categories are flagged, not assumed external drivers. Counts are records, not independent entities."
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+          "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90).",
+          "For study_hours_per_week, Pearson correlation with score is 0.33 across 450 records. The highest quarter (at least 8.3, n=125) averages 72.836 score, versus 66.474 in the lowest quarter (at most 3.5, n=115); the upper-minus-lower difference is 6.362. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+          "For attendance_percentage, Pearson correlation with score is 0.059 across 450 records. The highest quarter (at least 91.2, n=115) averages 69.378 score, versus 68.773 in the lowest quarter (at most 83, n=115); the upper-minus-lower difference is 0.605. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+          "By subject, average score is 70.433 for 'English' (n=90) and 67.754 for 'History' (n=90), a difference of 2.679. These unadjusted groups each have at least five records; this does not establish causation.",
+          "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90).",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "subject",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c3",
+            "claim": "For study_hours_per_week, Pearson correlation with score is 0.33 across 450 records. The highest quarter (at least 8.3, n=125) averages 72.836 score, versus 66.474 in the lowest quarter (at most 3.5, n=115); the upper-minus-lower difference is 6.362. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "study_hours_per_week",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c4",
+            "claim": "For attendance_percentage, Pearson correlation with score is 0.059 across 450 records. The highest quarter (at least 91.2, n=115) averages 69.378 score, versus 68.773 in the lowest quarter (at most 83, n=115); the upper-minus-lower difference is 0.605. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "attendance_percentage",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c5",
+            "claim": "By subject, average score is 70.433 for 'English' (n=90) and 67.754 for 'History' (n=90), a difference of 2.679. These unadjusted groups each have at least five records; this does not establish causation.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "subject",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c6",
+            "claim": "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed.",
+          "Factor comparisons are unadjusted and may share confounders. Counts refer to records; repeated people or entities are not independent samples. Derived outcome labels may not be meaningful explanations.",
+          "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+        ],
+        "answer": "The clearest measured relationship links higher score to higher study hours per week. Records in the highest quarter of study hours per week averaged 72.836 score, compared with 66.474 in the lowest quarter. Attendance percentage showed a much weaker positive relationship (correlation 0.059). These are associations in the recorded data, not proof that changing a factor changes the outcome.",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "release_student_factors",
+              "metric": "score",
+              "group": "subject",
+              "action": "overview",
+              "column": null,
+              "columns": [],
+              "statistic": "mean"
+            },
+            "success": true
+          },
+          {
+            "step_id": "s2",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "release_student_factors",
+              "metric": "score",
+              "group": "subject",
+              "action": "associations",
+              "column": null,
+              "columns": [
+                "study_hours_per_week",
+                "attendance_percentage",
+                "subject",
+                "grade_letter"
+              ],
+              "statistic": "mean"
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T08:12:30.785399+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_student_factors",
+          "metric": "score",
+          "group": "subject",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "score",
+          "group": "subject",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 450,
+              "valid": 450,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "total": 31240.899999999983,
+              "minimum": 40.8,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 450
+            },
+            {
+              "overall": false,
+              "segment": "Art",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.0555555555556,
+              "median": 68.44999999999999,
+              "total": 6215.000000000004,
+              "minimum": 50.6,
+              "maximum": 87.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "English",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.43333333333334,
+              "median": 70.75,
+              "total": 6339.0,
+              "minimum": 40.8,
+              "maximum": 88.9,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "History",
+              "rows": 90,
+              "valid": 90,
+              "mean": 67.75444444444445,
+              "median": 67.7,
+              "total": 6097.900000000001,
+              "minimum": 49.9,
+              "maximum": 83.7,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "Math",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.63666666666667,
+              "median": 69.6,
+              "total": 6267.3,
+              "minimum": 51.2,
+              "maximum": 90.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            },
+            {
+              "overall": false,
+              "segment": "Science",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.24111111111114,
+              "median": 69.45,
+              "total": 6321.700000000003,
+              "minimum": 48.7,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "mean",
+          "binary_outcome": false,
+          "unit": "unspecified"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T08:12:30.063142+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_student_factors",
+          "metric": "score",
+          "group": "subject",
+          "action": "associations",
+          "column": null,
+          "columns": [
+            "study_hours_per_week",
+            "attendance_percentage",
+            "subject",
+            "grade_letter"
+          ],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Screened candidate factors using correlations and outcome comparisons.",
+        "data": {
+          "operation": "associations",
+          "metric": "score",
+          "rows": [
+            {
+              "factor": "study_hours_per_week",
+              "factor_type": "numeric",
+              "pairs": 450,
+              "correlation": 0.32950398867316294,
+              "lower_mean": 66.47391304347829,
+              "upper_mean": 72.836,
+              "lower_n": 115,
+              "upper_n": 125,
+              "lower_cutoff": 3.5,
+              "upper_cutoff": 8.3,
+              "gap": 6.362086956521708,
+              "lower_group": null,
+              "upper_group": null,
+              "possible_outcome_label": false
+            },
+            {
+              "factor": "attendance_percentage",
+              "factor_type": "numeric",
+              "pairs": 450,
+              "correlation": 0.05882731568254386,
+              "lower_mean": 68.77304347826089,
+              "upper_mean": 69.37826086956521,
+              "lower_n": 115,
+              "upper_n": 115,
+              "lower_cutoff": 83.0,
+              "upper_cutoff": 91.2,
+              "gap": 0.605217391304322,
+              "lower_group": null,
+              "upper_group": null,
+              "possible_outcome_label": false
+            },
+            {
+              "factor": "subject",
+              "factor_type": "categorical",
+              "pairs": 450,
+              "correlation": null,
+              "lower_mean": 67.75444444444445,
+              "upper_mean": 70.43333333333334,
+              "lower_n": 90,
+              "upper_n": 90,
+              "lower_cutoff": null,
+              "upper_cutoff": null,
+              "gap": 2.678888888888892,
+              "lower_group": "History",
+              "upper_group": "English",
+              "possible_outcome_label": false
+            },
+            {
+              "factor": "grade_letter",
+              "factor_type": "categorical",
+              "pairs": 450,
+              "correlation": null,
+              "lower_mean": 55.84799999999999,
+              "upper_mean": 95.38,
+              "lower_n": 50,
+              "upper_n": 5,
+              "lower_cutoff": null,
+              "upper_cutoff": null,
+              "gap": 39.532000000000004,
+              "lower_group": "F",
+              "upper_group": "A",
+              "possible_outcome_label": true
+            }
+          ],
+          "binary_outcome": false,
+          "unit": "unspecified",
+          "tested_columns": [
+            "study_hours_per_week",
+            "attendance_percentage",
+            "subject",
+            "grade_letter"
+          ],
+          "warnings": [
+            "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+          ],
+          "method": "Unadjusted pairwise associations; numeric comparisons use bottom/top factor quartile cutoffs, including ties. Categorical groups need at least five rows. Perfectly separated outcome-like categories are flagged, not assumed external drivers. Counts are records, not independent entities."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T08:12:30.785203+00:00"
+    }
+  ],
+  "report": {
+    "question": "What is associated with higher student scores? Compare study hours and attendance, without claiming causation.",
+    "workflow_version": "release-v4",
+    "answer_status": "limited",
+    "answer_sentences": [
+      {
+        "id": "local-answer",
+        "text": "The clearest measured relationship links higher score to higher study hours per week. Records in the highest quarter of study hours per week averaged 72.836 score, compared with 66.474 in the lowest quarter. Attendance percentage showed a much weaker positive relationship (correlation 0.059). These are associations in the recorded data, not proof that changing a factor changes the outcome.",
+        "finding_ids": [
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      }
+    ],
+    "answer_source": "local",
+    "analysis_scope": {
+      "metric": "score",
+      "group": "subject",
+      "control": null,
+      "statistic": "mean",
+      "needs_metric_selection": false
+    },
+    "ai_status": "local_only",
+    "ai_note": "Computed locally. AI assistance was not requested or no provider was configured.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "score",
+        "group": "subject",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 450,
+            "valid": 450,
+            "mean": 69.42422222222218,
+            "median": 69.25,
+            "total": 31240.899999999983,
+            "minimum": 40.8,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 450
+          },
+          {
+            "overall": false,
+            "segment": "Art",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.0555555555556,
+            "median": 68.44999999999999,
+            "total": 6215.000000000004,
+            "minimum": 50.6,
+            "maximum": 87.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "English",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.43333333333334,
+            "median": 70.75,
+            "total": 6339.0,
+            "minimum": 40.8,
+            "maximum": 88.9,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "History",
+            "rows": 90,
+            "valid": 90,
+            "mean": 67.75444444444445,
+            "median": 67.7,
+            "total": 6097.900000000001,
+            "minimum": 49.9,
+            "maximum": 83.7,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "Math",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.63666666666667,
+            "median": 69.6,
+            "total": 6267.3,
+            "minimum": 51.2,
+            "maximum": 90.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          },
+          {
+            "overall": false,
+            "segment": "Science",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.24111111111114,
+            "median": 69.45,
+            "total": 6321.700000000003,
+            "minimum": 48.7,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "mean",
+        "binary_outcome": false,
+        "unit": "unspecified"
+      },
+      {
+        "step_id": "s2",
+        "operation": "associations",
+        "metric": "score",
+        "rows": [
+          {
+            "factor": "study_hours_per_week",
+            "factor_type": "numeric",
+            "pairs": 450,
+            "correlation": 0.32950398867316294,
+            "lower_mean": 66.47391304347829,
+            "upper_mean": 72.836,
+            "lower_n": 115,
+            "upper_n": 125,
+            "lower_cutoff": 3.5,
+            "upper_cutoff": 8.3,
+            "gap": 6.362086956521708,
+            "lower_group": null,
+            "upper_group": null,
+            "possible_outcome_label": false
+          },
+          {
+            "factor": "attendance_percentage",
+            "factor_type": "numeric",
+            "pairs": 450,
+            "correlation": 0.05882731568254386,
+            "lower_mean": 68.77304347826089,
+            "upper_mean": 69.37826086956521,
+            "lower_n": 115,
+            "upper_n": 115,
+            "lower_cutoff": 83.0,
+            "upper_cutoff": 91.2,
+            "gap": 0.605217391304322,
+            "lower_group": null,
+            "upper_group": null,
+            "possible_outcome_label": false
+          },
+          {
+            "factor": "subject",
+            "factor_type": "categorical",
+            "pairs": 450,
+            "correlation": null,
+            "lower_mean": 67.75444444444445,
+            "upper_mean": 70.43333333333334,
+            "lower_n": 90,
+            "upper_n": 90,
+            "lower_cutoff": null,
+            "upper_cutoff": null,
+            "gap": 2.678888888888892,
+            "lower_group": "History",
+            "upper_group": "English",
+            "possible_outcome_label": false
+          },
+          {
+            "factor": "grade_letter",
+            "factor_type": "categorical",
+            "pairs": 450,
+            "correlation": null,
+            "lower_mean": 55.84799999999999,
+            "upper_mean": 95.38,
+            "lower_n": 50,
+            "upper_n": 5,
+            "lower_cutoff": null,
+            "upper_cutoff": null,
+            "gap": 39.532000000000004,
+            "lower_group": "F",
+            "upper_group": "A",
+            "possible_outcome_label": true
+          }
+        ],
+        "binary_outcome": false,
+        "unit": "unspecified",
+        "tested_columns": [
+          "study_hours_per_week",
+          "attendance_percentage",
+          "subject",
+          "grade_letter"
+        ],
+        "warnings": [
+          "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+        ],
+        "method": "Unadjusted pairwise associations; numeric comparisons use bottom/top factor quartile cutoffs, including ties. Categorical groups need at least five rows. Perfectly separated outcome-like categories are flagged, not assumed external drivers. Counts are records, not independent entities."
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+      "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90).",
+      "For study_hours_per_week, Pearson correlation with score is 0.33 across 450 records. The highest quarter (at least 8.3, n=125) averages 72.836 score, versus 66.474 in the lowest quarter (at most 3.5, n=115); the upper-minus-lower difference is 6.362. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+      "For attendance_percentage, Pearson correlation with score is 0.059 across 450 records. The highest quarter (at least 91.2, n=115) averages 69.378 score, versus 68.773 in the lowest quarter (at most 83, n=115); the upper-minus-lower difference is 0.605. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+      "By subject, average score is 70.433 for 'English' (n=90) and 67.754 for 'History' (n=90), a difference of 2.679. These unadjusted groups each have at least five records; this does not establish causation.",
+      "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90).",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "subject",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c3",
+        "claim": "For study_hours_per_week, Pearson correlation with score is 0.33 across 450 records. The highest quarter (at least 8.3, n=125) averages 72.836 score, versus 66.474 in the lowest quarter (at most 3.5, n=115); the upper-minus-lower difference is 6.362. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "study_hours_per_week",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c4",
+        "claim": "For attendance_percentage, Pearson correlation with score is 0.059 across 450 records. The highest quarter (at least 91.2, n=115) averages 69.378 score, versus 68.773 in the lowest quarter (at most 83, n=115); the upper-minus-lower difference is 0.605. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "attendance_percentage",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c5",
+        "claim": "By subject, average score is 70.433 for 'English' (n=90) and 67.754 for 'History' (n=90), a difference of 2.679. These unadjusted groups each have at least five records; this does not establish causation.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "subject",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c6",
+        "claim": "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed.",
+      "Factor comparisons are unadjusted and may share confounders. Counts refer to records; repeated people or entities are not independent samples. Derived outcome labels may not be meaningful explanations.",
+      "grade_letter partitions the observed outcome into ordered bands (allowing tied boundaries) and may encode its definition. This heuristic flags possible outcome leakage, not proof of derivation; it is withheld from external-driver rankings."
+    ],
+    "answer": "The clearest measured relationship links higher score to higher study hours per week. Records in the highest quarter of study hours per week averaged 72.836 score, compared with 66.474 in the lowest quarter. Attendance percentage showed a much weaker positive relationship (correlation 0.059). These are associations in the recorded data, not proof that changing a factor changes the outcome.",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "release_student_factors",
+          "metric": "score",
+          "group": "subject",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        },
+        "success": true
+      },
+      {
+        "step_id": "s2",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "release_student_factors",
+          "metric": "score",
+          "group": "subject",
+          "action": "associations",
+          "column": null,
+          "columns": [
+            "study_hours_per_week",
+            "attendance_percentage",
+            "subject",
+            "grade_letter"
+          ],
+          "statistic": "mean"
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 0,
+    "by_provider": {},
+    "steps": 2,
+    "tool_calls": 2,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

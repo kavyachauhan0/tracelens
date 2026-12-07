@@ -1,0 +1,422 @@
+{
+  "version": 2,
+  "workflow": "release-v4",
+  "investigation_id": "ccfe29761d234075a81b9f5a9d18e88a",
+  "question": "What were total Page Views in July?",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "ccfe29761d234075a81b9f5a9d18e88a",
+      "question": "What were total Page Views in July?",
+      "max_steps": 3,
+      "provider": "mock",
+      "critic_enabled": false,
+      "timestamp": "2026-12-07T07:59:49.910496+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "release_date_filter_limit",
+        "source_filename": "website_traffic.csv",
+        "row_count": 365,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "Date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 365,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2025-01-01",
+              "max_date": "2025-12-31",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "Page Views",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 358,
+            "unique_ratio": 0.9808,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "11831",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "10643",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "9088",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "18464",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "11437",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "15338",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "13855",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "9543",
+                "count": 1,
+                "frequency": 0.0027
+              },
+              {
+                "value": "11477",
+                "count": 1,
+                "frequency": 0.0027
+              },
+              {
+                "value": "11724",
+                "count": 1,
+                "frequency": 0.0027
+              }
+            ]
+          },
+          {
+            "name": "Unique Visitors",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 347,
+            "unique_ratio": 0.9507,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "3941",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "3070",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4123",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "2962",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4155",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4129",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4340",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "2851",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "4430",
+                "count": 2,
+                "frequency": 0.0055
+              },
+              {
+                "value": "3158",
+                "count": 2,
+                "frequency": 0.0055
+              }
+            ]
+          },
+          {
+            "name": "Bounce Rate",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 195,
+            "unique_ratio": 0.5342,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 25.3,
+              "max": 58.1,
+              "mean": 42.66164383561642,
+              "median": 42.7,
+              "std": 6.153035338200725,
+              "p25": 38.1,
+              "p75": 46.9
+            }
+          },
+          {
+            "name": "Avg Session Duration",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 148,
+            "unique_ratio": 0.4055,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 80.0,
+              "max": 287.0,
+              "mean": 184.8,
+              "median": 182.0,
+              "std": 39.63160493329841,
+              "p25": 157.0,
+              "p75": 214.0
+            }
+          },
+          {
+            "name": "Traffic Source",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0137,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Organic Search",
+                "count": 135,
+                "frequency": 0.3699
+              },
+              {
+                "value": "Direct",
+                "count": 75,
+                "frequency": 0.2055
+              },
+              {
+                "value": "Social Media",
+                "count": 73,
+                "frequency": 0.2
+              },
+              {
+                "value": "Paid Ads",
+                "count": 45,
+                "frequency": 0.1233
+              },
+              {
+                "value": "Referral",
+                "count": 37,
+                "frequency": 0.1014
+              }
+            ]
+          },
+          {
+            "name": "Conversions",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 148,
+            "unique_ratio": 0.4055,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "78",
+                "count": 7,
+                "frequency": 0.0192
+              },
+              {
+                "value": "97",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "115",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "100",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "114",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "70",
+                "count": 6,
+                "frequency": 0.0164
+              },
+              {
+                "value": "72",
+                "count": 5,
+                "frequency": 0.0137
+              },
+              {
+                "value": "85",
+                "count": 5,
+                "frequency": 0.0137
+              },
+              {
+                "value": "73",
+                "count": 5,
+                "frequency": 0.0137
+              },
+              {
+                "value": "95",
+                "count": 5,
+                "frequency": 0.0137
+              }
+            ]
+          },
+          {
+            "name": "Device Type",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0082,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Desktop",
+                "count": 161,
+                "frequency": 0.4411
+              },
+              {
+                "value": "Mobile",
+                "count": 146,
+                "frequency": 0.4
+              },
+              {
+                "value": "Tablet",
+                "count": 58,
+                "frequency": 0.1589
+              }
+            ]
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T07:59:49.985191+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "Page Views",
+        "candidate_dimension_columns": [
+          "Traffic Source"
+        ]
+      },
+      "timestamp": "2026-12-07T07:59:49.985219+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "ccfe29761d234075a81b9f5a9d18e88a",
+      "status": "finished",
+      "reason": "Question exceeds supported analytical scope",
+      "report": {
+        "question": "What were total Page Views in July?",
+        "workflow_version": "release-v4",
+        "answer_status": "unsupported",
+        "answer_sentences": [],
+        "answer_source": "scope_notice",
+        "analysis_scope": {
+          "metric": "Page Views",
+          "group": "Traffic Source",
+          "control": null,
+          "statistic": "total",
+          "needs_metric_selection": false
+        },
+        "ai_status": "not_requested",
+        "ai_note": "No model request was made for this unsupported question.",
+        "measurements": [],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [],
+        "supporting_evidence": [],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "This demo currently analyses all uploaded rows and does not apply date filters or time-series comparisons. Filter the CSV first, then ask about that subset."
+        ],
+        "answer": "This demo currently analyses all uploaded rows and does not apply date filters or time-series comparisons. Filter the CSV first, then ask about that subset.",
+        "confidence": "low",
+        "conclusion": "inconclusive",
+        "ranked_causes": [],
+        "queries": [],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 0,
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T07:59:49.985318+00:00"
+    }
+  ],
+  "steps": [],
+  "report": {
+    "question": "What were total Page Views in July?",
+    "workflow_version": "release-v4",
+    "answer_status": "unsupported",
+    "answer_sentences": [],
+    "answer_source": "scope_notice",
+    "analysis_scope": {
+      "metric": "Page Views",
+      "group": "Traffic Source",
+      "control": null,
+      "statistic": "total",
+      "needs_metric_selection": false
+    },
+    "ai_status": "not_requested",
+    "ai_note": "No model request was made for this unsupported question.",
+    "measurements": [],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [],
+    "supporting_evidence": [],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "This demo currently analyses all uploaded rows and does not apply date filters or time-series comparisons. Filter the CSV first, then ask about that subset."
+    ],
+    "answer": "This demo currently analyses all uploaded rows and does not apply date filters or time-series comparisons. Filter the CSV first, then ask about that subset.",
+    "confidence": "low",
+    "conclusion": "inconclusive",
+    "ranked_causes": [],
+    "queries": [],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 0,
+    "by_provider": {},
+    "steps": 0,
+    "tool_calls": 0,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

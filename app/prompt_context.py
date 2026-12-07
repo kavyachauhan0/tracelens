@@ -49,11 +49,11 @@ def compact_result(data):
     if not isinstance(data, dict):
         return data
     # SQL already supplies a column list; send names once instead of once per row.
-    if data.get("columns") and isinstance(data.get("rows"), list):
-        columns = data["columns"]
+    if isinstance(data.get("rows"), list) and data["rows"]:
+        columns = data.get("columns") or list(dict.fromkeys(k for row in data["rows"] if isinstance(row,dict) for k in row))
         rows = data["rows"]
         if all(isinstance(row, dict) for row in rows):
-            return {**data, "rows": [[row.get(c) for c in columns] for row in rows],
+            return {**data, "columns":columns,"rows": [[row.get(c) for c in columns] for row in rows],
                     "row_format": "arrays aligned with columns"}
     return data
 

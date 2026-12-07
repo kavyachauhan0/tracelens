@@ -10,6 +10,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+WORKFLOW_VERSION = "release-v4.1"
+
 # --------------------------------------------------------------------------
 # Step 1: map the user's question onto the dataset's actual columns
 # --------------------------------------------------------------------------
@@ -131,7 +133,8 @@ class ReportDraft(BaseModel):
 
 class FinalReport(BaseModel):
     question: str
-    workflow_version: str = "question-answer-v3"
+    workflow_version: str = WORKFLOW_VERSION
+    answer_status: str = "answered"
     answer_sentences: list[dict] = Field(default_factory=list)
     answer_source: str = "local"
     analysis_scope: dict = Field(default_factory=dict)

@@ -139,6 +139,8 @@ DEMOS = {
     "orders": ("ecommerce_orders.csv", "How does total_amount vary by region, and could order mix explain the difference?"),
     "support": ("support_tickets.csv", "Which factors are associated with longer resolution times?"),
     "students": ("student_grades.csv", "What is associated with higher student scores?"),
+    "churn": ("subscription_churn.csv", "How does churn rate vary by country, and how does the plan mix benchmark compare?"),
+    "traffic": ("website_traffic.csv", "Which Traffic Source has the highest average Conversions?"),
 }
 
 

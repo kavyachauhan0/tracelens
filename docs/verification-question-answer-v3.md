@@ -1,0 +1,15 @@
+# Verification - question-answer-v3
+
+Date: 2026-12-07. The report now answers the question in natural language before showing supporting findings. Raw tables are expandable. Earlier evidence is archived in [verification-bounded-v2.md](verification-bounded-v2.md) and [verification-legacy.md](verification-legacy.md).
+
+- **146 offline tests passed** with one installed Starlette/httpx deprecation warning. The new regression reproduces the premature finish after subject averages and verifies that the student question instead checks study time/attendance and returns a cited answer. Tests also reject unknown finding IDs, invented numbers and explicit unsupported causal claims. Existing rate-limit, timeout, cache, SQL/Python isolation and API tests remain.
+- A real Groq run answered the exact question What is associated with higher student scores? in **5.75 seconds**, using **three successful requests** and **3,255 input + 662 output tokens**. Two controlled analyses completed with zero tool errors. The independent critic accepted four supporting findings and all three proposed answer sentences. [Full live record](../eval/results/question-answer-students/results.md).
+- Offline arithmetic/quota-failure evaluation passed **10/10 checks** over five schemas. It used no real API calls. [Results](../eval/results/question-answer-reliability/results.md).
+- Headless Chromium passed local report completion, replay/rendering of the actual saved Groq answer, sentence-level evidence navigation, collapsed raw tables, column controls, mobile history, HTML escaping and no horizontal overflow at 390 pixels. No JavaScript exceptions. The browser rendering check replayed the saved live trace and itself consumed no provider quota.
+- The Linux deployment image passed HTTP/SSE, SQLite history, version-2 trace export and restricted Python under `--memory=512m --cpus=1 --network=none`, with zero tool errors, non-root runtime and no `.env` in the image.
+
+The exact same student request then returned the full cited answer from cache in **0.80 seconds with zero API calls**; see `eval/results/question-answer-students-cache/summary.json`.
+
+The normal workflow now has three requests: choose an analysis, draft an answer from computed facts, then review both the answer and findings independently. The shared ceiling is four attempts including repair. No extra request is used to prettify the report. Quota failure retains a clearly labelled local explanation. Old cached two-request reports are invalidated by the workflow-version key.
+
+These checks cover the demonstrated questions and specified failure modes. They do not prove arbitrary-question accuracy, causal identification, unlimited free quota or hosting uptime. Numeric/citation checks establish constrained provenance, not semantic truth; the critic is also fallible. Counts are rows, including repeated entities. No cloud resources were published. Restart the old server, hard-refresh the browser and run a new investigation using [MANUAL_STEPS.md](../MANUAL_STEPS.md).
