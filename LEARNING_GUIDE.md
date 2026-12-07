@@ -1,6 +1,6 @@
-# Understand and defend Lens in one day
+# Understand and defend TraceLens in one day
 
-Lens is a bounded data-investigation demo: CSV + question -> controlled calculations -> a readable cited answer, with optional investigator and critic roles. You should be able to explain every step without claiming it is a general data scientist.
+TraceLens is a bounded data-investigation demo: CSV + question -> controlled calculations -> a readable cited answer, with optional investigator and critic roles. You should be able to explain every step without claiming it is a general data scientist.
 
 ## Morning: follow the numbers
 
@@ -28,7 +28,7 @@ The API and frontend share one Render service. The hosted machine runs the code;
 
 ## Evening: demonstrate the tradeoffs
 
-Run the tests and screenshot evaluation from `MANUAL_STEPS.md`. Show a supported question, a cited result, AI-off behavior, a cached repeat and an unsupported forecast. Read [the audit](eval/results/screenshot-review/results.md), including the independent CSV checks and deliberately incorrect critic test.
+Run the tests and screenshot evaluation from `MANUAL_STEPS.md`. Show a supported question, a cited result, AI-off behavior, a cached repeat and an unsupported forecast. Read [the audit](docs/verification.md), including the independent CSV checks and deliberately incorrect critic test.
 
 Explain the composition calculation: calculate each subject's pooled average, weight those averages by each teacher's subject mix, and compare the benchmark gap with the observed gap. In the sample, Mr. Evans and Ms. Foster teach different subjects and share none. Their gap is 2.679 and the benchmark matches it by construction. The zero residual cannot establish that subject mix explains the gap or which teacher is better.
 

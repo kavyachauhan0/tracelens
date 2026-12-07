@@ -23,7 +23,7 @@ class QuotaExceeded(LLMProvider):
 
 
 async def main():
-    output = Path("eval/results/question-answer-reliability")
+    output = Path("data/evaluations/reliability")
     output.mkdir(parents=True, exist_ok=True)
     results = []
     for name in ("ecommerce_orders", "support_tickets", "student_grades", "subscription_churn", "website_traffic"):

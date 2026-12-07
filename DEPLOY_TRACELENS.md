@@ -1,9 +1,7 @@
-# Deploy Lens
+# Deploy TraceLens
 
-Use [MANUAL_STEPS.md](MANUAL_STEPS.md), sections 5-7, for the current deployment steps. That guide replaces the earlier Gemini/open-ended-loop instructions.
+Follow [MANUAL_STEPS.md](MANUAL_STEPS.md), sections 4-6. Start with [GITHUB_UPLOAD.md](GITHUB_UPLOAD.md) to push the prepared repository.
 
-Recommended setup: one free Render Docker web service serving the API and UI, with your existing Groq key stored in Render's Environment settings. The same model can serve both separate AI roles. No public password, local Docker process or running laptop is required. Vercel is optional for the static frontend.
+The recommended setup is one Render Docker web service serving the API and UI. The root render.yaml starts with LLM_PROVIDER=mock, so real local calculations work without credentials. Add the Groq key privately to the hosting environment for investigator/critic assistance. Visitors do not need Python, Docker or your laptop to be running. A separate Vercel frontend is optional.
 
-The blueprint starts in local-analysis mode (`LLM_PROVIDER=mock`) so deployment does not require credentials. Change it to `groq` and enter the key in the cloud to enable the investigator and critic. Local calculations still produce an explicitly labelled report when AI is unavailable.
-
-Free hosting can sleep/restart and loses ephemeral data. Free APIs can reject requests when quota is exhausted. The bounded workflow reduces requests and degrades to computed measurements; it does not promise unlimited AI access or continuous free-host uptime.
+Free hosting can sleep and lose temporary data; provider quotas still apply. Read the current limits linked from the manual. No cloud publication has been performed automatically.

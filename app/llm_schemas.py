@@ -165,7 +165,7 @@ class FinalReport(BaseModel):
 
 # --------------------------------------------------------------------------
 # Hypothesis / Observation — the LLM produces and consumes these directly,
-# so they live with the other LLM schemas (app/agent_state.py imports them).
+# so they live with the other shared schemas.
 # --------------------------------------------------------------------------
 
 class Hypothesis(BaseModel):

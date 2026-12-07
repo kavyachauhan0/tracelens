@@ -16,5 +16,5 @@ sqlparse>=0.5
 # LLM
 tenacity>=9.0              # retry + exponential backoff
 google-genai>=2.25,<4      # JSON Schema support; used only with Gemini
-groq>=0.11                 # Groq fallback (optional)
+groq>=0.11                 # Groq provider
 

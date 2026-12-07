@@ -1,0 +1,248 @@
+{
+  "workflow": "computed-answers-v5.0",
+  "description": "Historical Groq integration smoke checks, not a claim about general question accuracy or current wording.",
+  "cases": [
+    {
+      "case": "students_average",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1207,
+            "output_tokens": 185
+          }
+        ],
+        "input_tokens": 1207,
+        "output_tokens": 185,
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "students_factors",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 2,
+        "by_provider": {
+          "groq": 2
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "AnalysisChoice",
+            "success": true,
+            "input_tokens": 1065,
+            "output_tokens": 57
+          },
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1414,
+            "output_tokens": 225
+          }
+        ],
+        "input_tokens": 2479,
+        "output_tokens": 282,
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "teachers",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 2,
+        "by_provider": {
+          "groq": 2
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "AnalysisChoice",
+            "success": true,
+            "input_tokens": 1167,
+            "output_tokens": 51
+          },
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1434,
+            "output_tokens": 345
+          }
+        ],
+        "input_tokens": 2601,
+        "output_tokens": 396,
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "region_totals",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1392,
+            "output_tokens": 270
+          }
+        ],
+        "input_tokens": 1392,
+        "output_tokens": 270,
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "region_mix",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 2,
+        "by_provider": {
+          "groq": 2
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "AnalysisChoice",
+            "success": true,
+            "input_tokens": 1087,
+            "output_tokens": 74
+          },
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1186,
+            "output_tokens": 316
+          }
+        ],
+        "input_tokens": 2273,
+        "output_tokens": 390,
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "missing_tickets",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1408,
+            "output_tokens": 112
+          }
+        ],
+        "input_tokens": 1408,
+        "output_tokens": 112,
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "churn",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1022,
+            "output_tokens": 244
+          }
+        ],
+        "input_tokens": 1022,
+        "output_tokens": 244,
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "traffic",
+      "passed": true,
+      "ai_status": "reviewed",
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "CriticResponse",
+            "success": true,
+            "input_tokens": 1326,
+            "output_tokens": 253
+          }
+        ],
+        "input_tokens": 1326,
+        "output_tokens": 253,
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    },
+    {
+      "case": "forecast",
+      "passed": true,
+      "ai_status": "not_requested",
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 0,
+        "tool_calls": 0,
+        "tool_errors": 0,
+        "cache_hit": false
+      }
+    }
+  ]
+}

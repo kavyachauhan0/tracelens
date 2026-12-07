@@ -30,3 +30,15 @@ node_modules/
 test-results/
 playwright-report/
 .vercel/
+
+# Private local study guide and scratch work
+.local/
+# Additional environment files and runtime databases
+.env.*
+!.env.example
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm

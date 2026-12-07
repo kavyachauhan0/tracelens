@@ -134,7 +134,7 @@ async def main(cases=CASES, destination="release-audit", verifier=verify):
     parser.add_argument("--resume",action="store_true")
     parser.add_argument("--rerun",action="store_true")
     args=parser.parse_args()
-    output=Path("eval/results")/destination/("live" if args.live else "offline")
+    output=Path("data/evaluations")/destination/("live" if args.live else "offline")
     output.mkdir(parents=True,exist_ok=True)
     cases=[c for c in cases if (not args.case or c["id"] in args.case) and (not args.live or c.get("live"))]
     result_path=output/"results.json"

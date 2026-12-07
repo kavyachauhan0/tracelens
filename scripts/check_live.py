@@ -63,7 +63,7 @@ def main():
     parser.add_argument("--allow-network", action="store_true")
     parser.add_argument("--dataset", type=Path, default=Path("sample_data/ecommerce_orders.csv"))
     parser.add_argument("--question", default="How does total_amount vary by region, and could order mix explain the difference?")
-    parser.add_argument("--output", default=".test_runs/live-check")
+    parser.add_argument("--output", default="data/evaluations/live-check")
     raise SystemExit(asyncio.run(check(parser.parse_args())))
 
 

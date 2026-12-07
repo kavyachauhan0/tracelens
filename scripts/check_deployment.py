@@ -17,7 +17,7 @@ def main():
     # Works as `python scripts/check_deployment.py` and `python -` in /app.
     sys.path.insert(0, str(Path.cwd()))
     base = "http://127.0.0.1:8768"
-    with tempfile.TemporaryDirectory(prefix="lens-check-") as directory:
+    with tempfile.TemporaryDirectory(prefix="tracelens-check-") as directory:
         work = Path(directory)
         env = {**os.environ, "LLM_PROVIDER": "mock", "CRITIC_PROVIDER": "mock",
                "APP_ACCESS_TOKEN": "", "DUCKDB_PATH": str(work / "data.duckdb"),
@@ -80,7 +80,8 @@ def main():
                            "claims": len(final["report"]["supporting_evidence"]),
                            "tool_errors": final["metrics"]["tool_errors"],
                            "non_root": os.geteuid() != 0 if hasattr(os, "geteuid") else None,
-                           "image_contains_env_file": Path(".env").exists()}
+                           "image_contains_env_file": Path(".env").exists(),
+                           "image_contains_private_guide": Path(".local").exists()}
             except Exception:
                 log.flush(); log.seek(0)
                 print(log.read()[-4000:], file=sys.stderr)

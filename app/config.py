@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     app_access_token: str | None = None
 
     # Storage
-    database_url: str = "sqlite:///./data_investigation_agent.db"
+    database_url: str = "sqlite:///./data/tracelens.db"
     upload_dir: Path = Path("data/uploads")
     plot_dir: Path = Path("data/plots")
     duckdb_path: str = "data/warehouse.duckdb"

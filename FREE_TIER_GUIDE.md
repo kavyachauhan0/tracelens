@@ -16,7 +16,7 @@ A process-local cooldown follows failures: normally 30-120 seconds for transient
 
 Completed reviews are cached for 24 hours with a 50-entry cap. Keys include data content, question, selections, provider/model and workflow version. Changed content invalidates reuse. Failed-AI reports are not cached as successful reviews. Free ephemeral hosting may lose the cache/history/uploads on restart.
 
-The current nine-question screenshot audit used 11 live Groq calls and 15,840 provider-reported input/output tokens. Eight supported answers were identical with and without AI; the ninth request was declined as an unsupported forecast with zero calls. Live calls were deliberately paced; this total is not a guaranteed cost or rate for other data/questions. See [the audit](eval/results/screenshot-review/results.md).
+A historical nine-question integration run used 11 live Groq calls and 15,840 provider-reported input/output tokens. Eight supported answers were identical with and without AI; the ninth request was declined as an unsupported forecast with zero calls. Live calls were deliberately paced; this total is not a guaranteed cost or rate for other data/questions. See [the recorded integration](eval/results/provider-integration.json).
 
 To test without spending quota, uncheck Enable AI investigator and critic, run the regression suite, or run `python -m eval.screenshot_review` using the project virtual environment. The `--live` flag explicitly opts in to actual model requests.
 

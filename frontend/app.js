@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const number = value => typeof value === "number" ? new Intl.NumberFormat("en", {maximumFractionDigits:3}).format(value) : String(value ?? "null");
-let apiBase = localStorage.getItem("lens-api") || window.APP_CONFIG?.apiBase || "";
+let apiBase = localStorage.getItem("tracelens-api") || window.APP_CONFIG?.apiBase || "";
 let password = "", datasets = [], running = false, uploading = false, currentId = null, report = null;
 let events = [], evidence = [], config = {max_steps:8,max_files:4,max_upload_bytes:5242880};
 let streamController = null, receivedEvents = 0;
@@ -290,8 +290,8 @@ function renderReport(value, metrics = {}) {
     </details>
     <p class="muted" style="font-size:10px">${number(metrics.tool_calls || 0)} analyses | ${number(metrics.llm_calls || 0)} provider attempts | ${number(metrics.tool_errors || 0)} tool errors</p>
     <div class="report-actions"><button class="ghost" id="download-trace">Download JSON trace</button><button class="ghost" id="download-report">Export report</button></div>`;
-  $("download-trace").addEventListener("click", async()=>{try {const blob=await(await request(`/investigations/${encodeURIComponent(currentId)}/trace`)).blob();download(blob,`lens-trace-${currentId}.json`);}catch(error){notice(error.message,true);}});
-  $("download-report").addEventListener("click",()=>download(new Blob([reportMarkdown(value)],{type:"text/markdown"}),"lens-report.md"));
+  $("download-trace").addEventListener("click", async()=>{try {const blob=await(await request(`/investigations/${encodeURIComponent(currentId)}/trace`)).blob();download(blob,`tracelens-trace-${currentId}.json`);}catch(error){notice(error.message,true);}});
+  $("download-report").addEventListener("click",()=>download(new Blob([reportMarkdown(value)],{type:"text/markdown"}),"tracelens-report.md"));
 }
 $("report-content").addEventListener("click", e=>{const id=e.target.closest("[data-cite]")?.dataset.cite;if(id){switchTab("evidence");document.getElementById(`evidence-${id}`)?.scrollIntoView({behavior:"smooth",block:"start"});}});
 function reportMarkdown(value) {
@@ -322,7 +322,7 @@ $("close-settings").addEventListener("click",()=>$("settings-dialog").close());
 $("settings-form").addEventListener("submit",e=>{
   e.preventDefault();const value=$("api-url").value.trim().replace(/\/$/,"");
   if(value){try{const url=new URL(value);if(!["http:","https:"].includes(url.protocol))throw new Error();}catch{return notice("Use an HTTP or HTTPS backend URL.",true);}}
-  apiBase=value;password=$("access-password").value;localStorage.setItem("lens-api",apiBase);$("settings-dialog").close();connect();
+  apiBase=value;password=$("access-password").value;localStorage.setItem("tracelens-api",apiBase);$("settings-dialog").close();connect();
 });
 $("question-input").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")$("ask-button").click();});
 connect();

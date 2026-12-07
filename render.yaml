@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: lens-data-investigator
+    name: tracelens
     runtime: docker
     plan: free
     healthCheckPath: /health

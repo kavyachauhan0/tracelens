@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # SQLite (app/db.py) so history survives a restart; this dict does not.
 investigation_events: dict[str, list[dict]] = {}
 
-app = FastAPI(title="Data Investigation Agent")
+app = FastAPI(title="TraceLens - Data Investigator")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins,
                    allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-Access-Token"])
 
