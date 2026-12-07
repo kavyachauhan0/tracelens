@@ -1,4 +1,4 @@
-# Current architecture: computed-answers-v5.0
+# Current architecture: plain-answers-v5.1
 
 The active path is bounded: profile -> baseline -> optional one follow-up -> arithmetic checks -> calculated answer -> optional advisory review. Models do not generate executable code or published numerical prose.
 
@@ -13,7 +13,7 @@ Simple summaries use one critic call; explanatory questions normally use investi
 
 Composition uses pooled control-level means weighted by each group's observed control distribution. It reports the observed gap, benchmark gap, arithmetic residual, missing/excluded rows and overlap. No common control levels prevents separation of group/control effects. Sole-contributor cells may reproduce the gap by construction. A zero residual is not a causal explanation. Boolean rates use percent and gaps use percentage points.
 
-Factor screening checks up to five numeric/categorical fields. Numeric results include Pearson correlation and quartile-cutoff contrasts; ties are retained. Categorical contrasts require at least five finite records per eligible group. Potential outcome-band labels are excluded from explanatory findings and retained as method notes. These are unadjusted descriptive associations, not fitted regression or independent predictor importance.
+Factor screening checks up to five numeric/categorical fields. Numeric results include Pearson correlation and quartile-cutoff contrasts; ties are retained. Categorical contrasts require at least five finite records per eligible group. Potential outcome-band labels are excluded from explanatory findings and retained as method notes. These are unadjusted descriptive associations, not fitted regression or independent predictor importance. The main answer explains comparisons in plain language with two-decimal display values. Cited `answer_details` retain cutoffs, group sizes and more precise numbers. Findings, methods and review notes are collapsed in the UI; causal and missing-data cautions stay in the main answer.
 
 The frontend and API share one service, with optional CORS for a separate Vercel frontend. One investigation and one Uvicorn worker are intentional demo limits. SQLite, DuckDB, uploads, traces and cache are temporary on free Render hosting. The checked image uses pinned Linux dependencies, non-root execution and no embedded `.env`.
 

@@ -53,7 +53,7 @@ async def test_teacher_overlap_is_reported_even_without_model(tmp_path):
         context=ToolContext(store,settings)
         events=[e async for e in AgentLoop(None,build_default_registry(),settings).run("d","Could subjects account for the difference between teachers?",context,selections={"metric":"score","group":"teacher","control":"subject"})]
         report=events[-1]["report"]
-        assert report["answer_status"]=="limited" and "cannot be separated" in report["answer"]
+        assert report["answer_status"]=="limited" and "no subjects in common" in report["answer"]
         mix=report["measurements"][1]
         assert mix["contrast"]["shared_control_levels"]==0
         assert len(mix["warnings"])==2

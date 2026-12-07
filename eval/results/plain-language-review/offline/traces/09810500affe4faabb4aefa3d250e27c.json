@@ -1,0 +1,1957 @@
+{
+  "version": 2,
+  "workflow": "plain-answers-v5.1",
+  "investigation_id": "09810500affe4faabb4aefa3d250e27c",
+  "question": "Could subject mix account for average score differences between teachers? Compare the observed gap with the benchmark and explain what cannot be concluded.",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "09810500affe4faabb4aefa3d250e27c",
+      "question": "Could subject mix account for average score differences between teachers? Compare the observed gap with the benchmark and explain what cannot be concluded.",
+      "max_steps": 3,
+      "provider": "mock",
+      "critic_enabled": false,
+      "timestamp": "2026-12-07T10:20:31.766336+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "release_teachers",
+        "source_filename": "student_grades.csv",
+        "row_count": 450,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "student_id",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 90,
+            "unique_ratio": 0.2,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "1",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "2",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "3",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "4",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "5",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "6",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "7",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "8",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "9",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "10",
+                "count": 5,
+                "frequency": 0.0111
+              }
+            ]
+          },
+          {
+            "name": "exam_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 21,
+            "unique_ratio": 0.0467,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2025-05-01",
+              "max_date": "2025-05-21",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "subject",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0111,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Math",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Science",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "English",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "History",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Art",
+                "count": 90,
+                "frequency": 0.2
+              }
+            ]
+          },
+          {
+            "name": "score",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 237,
+            "unique_ratio": 0.5267,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 40.8,
+              "max": 100.0,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "std": 8.167598039105199,
+              "p25": 64.1,
+              "p75": 74.0
+            }
+          },
+          {
+            "name": "grade_letter",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0111,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "D",
+                "count": 194,
+                "frequency": 0.4311
+              },
+              {
+                "value": "C",
+                "count": 164,
+                "frequency": 0.3644
+              },
+              {
+                "value": "F",
+                "count": 50,
+                "frequency": 0.1111
+              },
+              {
+                "value": "B",
+                "count": 37,
+                "frequency": 0.0822
+              },
+              {
+                "value": "A",
+                "count": 5,
+                "frequency": 0.0111
+              }
+            ]
+          },
+          {
+            "name": "study_hours_per_week",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 54,
+            "unique_ratio": 0.12,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 0.5,
+              "max": 11.5,
+              "mean": 5.932222222222222,
+              "median": 5.85,
+              "std": 2.702008626426635,
+              "p25": 3.5,
+              "p75": 8.3
+            }
+          },
+          {
+            "name": "attendance_percentage",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 70,
+            "unique_ratio": 0.1556,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 73.1,
+              "max": 98.4,
+              "mean": 86.76444444444469,
+              "median": 87.25,
+              "std": 6.217918749891068,
+              "p25": 83.0,
+              "p75": 91.2
+            }
+          },
+          {
+            "name": "teacher",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 7,
+            "unique_ratio": 0.0156,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Mr. Grant",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Ms. Foster",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Mr. Evans",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Mr. Alan",
+                "count": 49,
+                "frequency": 0.1089
+              },
+              {
+                "value": "Ms. Diaz",
+                "count": 49,
+                "frequency": 0.1089
+              },
+              {
+                "value": "Ms. Brooks",
+                "count": 41,
+                "frequency": 0.0911
+              },
+              {
+                "value": "Dr. Chen",
+                "count": 41,
+                "frequency": 0.0911
+              }
+            ]
+          },
+          {
+            "name": "class_section",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0067,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "C",
+                "count": 175,
+                "frequency": 0.3889
+              },
+              {
+                "value": "A",
+                "count": 160,
+                "frequency": 0.3556
+              },
+              {
+                "value": "B",
+                "count": 115,
+                "frequency": 0.2556
+              }
+            ]
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T10:20:31.853060+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "score",
+        "candidate_dimension_columns": [
+          "teacher"
+        ]
+      },
+      "timestamp": "2026-12-07T10:20:31.853097+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "release_teachers",
+        "metric": "score",
+        "group": "teacher",
+        "action": "overview",
+        "column": null,
+        "columns": [],
+        "statistic": "mean"
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T10:20:31.854570+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "score",
+        "group": "teacher",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 450,
+            "valid": 450,
+            "mean": 69.42422222222218,
+            "median": 69.25,
+            "total": 31240.899999999983,
+            "minimum": 40.8,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 450,
+            "share_of_total_percent": 100.0
+          },
+          {
+            "overall": false,
+            "segment": "Mr. Evans",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.43333333333334,
+            "median": 70.75,
+            "total": 6339.0,
+            "minimum": 40.8,
+            "maximum": 88.9,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.29070865436016
+          },
+          {
+            "overall": false,
+            "segment": "Mr. Grant",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.0555555555556,
+            "median": 68.44999999999999,
+            "total": 6215.000000000004,
+            "minimum": 50.6,
+            "maximum": 87.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.893793072542746
+          },
+          {
+            "overall": false,
+            "segment": "Ms. Foster",
+            "rows": 90,
+            "valid": 90,
+            "mean": 67.75444444444445,
+            "median": 67.7,
+            "total": 6097.900000000001,
+            "minimum": 49.9,
+            "maximum": 83.7,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.518963922294184
+          },
+          {
+            "overall": false,
+            "segment": "Mr. Alan",
+            "rows": 49,
+            "valid": 49,
+            "mean": 69.25306122448978,
+            "median": 70.3,
+            "total": 3393.399999999999,
+            "minimum": 51.2,
+            "maximum": 90.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 49,
+            "share_of_total_percent": 10.862043026929445
+          },
+          {
+            "overall": false,
+            "segment": "Ms. Diaz",
+            "rows": 49,
+            "valid": 49,
+            "mean": 70.1448979591837,
+            "median": 69.9,
+            "total": 3437.100000000001,
+            "minimum": 48.7,
+            "maximum": 97.2,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 49,
+            "share_of_total_percent": 11.001923760198977
+          },
+          {
+            "overall": false,
+            "segment": "Dr. Chen",
+            "rows": 41,
+            "valid": 41,
+            "mean": 70.35609756097561,
+            "median": 69.1,
+            "total": 2884.6,
+            "minimum": 48.9,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 41,
+            "share_of_total_percent": 9.233408768633431
+          },
+          {
+            "overall": false,
+            "segment": "Ms. Brooks",
+            "rows": 41,
+            "valid": 41,
+            "mean": 70.09512195121951,
+            "median": 69.1,
+            "total": 2873.9,
+            "minimum": 61.6,
+            "maximum": 85.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 41,
+            "share_of_total_percent": 9.199158795041122
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "mean",
+        "binary_outcome": false,
+        "unit": "unspecified"
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T10:20:34.265524+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_teachers",
+          "metric": "score",
+          "group": "teacher",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "score",
+          "group": "teacher",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 450,
+              "valid": 450,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "total": 31240.899999999983,
+              "minimum": 40.8,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 450,
+              "share_of_total_percent": 100.0
+            },
+            {
+              "overall": false,
+              "segment": "Mr. Evans",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.43333333333334,
+              "median": 70.75,
+              "total": 6339.0,
+              "minimum": 40.8,
+              "maximum": 88.9,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.29070865436016
+            },
+            {
+              "overall": false,
+              "segment": "Mr. Grant",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.0555555555556,
+              "median": 68.44999999999999,
+              "total": 6215.000000000004,
+              "minimum": 50.6,
+              "maximum": 87.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.893793072542746
+            },
+            {
+              "overall": false,
+              "segment": "Ms. Foster",
+              "rows": 90,
+              "valid": 90,
+              "mean": 67.75444444444445,
+              "median": 67.7,
+              "total": 6097.900000000001,
+              "minimum": 49.9,
+              "maximum": 83.7,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.518963922294184
+            },
+            {
+              "overall": false,
+              "segment": "Mr. Alan",
+              "rows": 49,
+              "valid": 49,
+              "mean": 69.25306122448978,
+              "median": 70.3,
+              "total": 3393.399999999999,
+              "minimum": 51.2,
+              "maximum": 90.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 49,
+              "share_of_total_percent": 10.862043026929445
+            },
+            {
+              "overall": false,
+              "segment": "Ms. Diaz",
+              "rows": 49,
+              "valid": 49,
+              "mean": 70.1448979591837,
+              "median": 69.9,
+              "total": 3437.100000000001,
+              "minimum": 48.7,
+              "maximum": 97.2,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 49,
+              "share_of_total_percent": 11.001923760198977
+            },
+            {
+              "overall": false,
+              "segment": "Dr. Chen",
+              "rows": 41,
+              "valid": 41,
+              "mean": 70.35609756097561,
+              "median": 69.1,
+              "total": 2884.6,
+              "minimum": 48.9,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 41,
+              "share_of_total_percent": 9.233408768633431
+            },
+            {
+              "overall": false,
+              "segment": "Ms. Brooks",
+              "rows": 41,
+              "valid": 41,
+              "mean": 70.09512195121951,
+              "median": 69.1,
+              "total": 2873.9,
+              "minimum": 61.6,
+              "maximum": 85.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 41,
+              "share_of_total_percent": 9.199158795041122
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "mean",
+          "binary_outcome": false,
+          "unit": "unspecified"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T10:20:34.265575+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "mix",
+        "column": "subject",
+        "columns": [],
+        "reason": "Use the explicitly selected control column."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T10:20:34.265658+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s2",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "release_teachers",
+        "metric": "score",
+        "group": "teacher",
+        "action": "mix",
+        "column": "subject",
+        "columns": [],
+        "statistic": "mean"
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 2,
+      "timestamp": "2026-12-07T10:20:34.265680+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s2",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Descriptive pooled-rate composition comparison.",
+      "data": {
+        "operation": "mix",
+        "metric": "score",
+        "group": "teacher",
+        "control": "subject",
+        "rows": [
+          {
+            "segment": "Mr. Evans",
+            "valid": 90,
+            "actual_mean": 70.43333333333334,
+            "mix_expected_mean": 70.43333333333334,
+            "control_levels": 1,
+            "shared_control_rows_percent": 0.0
+          },
+          {
+            "segment": "Dr. Chen",
+            "valid": 41,
+            "actual_mean": 70.35609756097561,
+            "mix_expected_mean": 70.24111111111114,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Ms. Diaz",
+            "valid": 49,
+            "actual_mean": 70.1448979591837,
+            "mix_expected_mean": 70.24111111111114,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Ms. Brooks",
+            "valid": 41,
+            "actual_mean": 70.09512195121951,
+            "mix_expected_mean": 69.63666666666667,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Mr. Alan",
+            "valid": 49,
+            "actual_mean": 69.25306122448978,
+            "mix_expected_mean": 69.63666666666667,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Mr. Grant",
+            "valid": 90,
+            "actual_mean": 69.0555555555556,
+            "mix_expected_mean": 69.0555555555556,
+            "control_levels": 1,
+            "shared_control_rows_percent": 0.0
+          },
+          {
+            "segment": "Ms. Foster",
+            "valid": 90,
+            "actual_mean": 67.75444444444445,
+            "mix_expected_mean": 67.75444444444445,
+            "control_levels": 1,
+            "shared_control_rows_percent": 0.0
+          }
+        ],
+        "included_rows": 450,
+        "excluded_rows": 0,
+        "contrast": {
+          "higher_group": "Mr. Evans",
+          "lower_group": "Ms. Foster",
+          "observed_gap": 2.678888888888892,
+          "mix_gap": 2.678888888888892,
+          "remaining_gap": 0.0,
+          "shared_control_levels": 0
+        },
+        "warnings": [
+          "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+          "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+        ],
+        "binary_outcome": false,
+        "unit": "unspecified",
+        "method": "Apply pooled control-level means to each group's observed control weights. In-sample descriptive benchmark, not an adjusted effect or a causal explanation."
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T10:20:36.622808+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_teachers",
+          "metric": "score",
+          "group": "teacher",
+          "action": "mix",
+          "column": "subject",
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Descriptive pooled-rate composition comparison.",
+        "data": {
+          "operation": "mix",
+          "metric": "score",
+          "group": "teacher",
+          "control": "subject",
+          "rows": [
+            {
+              "segment": "Mr. Evans",
+              "valid": 90,
+              "actual_mean": 70.43333333333334,
+              "mix_expected_mean": 70.43333333333334,
+              "control_levels": 1,
+              "shared_control_rows_percent": 0.0
+            },
+            {
+              "segment": "Dr. Chen",
+              "valid": 41,
+              "actual_mean": 70.35609756097561,
+              "mix_expected_mean": 70.24111111111114,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Ms. Diaz",
+              "valid": 49,
+              "actual_mean": 70.1448979591837,
+              "mix_expected_mean": 70.24111111111114,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Ms. Brooks",
+              "valid": 41,
+              "actual_mean": 70.09512195121951,
+              "mix_expected_mean": 69.63666666666667,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Mr. Alan",
+              "valid": 49,
+              "actual_mean": 69.25306122448978,
+              "mix_expected_mean": 69.63666666666667,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Mr. Grant",
+              "valid": 90,
+              "actual_mean": 69.0555555555556,
+              "mix_expected_mean": 69.0555555555556,
+              "control_levels": 1,
+              "shared_control_rows_percent": 0.0
+            },
+            {
+              "segment": "Ms. Foster",
+              "valid": 90,
+              "actual_mean": 67.75444444444445,
+              "mix_expected_mean": 67.75444444444445,
+              "control_levels": 1,
+              "shared_control_rows_percent": 0.0
+            }
+          ],
+          "included_rows": 450,
+          "excluded_rows": 0,
+          "contrast": {
+            "higher_group": "Mr. Evans",
+            "lower_group": "Ms. Foster",
+            "observed_gap": 2.678888888888892,
+            "mix_gap": 2.678888888888892,
+            "remaining_gap": 0.0,
+            "shared_control_levels": 0
+          },
+          "warnings": [
+            "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+            "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+          ],
+          "binary_outcome": false,
+          "unit": "unspecified",
+          "method": "Apply pooled control-level means to each group's observed control weights. In-sample descriptive benchmark, not an adjusted effect or a causal explanation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T10:20:36.622918+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "09810500affe4faabb4aefa3d250e27c",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "Could subject mix account for average score differences between teachers? Compare the observed gap with the benchmark and explain what cannot be concluded.",
+        "workflow_version": "plain-answers-v5.1",
+        "answer_status": "limited",
+        "answer_sentences": [
+          {
+            "id": "answer-1",
+            "text": "Mr. Evans has an average score of 70.43, compared with 67.75 for Ms. Foster. The difference is 2.68.",
+            "finding_ids": [
+              "c4",
+              "c5"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          },
+          {
+            "id": "answer-2",
+            "text": "We can't tell whether subject accounts for this difference: these two groups have no subjects in common.",
+            "finding_ids": [
+              "c4",
+              "c5"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          },
+          {
+            "id": "answer-3",
+            "text": "The mix calculation also gives a difference of 2.68, but that match comes from reusing each group's own results. It doesn't show which teacher is better or what caused the difference.",
+            "finding_ids": [
+              "c4",
+              "c5"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          }
+        ],
+        "answer_details": [
+          {
+            "id": "detail-1",
+            "text": "Pooled subject means give a benchmark gap of 2.679; the observed gap is 2.679, and the arithmetic residual is 0. The groups share 0 control levels. This is a descriptive benchmark, not an adjusted causal effect.",
+            "finding_ids": [
+              "c4",
+              "c5"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          },
+          {
+            "id": "detail-2",
+            "text": "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+            "finding_ids": [
+              "c4",
+              "c5"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          },
+          {
+            "id": "detail-3",
+            "text": "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist.",
+            "finding_ids": [
+              "c4",
+              "c5"
+            ],
+            "evidence_ids": [
+              "s2"
+            ]
+          }
+        ],
+        "answer_source": "computed",
+        "calculation_validation": {
+          "status": "passed",
+          "observations_checked": 2
+        },
+        "analysis_notes": [],
+        "analysis_scope": {
+          "metric": "score",
+          "group": "teacher",
+          "control": "subject",
+          "statistic": "mean",
+          "needs_metric_selection": false,
+          "requested_factors": [
+            "subject"
+          ]
+        },
+        "ai_status": "local_only",
+        "ai_note": "Answer calculated directly from the data; arithmetic checks passed. AI review was not requested or is unavailable.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "score",
+            "group": "teacher",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 450,
+                "valid": 450,
+                "mean": 69.42422222222218,
+                "median": 69.25,
+                "total": 31240.899999999983,
+                "minimum": 40.8,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 450,
+                "share_of_total_percent": 100.0
+              },
+              {
+                "overall": false,
+                "segment": "Mr. Evans",
+                "rows": 90,
+                "valid": 90,
+                "mean": 70.43333333333334,
+                "median": 70.75,
+                "total": 6339.0,
+                "minimum": 40.8,
+                "maximum": 88.9,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 20.29070865436016
+              },
+              {
+                "overall": false,
+                "segment": "Mr. Grant",
+                "rows": 90,
+                "valid": 90,
+                "mean": 69.0555555555556,
+                "median": 68.44999999999999,
+                "total": 6215.000000000004,
+                "minimum": 50.6,
+                "maximum": 87.6,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 19.893793072542746
+              },
+              {
+                "overall": false,
+                "segment": "Ms. Foster",
+                "rows": 90,
+                "valid": 90,
+                "mean": 67.75444444444445,
+                "median": 67.7,
+                "total": 6097.900000000001,
+                "minimum": 49.9,
+                "maximum": 83.7,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 19.518963922294184
+              },
+              {
+                "overall": false,
+                "segment": "Mr. Alan",
+                "rows": 49,
+                "valid": 49,
+                "mean": 69.25306122448978,
+                "median": 70.3,
+                "total": 3393.399999999999,
+                "minimum": 51.2,
+                "maximum": 90.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 49,
+                "share_of_total_percent": 10.862043026929445
+              },
+              {
+                "overall": false,
+                "segment": "Ms. Diaz",
+                "rows": 49,
+                "valid": 49,
+                "mean": 70.1448979591837,
+                "median": 69.9,
+                "total": 3437.100000000001,
+                "minimum": 48.7,
+                "maximum": 97.2,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 49,
+                "share_of_total_percent": 11.001923760198977
+              },
+              {
+                "overall": false,
+                "segment": "Dr. Chen",
+                "rows": 41,
+                "valid": 41,
+                "mean": 70.35609756097561,
+                "median": 69.1,
+                "total": 2884.6,
+                "minimum": 48.9,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 41,
+                "share_of_total_percent": 9.233408768633431
+              },
+              {
+                "overall": false,
+                "segment": "Ms. Brooks",
+                "rows": 41,
+                "valid": 41,
+                "mean": 70.09512195121951,
+                "median": 69.1,
+                "total": 2873.9,
+                "minimum": 61.6,
+                "maximum": 85.6,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 41,
+                "share_of_total_percent": 9.199158795041122
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false,
+            "statistic": "mean",
+            "binary_outcome": false,
+            "unit": "unspecified"
+          },
+          {
+            "step_id": "s2",
+            "operation": "mix",
+            "metric": "score",
+            "group": "teacher",
+            "control": "subject",
+            "rows": [
+              {
+                "segment": "Mr. Evans",
+                "valid": 90,
+                "actual_mean": 70.43333333333334,
+                "mix_expected_mean": 70.43333333333334,
+                "control_levels": 1,
+                "shared_control_rows_percent": 0.0
+              },
+              {
+                "segment": "Dr. Chen",
+                "valid": 41,
+                "actual_mean": 70.35609756097561,
+                "mix_expected_mean": 70.24111111111114,
+                "control_levels": 1,
+                "shared_control_rows_percent": 100.0
+              },
+              {
+                "segment": "Ms. Diaz",
+                "valid": 49,
+                "actual_mean": 70.1448979591837,
+                "mix_expected_mean": 70.24111111111114,
+                "control_levels": 1,
+                "shared_control_rows_percent": 100.0
+              },
+              {
+                "segment": "Ms. Brooks",
+                "valid": 41,
+                "actual_mean": 70.09512195121951,
+                "mix_expected_mean": 69.63666666666667,
+                "control_levels": 1,
+                "shared_control_rows_percent": 100.0
+              },
+              {
+                "segment": "Mr. Alan",
+                "valid": 49,
+                "actual_mean": 69.25306122448978,
+                "mix_expected_mean": 69.63666666666667,
+                "control_levels": 1,
+                "shared_control_rows_percent": 100.0
+              },
+              {
+                "segment": "Mr. Grant",
+                "valid": 90,
+                "actual_mean": 69.0555555555556,
+                "mix_expected_mean": 69.0555555555556,
+                "control_levels": 1,
+                "shared_control_rows_percent": 0.0
+              },
+              {
+                "segment": "Ms. Foster",
+                "valid": 90,
+                "actual_mean": 67.75444444444445,
+                "mix_expected_mean": 67.75444444444445,
+                "control_levels": 1,
+                "shared_control_rows_percent": 0.0
+              }
+            ],
+            "included_rows": 450,
+            "excluded_rows": 0,
+            "contrast": {
+              "higher_group": "Mr. Evans",
+              "lower_group": "Ms. Foster",
+              "observed_gap": 2.678888888888892,
+              "mix_gap": 2.678888888888892,
+              "remaining_gap": 0.0,
+              "shared_control_levels": 0
+            },
+            "warnings": [
+              "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+              "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+            ],
+            "binary_outcome": false,
+            "unit": "unspecified",
+            "method": "Apply pooled control-level means to each group's observed control weights. In-sample descriptive benchmark, not an adjusted effect or a causal explanation."
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "Using pooled subject means, the benchmark gap between 'Mr. Evans' and 'Ms. Foster' is 2.679; their observed mean gap is 2.679, leaving an arithmetic residual of 0. These groups share 0 control levels. This benchmark does not establish what explains the gap or rule out other influences.",
+          "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap. Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+        ],
+        "supporting_evidence": [
+          {
+            "category": "",
+            "id": "c4",
+            "claim": "Using pooled subject means, the benchmark gap between 'Mr. Evans' and 'Ms. Foster' is 2.679; their observed mean gap is 2.679, leaving an arithmetic residual of 0. These groups share 0 control levels. This benchmark does not establish what explains the gap or rule out other influences.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "association",
+            "factor": "subject",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "category": "",
+            "id": "c5",
+            "claim": "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap. Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist.",
+            "evidence_ids": [
+              "s2"
+            ],
+            "kind": "observation",
+            "factor": "subject",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed.",
+          "Mix comparison excludes 0 rows with missing group/control or non-finite measure. Pooled control-level means are a descriptive benchmark, not an adjusted causal effect.",
+          "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+          "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+        ],
+        "answer": "Mr. Evans has an average score of 70.43, compared with 67.75 for Ms. Foster. The difference is 2.68. We can't tell whether subject accounts for this difference: these two groups have no subjects in common. The mix calculation also gives a difference of 2.68, but that match comes from reusing each group's own results. It doesn't show which teacher is better or what caused the difference.",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "release_teachers",
+              "metric": "score",
+              "group": "teacher",
+              "action": "overview",
+              "column": null,
+              "columns": [],
+              "statistic": "mean"
+            },
+            "success": true
+          },
+          {
+            "step_id": "s2",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "release_teachers",
+              "metric": "score",
+              "group": "teacher",
+              "action": "mix",
+              "column": "subject",
+              "columns": [],
+              "statistic": "mean"
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 2,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T10:20:36.623668+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_teachers",
+          "metric": "score",
+          "group": "teacher",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "score",
+          "group": "teacher",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 450,
+              "valid": 450,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "total": 31240.899999999983,
+              "minimum": 40.8,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 450,
+              "share_of_total_percent": 100.0
+            },
+            {
+              "overall": false,
+              "segment": "Mr. Evans",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.43333333333334,
+              "median": 70.75,
+              "total": 6339.0,
+              "minimum": 40.8,
+              "maximum": 88.9,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.29070865436016
+            },
+            {
+              "overall": false,
+              "segment": "Mr. Grant",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.0555555555556,
+              "median": 68.44999999999999,
+              "total": 6215.000000000004,
+              "minimum": 50.6,
+              "maximum": 87.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.893793072542746
+            },
+            {
+              "overall": false,
+              "segment": "Ms. Foster",
+              "rows": 90,
+              "valid": 90,
+              "mean": 67.75444444444445,
+              "median": 67.7,
+              "total": 6097.900000000001,
+              "minimum": 49.9,
+              "maximum": 83.7,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.518963922294184
+            },
+            {
+              "overall": false,
+              "segment": "Mr. Alan",
+              "rows": 49,
+              "valid": 49,
+              "mean": 69.25306122448978,
+              "median": 70.3,
+              "total": 3393.399999999999,
+              "minimum": 51.2,
+              "maximum": 90.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 49,
+              "share_of_total_percent": 10.862043026929445
+            },
+            {
+              "overall": false,
+              "segment": "Ms. Diaz",
+              "rows": 49,
+              "valid": 49,
+              "mean": 70.1448979591837,
+              "median": 69.9,
+              "total": 3437.100000000001,
+              "minimum": 48.7,
+              "maximum": 97.2,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 49,
+              "share_of_total_percent": 11.001923760198977
+            },
+            {
+              "overall": false,
+              "segment": "Dr. Chen",
+              "rows": 41,
+              "valid": 41,
+              "mean": 70.35609756097561,
+              "median": 69.1,
+              "total": 2884.6,
+              "minimum": 48.9,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 41,
+              "share_of_total_percent": 9.233408768633431
+            },
+            {
+              "overall": false,
+              "segment": "Ms. Brooks",
+              "rows": 41,
+              "valid": 41,
+              "mean": 70.09512195121951,
+              "median": 69.1,
+              "total": 2873.9,
+              "minimum": 61.6,
+              "maximum": 85.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 41,
+              "share_of_total_percent": 9.199158795041122
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "mean",
+          "binary_outcome": false,
+          "unit": "unspecified"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T10:20:34.265575+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s2",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_teachers",
+          "metric": "score",
+          "group": "teacher",
+          "action": "mix",
+          "column": "subject",
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Descriptive pooled-rate composition comparison.",
+        "data": {
+          "operation": "mix",
+          "metric": "score",
+          "group": "teacher",
+          "control": "subject",
+          "rows": [
+            {
+              "segment": "Mr. Evans",
+              "valid": 90,
+              "actual_mean": 70.43333333333334,
+              "mix_expected_mean": 70.43333333333334,
+              "control_levels": 1,
+              "shared_control_rows_percent": 0.0
+            },
+            {
+              "segment": "Dr. Chen",
+              "valid": 41,
+              "actual_mean": 70.35609756097561,
+              "mix_expected_mean": 70.24111111111114,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Ms. Diaz",
+              "valid": 49,
+              "actual_mean": 70.1448979591837,
+              "mix_expected_mean": 70.24111111111114,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Ms. Brooks",
+              "valid": 41,
+              "actual_mean": 70.09512195121951,
+              "mix_expected_mean": 69.63666666666667,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Mr. Alan",
+              "valid": 49,
+              "actual_mean": 69.25306122448978,
+              "mix_expected_mean": 69.63666666666667,
+              "control_levels": 1,
+              "shared_control_rows_percent": 100.0
+            },
+            {
+              "segment": "Mr. Grant",
+              "valid": 90,
+              "actual_mean": 69.0555555555556,
+              "mix_expected_mean": 69.0555555555556,
+              "control_levels": 1,
+              "shared_control_rows_percent": 0.0
+            },
+            {
+              "segment": "Ms. Foster",
+              "valid": 90,
+              "actual_mean": 67.75444444444445,
+              "mix_expected_mean": 67.75444444444445,
+              "control_levels": 1,
+              "shared_control_rows_percent": 0.0
+            }
+          ],
+          "included_rows": 450,
+          "excluded_rows": 0,
+          "contrast": {
+            "higher_group": "Mr. Evans",
+            "lower_group": "Ms. Foster",
+            "observed_gap": 2.678888888888892,
+            "mix_gap": 2.678888888888892,
+            "remaining_gap": 0.0,
+            "shared_control_levels": 0
+          },
+          "warnings": [
+            "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+            "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+          ],
+          "binary_outcome": false,
+          "unit": "unspecified",
+          "method": "Apply pooled control-level means to each group's observed control weights. In-sample descriptive benchmark, not an adjusted effect or a causal explanation."
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T10:20:36.622918+00:00"
+    }
+  ],
+  "report": {
+    "question": "Could subject mix account for average score differences between teachers? Compare the observed gap with the benchmark and explain what cannot be concluded.",
+    "workflow_version": "plain-answers-v5.1",
+    "answer_status": "limited",
+    "answer_sentences": [
+      {
+        "id": "answer-1",
+        "text": "Mr. Evans has an average score of 70.43, compared with 67.75 for Ms. Foster. The difference is 2.68.",
+        "finding_ids": [
+          "c4",
+          "c5"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      },
+      {
+        "id": "answer-2",
+        "text": "We can't tell whether subject accounts for this difference: these two groups have no subjects in common.",
+        "finding_ids": [
+          "c4",
+          "c5"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      },
+      {
+        "id": "answer-3",
+        "text": "The mix calculation also gives a difference of 2.68, but that match comes from reusing each group's own results. It doesn't show which teacher is better or what caused the difference.",
+        "finding_ids": [
+          "c4",
+          "c5"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      }
+    ],
+    "answer_details": [
+      {
+        "id": "detail-1",
+        "text": "Pooled subject means give a benchmark gap of 2.679; the observed gap is 2.679, and the arithmetic residual is 0. The groups share 0 control levels. This is a descriptive benchmark, not an adjusted causal effect.",
+        "finding_ids": [
+          "c4",
+          "c5"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      },
+      {
+        "id": "detail-2",
+        "text": "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+        "finding_ids": [
+          "c4",
+          "c5"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      },
+      {
+        "id": "detail-3",
+        "text": "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist.",
+        "finding_ids": [
+          "c4",
+          "c5"
+        ],
+        "evidence_ids": [
+          "s2"
+        ]
+      }
+    ],
+    "answer_source": "computed",
+    "calculation_validation": {
+      "status": "passed",
+      "observations_checked": 2
+    },
+    "analysis_notes": [],
+    "analysis_scope": {
+      "metric": "score",
+      "group": "teacher",
+      "control": "subject",
+      "statistic": "mean",
+      "needs_metric_selection": false,
+      "requested_factors": [
+        "subject"
+      ]
+    },
+    "ai_status": "local_only",
+    "ai_note": "Answer calculated directly from the data; arithmetic checks passed. AI review was not requested or is unavailable.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "score",
+        "group": "teacher",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 450,
+            "valid": 450,
+            "mean": 69.42422222222218,
+            "median": 69.25,
+            "total": 31240.899999999983,
+            "minimum": 40.8,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 450,
+            "share_of_total_percent": 100.0
+          },
+          {
+            "overall": false,
+            "segment": "Mr. Evans",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.43333333333334,
+            "median": 70.75,
+            "total": 6339.0,
+            "minimum": 40.8,
+            "maximum": 88.9,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.29070865436016
+          },
+          {
+            "overall": false,
+            "segment": "Mr. Grant",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.0555555555556,
+            "median": 68.44999999999999,
+            "total": 6215.000000000004,
+            "minimum": 50.6,
+            "maximum": 87.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.893793072542746
+          },
+          {
+            "overall": false,
+            "segment": "Ms. Foster",
+            "rows": 90,
+            "valid": 90,
+            "mean": 67.75444444444445,
+            "median": 67.7,
+            "total": 6097.900000000001,
+            "minimum": 49.9,
+            "maximum": 83.7,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.518963922294184
+          },
+          {
+            "overall": false,
+            "segment": "Mr. Alan",
+            "rows": 49,
+            "valid": 49,
+            "mean": 69.25306122448978,
+            "median": 70.3,
+            "total": 3393.399999999999,
+            "minimum": 51.2,
+            "maximum": 90.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 49,
+            "share_of_total_percent": 10.862043026929445
+          },
+          {
+            "overall": false,
+            "segment": "Ms. Diaz",
+            "rows": 49,
+            "valid": 49,
+            "mean": 70.1448979591837,
+            "median": 69.9,
+            "total": 3437.100000000001,
+            "minimum": 48.7,
+            "maximum": 97.2,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 49,
+            "share_of_total_percent": 11.001923760198977
+          },
+          {
+            "overall": false,
+            "segment": "Dr. Chen",
+            "rows": 41,
+            "valid": 41,
+            "mean": 70.35609756097561,
+            "median": 69.1,
+            "total": 2884.6,
+            "minimum": 48.9,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 41,
+            "share_of_total_percent": 9.233408768633431
+          },
+          {
+            "overall": false,
+            "segment": "Ms. Brooks",
+            "rows": 41,
+            "valid": 41,
+            "mean": 70.09512195121951,
+            "median": 69.1,
+            "total": 2873.9,
+            "minimum": 61.6,
+            "maximum": 85.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 41,
+            "share_of_total_percent": 9.199158795041122
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "mean",
+        "binary_outcome": false,
+        "unit": "unspecified"
+      },
+      {
+        "step_id": "s2",
+        "operation": "mix",
+        "metric": "score",
+        "group": "teacher",
+        "control": "subject",
+        "rows": [
+          {
+            "segment": "Mr. Evans",
+            "valid": 90,
+            "actual_mean": 70.43333333333334,
+            "mix_expected_mean": 70.43333333333334,
+            "control_levels": 1,
+            "shared_control_rows_percent": 0.0
+          },
+          {
+            "segment": "Dr. Chen",
+            "valid": 41,
+            "actual_mean": 70.35609756097561,
+            "mix_expected_mean": 70.24111111111114,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Ms. Diaz",
+            "valid": 49,
+            "actual_mean": 70.1448979591837,
+            "mix_expected_mean": 70.24111111111114,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Ms. Brooks",
+            "valid": 41,
+            "actual_mean": 70.09512195121951,
+            "mix_expected_mean": 69.63666666666667,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Mr. Alan",
+            "valid": 49,
+            "actual_mean": 69.25306122448978,
+            "mix_expected_mean": 69.63666666666667,
+            "control_levels": 1,
+            "shared_control_rows_percent": 100.0
+          },
+          {
+            "segment": "Mr. Grant",
+            "valid": 90,
+            "actual_mean": 69.0555555555556,
+            "mix_expected_mean": 69.0555555555556,
+            "control_levels": 1,
+            "shared_control_rows_percent": 0.0
+          },
+          {
+            "segment": "Ms. Foster",
+            "valid": 90,
+            "actual_mean": 67.75444444444445,
+            "mix_expected_mean": 67.75444444444445,
+            "control_levels": 1,
+            "shared_control_rows_percent": 0.0
+          }
+        ],
+        "included_rows": 450,
+        "excluded_rows": 0,
+        "contrast": {
+          "higher_group": "Mr. Evans",
+          "lower_group": "Ms. Foster",
+          "observed_gap": 2.678888888888892,
+          "mix_gap": 2.678888888888892,
+          "remaining_gap": 0.0,
+          "shared_control_levels": 0
+        },
+        "warnings": [
+          "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+          "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+        ],
+        "binary_outcome": false,
+        "unit": "unspecified",
+        "method": "Apply pooled control-level means to each group's observed control weights. In-sample descriptive benchmark, not an adjusted effect or a causal explanation."
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "Using pooled subject means, the benchmark gap between 'Mr. Evans' and 'Ms. Foster' is 2.679; their observed mean gap is 2.679, leaving an arithmetic residual of 0. These groups share 0 control levels. This benchmark does not establish what explains the gap or rule out other influences.",
+      "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap. Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+    ],
+    "supporting_evidence": [
+      {
+        "category": "",
+        "id": "c4",
+        "claim": "Using pooled subject means, the benchmark gap between 'Mr. Evans' and 'Ms. Foster' is 2.679; their observed mean gap is 2.679, leaving an arithmetic residual of 0. These groups share 0 control levels. This benchmark does not establish what explains the gap or rule out other influences.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "association",
+        "factor": "subject",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "category": "",
+        "id": "c5",
+        "claim": "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap. Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist.",
+        "evidence_ids": [
+          "s2"
+        ],
+        "kind": "observation",
+        "factor": "subject",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed.",
+      "Mix comparison excludes 0 rows with missing group/control or non-finite measure. Pooled control-level means are a descriptive benchmark, not an adjusted causal effect.",
+      "The compared groups share no control levels. This dataset cannot separate their group differences from control-level differences; a matching pooled benchmark is not evidence that the control explains the gap.",
+      "Both compared groups are sole contributors to their control-level means. The pooled benchmark reproduces this contrast by construction; its zero residual is circular, not evidence that no other influences exist."
+    ],
+    "answer": "Mr. Evans has an average score of 70.43, compared with 67.75 for Ms. Foster. The difference is 2.68. We can't tell whether subject accounts for this difference: these two groups have no subjects in common. The mix calculation also gives a difference of 2.68, but that match comes from reusing each group's own results. It doesn't show which teacher is better or what caused the difference.",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "release_teachers",
+          "metric": "score",
+          "group": "teacher",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        },
+        "success": true
+      },
+      {
+        "step_id": "s2",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "release_teachers",
+          "metric": "score",
+          "group": "teacher",
+          "action": "mix",
+          "column": "subject",
+          "columns": [],
+          "statistic": "mean"
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 0,
+    "by_provider": {},
+    "steps": 2,
+    "tool_calls": 2,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

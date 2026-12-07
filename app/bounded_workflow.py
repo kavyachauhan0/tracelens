@@ -159,9 +159,10 @@ class AgentLoop:
                 if not observations[-1].success:
                     limitations.append("The selected follow-up could not run. Baseline measurements are retained; inspect Evidence for the validation error.")
             claims = computed_claims(observations)
-            answer_sentences = computed_answer(question, scope, observations, claims)
+            answer_details = []
+            answer_sentences = computed_answer(question, scope, observations, claims, details=answer_details)
             answer_source = "computed"
-            answer_fact_ids={key for sentence in answer_sentences for key in sentence["finding_ids"]}
+            answer_fact_ids={key for sentence in [*answer_sentences,*answer_details] for key in sentence["finding_ids"]}
             review_targets=[claim for claim in claims if claim.id in answer_fact_ids]
             reviewed, reviews = [], []
             if ai_ok and self.settings.critic_enabled and claims:
@@ -211,14 +212,14 @@ class AgentLoop:
             hard_warnings = [o for o in observations if o.success and o.data and o.data.get("operation")=="mix" and o.data.get("warnings")]
             for o in hard_warnings:
                 limitations.extend(o.data["warnings"])
-            cited_ids = {key for sentence in answer_sentences for key in sentence["finding_ids"]}
+            cited_ids = {key for sentence in [*answer_sentences,*answer_details] for key in sentence["finding_ids"]}
             published = [claim for claim in claims if claim.id in cited_ids]
             followup_unanswered = len(observations)>1 and not any(observations[-1].step_id in sentence["evidence_ids"] for sentence in answer_sentences)
             if followup_unanswered:
                 limitations.append("The follow-up did not yield a usable comparison; the answer covers baseline measurements only.")
             report = FinalReport(question=question, analysis_scope=scope, ai_status=ai_status, ai_note=ai_note,
                 answer_status="limited" if followup_unanswered or hard_warnings or any(not o.success or o.truncated for o in observations) else "answered" if answer_sentences else "insufficient_evidence",
-                answer_sentences=answer_sentences, answer_source=answer_source,
+                answer_sentences=answer_sentences, answer_details=answer_details, answer_source=answer_source,
                 supporting_evidence=published, confirmed_findings=[c.claim for c in published], reviewed_evidence=reviewed,
                 analysis_notes=analysis_notes, calculation_validation={"status":"passed" if answer_sentences else "no_results",
                     "observations_checked":sum(o.success for o in observations)},

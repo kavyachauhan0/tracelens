@@ -1,6 +1,8 @@
-# Manual setup and deployment - calculated answers v5
+# Manual setup and deployment - plain-language answers v5.1
 
-The screenshot review and repairs are complete. The current audit is in [eval/results/screenshot-review/results.md](eval/results/screenshot-review/results.md). Your keys and models were preserved; `MAX_LLM_CALLS` is now 3. No new packages or Ollama installation are needed for your working environment. Restart and hard-refresh before using the changed workflow.
+The main answer now uses plain language and numbers rounded to two decimal places. Statistical methods, exact figures, supporting findings and review notes are collapsed by default. Restart, press Ctrl+F5 and run your question again to see the new format; no package, key or environment changes are needed.
+
+The screenshot review and repairs are complete. The wording update is in [eval/results/plain-language-review/results.md](eval/results/plain-language-review/results.md). The earlier numerical audit is in [eval/results/screenshot-review/results.md](eval/results/screenshot-review/results.md). Your keys and models were preserved; `MAX_LLM_CALLS` is now 3. No new packages or Ollama installation are needed for your working environment. Restart and hard-refresh before using the changed workflow.
 
 ## 1. Restart locally
 
@@ -51,7 +53,7 @@ The report starts with Your answer: a complete natural-language answer built dir
 A normal run uses one critic request for a direct summary or two requests for an explanatory question (investigator + critic). Three attempts is the hard maximum including JSON repair. There is no model answer-writing request. The two roles may use the same model through separate prompts; critic feedback is not a guarantee of correctness.
 
 1. Choose Ecommerce, then Start investigation. Expected scope: `total_amount` by `region`.
-2. Try `What is the total total_amount by region? Which region contributes the most?` Confirm all five regional totals, North at 106,188.36 and its 31.792% share of the 334,011.09 overall total.
+2. Try `What is the total total_amount by region? Which region contributes the most?` Confirm all five regional totals, North at 106,188.36 and its 31.79% share of the 334,011.09 overall total.
 3. The Calculated answer badge identifies the answer source. Read the note for whether AI review ran; click an evidence link and inspect Activity for advisory critic verdicts.
 4. Repeat the same investigation: a reviewed cached result should use zero API calls.
 5. Uncheck Enable AI investigator and critic: the same calculations should work without quota. You can explicitly choose the measure, group and composition control under Choose analysis columns.

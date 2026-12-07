@@ -91,9 +91,9 @@ def verify(case, report, raw):
             if case["id"]=="teacher_overlap":
                 check(measurement["contrast"]["shared_control_levels"]==0 and bool(measurement["warnings"]),"missing overlap/circularity warning")
                 import re
-                check(bool(re.search(r"cannot (?:be )?(separate[ds]?|distinguish)|confounded|can't distinguish|no shared",report["answer"],re.I)),"answer omits identifiability limitation")
+                check(bool(re.search(r"cannot (?:be )?(separate[ds]?|distinguish)|confounded|can't distinguish|no shared|no subjects in common",report["answer"],re.I)),"answer omits identifiability limitation")
             if case["id"] in {"order_mix","churn_mix"}:
-                check("benchmark" in report["answer"].lower() or "composition" in report["answer"].lower(),"answer ignores requested composition comparison")
+                check("benchmark" in report["answer"].lower() or "composition" in report["answer"].lower() or "comparison using" in report["answer"].lower(),"answer ignores requested composition comparison")
         elif operation=="associations":
             for row in measurement["rows"]:
                 factor=row["factor"]
@@ -121,7 +121,7 @@ def verify(case, report, raw):
     check(bool(report["answer_sentences"]),"no supported answer sentences")
     facts={f["id"] for f in report["supporting_evidence"]}
     evidence={m["step_id"] for m in report["measurements"]}
-    for sentence in report["answer_sentences"]:
+    for sentence in [*report["answer_sentences"],*report.get("answer_details",[])]:
         check(bool(sentence["finding_ids"]) and set(sentence["finding_ids"]).issubset(facts),"answer has unknown finding references")
         check(bool(sentence["evidence_ids"]) and set(sentence["evidence_ids"]).issubset(evidence),"answer has unknown analytical evidence")
     return failures

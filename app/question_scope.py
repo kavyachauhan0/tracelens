@@ -33,14 +33,14 @@ def requested_statistic(question, metric=None, boolean=False):
 def unsupported_request(question):
     text = question.lower()
     if re.search(r"\b(forecast\w*|predict\w*|next (month|year|week)|future)\b", text):
-        return "This demo does not fit predictive models or forecast future values. Ask for a current-data comparison or association instead."
+        return "I can't predict future results. Ask me to compare or summarize the data you already have instead."
     if re.search(r"\b(regression|p-values?|statistical significance|statistically significant|confidence intervals?|independent effect|holding .{1,40} constant)\b", text):
-        return "This demo provides descriptive associations and composition benchmarks, not fitted regression, adjusted independent effects or significance tests."
+        return "I can compare averages and simple links, but I can't run advanced statistical tests or work out a factor's separate effect."
     months = r"january|february|march|april|june|july|august|september|october|november|december"
     if re.search(r"\b("+months+r")\b|\b(in|during) may\b|\b(since|before|after|between) \d{4}|\b(over time|time trend|month.over.month|year.over.year|per month|daily trend|weekly breakdown)\b", text):
-        return "This demo currently analyses all uploaded rows and does not apply date filters or time-series comparisons. Filter the CSV first, then ask about that subset."
+        return "I use every row in the file and can't filter dates from your question. Upload a file containing only the dates you want."
     if re.search(r"[<>]=?\s*\d|\b(where|filtered|filter to|excluding|only records|only students|only tickets)\b", text):
-        return "This demo does not apply row filters from the question. Upload a prefiltered CSV to analyse that subset."
+        return "I can't filter rows from your question. Upload a file containing only the records you want to compare."
     if re.search(r"\b(join|merge (the |these )?(tables|files|datasets)|percentile)\b", text):
-        return "This bounded workflow does not perform automatic joins or arbitrary percentile queries. Use a prepared primary CSV and a supported summary or comparison."
+        return "I can't combine files or answer custom percentile questions. Upload one prepared file and ask for a summary or comparison."
     return None

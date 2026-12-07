@@ -2,6 +2,8 @@
 
 Ask a question about a CSV and get a plain-language answer backed by calculations, clickable evidence and an exportable trace. An AI investigator can choose one follow-up; a separately prompted AI critic reviews the evidence and interpretation.
 
+The main answer uses plain language and two-decimal display numbers. Exact figures and statistical methods stay in expandable evidence sections; important cautions stay in the answer.
+
 The published answer is calculated in code. A model cannot invent its numbers or suppress a correct comparison by rejecting it. The app still computes supported answers when an API key is missing or its quota is exhausted.
 
 ![Investigation studio](docs/screenshots/studio.png)
@@ -78,6 +80,6 @@ The recommended deployment is one Render Free Docker web service serving both AP
 
 ## Verification and limits
 
-Read [the current screenshot audit](eval/results/screenshot-review/results.md) and [verification details](docs/verification.md) for actual questions, expected results, live API evidence, browser checks and the Linux container test. Previous evaluation directories are historical evidence for earlier versions.
+Read [the plain-language update](eval/results/plain-language-review/results.md), [the numerical screenshot audit](eval/results/screenshot-review/results.md) and [verification details](docs/verification.md) for actual questions, expected results, live API evidence, browser checks and the Linux container test. Previous evaluation directories are historical evidence for earlier versions.
 
 This is a shared portfolio demo with one investigation at a time, not a private multi-user analytics platform. Use synthetic data. Model-assisted runs send metadata and bounded aggregates to the configured provider. Free hosting may sleep and lose ephemeral uploads/history/cache; provider quotas and account billing rules still apply. It does not guarantee uptime, causal conclusions or universal question accuracy. Ollama is not required.

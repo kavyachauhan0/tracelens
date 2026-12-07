@@ -46,6 +46,11 @@ async def test_exact_screenshot_answers_against_independent_csv(case,tmp_path):
     for expected in case["required"]:assert expected in report["answer"],report["answer"]
     assert final["metrics"]["llm_calls"]==0
     if not case.get("status"): assert report["calculation_validation"]["status"]=="passed"
+    if not case.get("status"):
+        for jargon in ["Pearson", "quartile", "arithmetic residual", "unadjusted", "non-finite", "circular"]:
+            assert jargon not in report["answer"],report["answer"]
+        assert report["answer_details"]
+
 
 @pytest.mark.parametrize("case",CASES[:-1],ids=lambda c:c["id"])
 async def test_wrong_critic_cannot_delete_or_change_calculated_answers(case,tmp_path):
@@ -128,3 +133,20 @@ async def test_no_eligible_factors_declines_instead_of_substituting_a_mean(tmp_p
         assert "eligible factor" in final["report"]["answer"]
         assert final["metrics"]["llm_calls"]==0 and final["metrics"]["tool_calls"]==0
     finally:store.con.close()
+
+
+async def test_plain_answer_keeps_exact_methods_and_sample_sizes_in_details(tmp_path):
+    report=(await investigate(CASES[1],tmp_path))["report"]
+    detailed=" ".join(s["text"] for s in report["answer_details"])
+    assert "72.84" in report["answer"] and "66.47" in report["answer"]
+    for value in ["72.836","66.474","125","115","0.33","0.059","tied"]:
+        assert value in detailed
+    assert "doesn't prove" in report["answer"]
+    assert all(s["finding_ids"] and s["evidence_ids"] for s in report["answer_details"])
+
+
+def test_simple_display_preserves_tiny_values_and_does_not_show_negative_zero():
+    from app.answering import short_number
+    assert short_number(0.0001)=="less than 0.01"
+    assert short_number(-0.0001)=="between -0.01 and 0"
+    assert short_number(-0.0)=="0"

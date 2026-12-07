@@ -1,4 +1,12 @@
-# Verification: computed-answers-v5.0
+# Current update: plain-language answers v5.1
+
+The main answer uses familiar words, short sentences and two-decimal display figures. Statistical methods, precise values, sample sizes and AI notes are in expandable sections. Important caveats stay in the main answer. Markdown export includes both the plain answer and cited technical details.
+
+Verification: **182 regression tests passed** (one warning), **9/9 offline question checks passed**, and Chromium passed the collapsed-evidence layout, actual regional answer, citations, teacher warning, mobile layout/history, unsupported/ambiguous states and HTML escaping with no browser errors. The full test run took 286.56 seconds. The wrong-critic tests still preserve the answer and evidence. No additional model request stage or live API call was used for this wording change.
+
+See [plain-language examples and traces](../eval/results/plain-language-review/results.md). Restart, press Ctrl+F5 and run a new question; the version change prevents reuse of old cached wording.
+
+## Previous numerical and deployment verification (v5.0)
 
 Date: 2026-12-07. See [the screenshot audit](../eval/results/screenshot-review/results.md) for the actual questions, reference values, fixes and live traces.
 

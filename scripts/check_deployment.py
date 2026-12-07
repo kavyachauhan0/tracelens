@@ -59,13 +59,13 @@ def main():
                 assert trace["version"] == 2 and trace["steps"]
                 assert json.loads(fetch("/investigations"))[0]["id"] == run_id
                 cases = [
-                    ("orders", "What is the total total_amount by region? Which region contributes the most?", {}, ["North", "106,188.36", "31.792%", "Central"]),
-                    ("students", "How are study hours and attendance associated with scores? Compare the highest and lowest quartile groups and explain limitations.", {}, ["72.836", "66.474", "69.378", "68.773"]),
-                    ("students", "Could subject mix account for average score differences between teachers?", {"metric":"score","group":"teacher","control":"subject"}, ["2.679", "cannot be separated", "circular"]),
+                    ("orders", "What is the total total_amount by region? Which region contributes the most?", {}, ["North", "106,188.36", "31.79%", "Central"]),
+                    ("students", "How are study hours and attendance associated with scores? Compare the highest and lowest quartile groups and explain limitations.", {}, ["72.84", "66.47", "69.38", "68.77"]),
+                    ("students", "Could subject mix account for average score differences between teachers?", {"metric":"score","group":"teacher","control":"subject"}, ["2.68", "no subjects in common", "reusing each group"]),
                     ("support", "How many tickets have missing resolution_time_hours, and what percentage of all tickets does that represent?", {}, ["139", "27.8%", "500"]),
-                    ("churn", "What percentage of subscriptions have churned?", {}, ["22.714%", "159", "700"]),
-                    ("traffic", "Which Traffic Source has the highest average Conversions? Does this establish that the source causes more conversions?", {}, ["Paid Ads", "125.222", "do not establish causation"]),
-                    ("traffic", "Predict next month's Conversions.", {}, ["does not fit predictive models"]),
+                    ("churn", "What percentage of subscriptions have churned?", {}, ["22.71%", "159", "700"]),
+                    ("traffic", "Which Traffic Source has the highest average Conversions? Does this establish that the source causes more conversions?", {}, ["Paid Ads", "125.22", "doesn't prove that one causes the other"]),
+                    ("traffic", "Predict next month's Conversions.", {}, ["can't predict future results"]),
                 ]
                 for name, question, selections, required in cases:
                     dataset=json.loads(fetch(f"/demo/{name}", {}))

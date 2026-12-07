@@ -271,16 +271,19 @@ function renderReport(value, metrics = {}) {
     <div class="report-heading"><h2>Your answer</h2><span class="tag">${esc(value.cached ? "cached | " : "")}${esc(value.answer_source === "computed" ? "Calculated answer" : value.ai_status || "Previous report").replaceAll("_"," ")}</span></div>
     <p class="answer-question">${esc(value.question)}</p>
     <div class="answer natural-answer">${answer}</div>
-    <p class="review-note">${esc(value.ai_note || "")}</p>
-    <p class="report-section-title">Findings behind this answer</p>
-    ${findings || `<p class="muted">${value.answer_source === 'scope_notice' ? 'No analysis was run for this unsupported or ambiguous request.' : 'No usable calculated findings were available.'}</p>`}
+    ${claims.length || value.answer_details?.length ? `<details class="measurement-details" id="answer-evidence"><summary>See supporting findings and exact numbers</summary>
+      ${(value.answer_details || []).map(s=>`<p>${esc(s.text)} ${citationButtons(s.evidence_ids)}</p>`).join("")}
+      ${findings}
+    </details>` : `<p class="muted">${value.answer_source === 'scope_notice' ? 'No analysis was run for this request.' : 'No usable calculated findings were available.'}</p>`}
     ${value.measurements?.length ? `<details class="measurement-details"><summary>Explore calculations and data tables</summary>
       <p class="analysis-scope">Measure: <strong>${esc(value.analysis_scope?.metric || "Data quality")}</strong> | Initial comparison: <strong>${esc(value.analysis_scope?.group || "All rows")}</strong></p>
       ${measurements}
     </details>` : ""}
     ${value.analysis_notes?.length ? `<details class="measurement-details"><summary>Methods and excluded fields</summary><ul class="report-list">${value.analysis_notes.map(note=>`<li>${esc(note)}</li>`).join("")}</ul></details>` : ""}
-    <p class="report-section-title">What this answer cannot establish</p>
-    <ul class="report-list">${(value.limitations || []).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+    <details class="measurement-details" id="answer-limitations"><summary>How this answer was checked and its limits</summary>
+      <p class="review-note">${esc(value.ai_note || "")}</p>
+      <ul class="report-list">${(value.limitations || []).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+    </details>
     <p class="muted" style="font-size:10px">${number(metrics.tool_calls || 0)} analyses | ${number(metrics.llm_calls || 0)} provider attempts | ${number(metrics.tool_errors || 0)} tool errors</p>
     <div class="report-actions"><button class="ghost" id="download-trace">Download JSON trace</button><button class="ghost" id="download-report">Export report</button></div>`;
   $("download-trace").addEventListener("click", async()=>{try {const blob=await(await request(`/investigations/${encodeURIComponent(currentId)}/trace`)).blob();download(blob,`lens-trace-${currentId}.json`);}catch(error){notice(error.message,true);}});
@@ -288,7 +291,7 @@ function renderReport(value, metrics = {}) {
 }
 $("report-content").addEventListener("click", e=>{const id=e.target.closest("[data-cite]")?.dataset.cite;if(id){switchTab("evidence");document.getElementById(`evidence-${id}`)?.scrollIntoView({behavior:"smooth",block:"start"});}});
 function reportMarkdown(value) {
-  return [`# Investigation report`,value.question,"",...(value.answer_sentences?.length ? value.answer_sentences.map(s=>`${s.text} [${(s.evidence_ids || []).join(", ")}]`) : [value.answer]),"",`AI status: ${value.ai_status || value.confidence}`,value.ai_note || "",`Analysis scope: ${JSON.stringify(value.analysis_scope || {})}`,"","## Findings",...(value.supporting_evidence||[]).map(c=>`- ${c.claim} [${c.evidence_ids.join(", ")}]`),"","## Refuted hypotheses",...(value.rejected_hypotheses||[]).map(h=>`- ${h}`),"","## Limitations",...(value.limitations||[]).map(l=>`- ${l}`),"","## Tools and queries",...(value.queries||[]).map(q=>`### ${q.step_id}: ${q.tool}\n\n\`\`\`\n${JSON.stringify(q.parameters,null,2)}\n\`\`\``)].join("\n");
+  return [`# Investigation report`,value.question,"",...(value.answer_sentences?.length ? value.answer_sentences.map(s=>`${s.text} [${(s.evidence_ids || []).join(", ")}]`) : [value.answer]),"",`AI status: ${value.ai_status || value.confidence}`,value.ai_note || "",`Analysis scope: ${JSON.stringify(value.analysis_scope || {})}`,"","## Calculation details",...(value.answer_details||[]).map(s=>`- ${s.text} [${(s.evidence_ids||[]).join(", ")}]`),"","## Findings",...(value.supporting_evidence||[]).map(c=>`- ${c.claim} [${c.evidence_ids.join(", ")}]`),"","## Refuted hypotheses",...(value.rejected_hypotheses||[]).map(h=>`- ${h}`),"","## Limitations",...(value.limitations||[]).map(l=>`- ${l}`),"","## Tools and queries",...(value.queries||[]).map(q=>`### ${q.step_id}: ${q.tool}\n\n\`\`\`\n${JSON.stringify(q.parameters,null,2)}\n\`\`\``)].join("\n");
 }
 function download(blob, filename) {const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function loadHistory() {
