@@ -80,6 +80,6 @@ The recommended deployment is one Render Free Docker web service serving both AP
 
 ## Verification and limits
 
-Read [the plain-language update](eval/results/plain-language-review/results.md), [the numerical screenshot audit](eval/results/screenshot-review/results.md) and [verification details](docs/verification.md) for actual questions, expected results, live API evidence, browser checks and the Linux container test. Previous evaluation directories are historical evidence for earlier versions.
+Read [the explanation-depth update](eval/results/explained-answer-review/results.md), [the plain-language update](eval/results/plain-language-review/results.md), [the numerical screenshot audit](eval/results/screenshot-review/results.md) and [verification details](docs/verification.md) for actual questions, expected results, live API evidence, browser checks and the Linux container test. Previous evaluation directories are historical evidence for earlier versions.
 
 This is a shared portfolio demo with one investigation at a time, not a private multi-user analytics platform. Use synthetic data. Model-assisted runs send metadata and bounded aggregates to the configured provider. Free hosting may sleep and lose ephemeral uploads/history/cache; provider quotas and account billing rules still apply. It does not guarantee uptime, causal conclusions or universal question accuracy. Ollama is not required.

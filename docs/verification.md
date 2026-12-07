@@ -1,3 +1,13 @@
+# Current update: appropriate explanation depth v5.2
+
+Simple lookups remain short. Why/how/meaning/comparison questions now get a visible How to understand this result section with cited, plain-language explanations of the method, interpretation and limits. Exact statistical details remain expandable. No extra model request is needed.
+
+Verification: **75 focused answer/workflow/release tests passed**, including 11 new depth/interpretation checks, **9/9 offline reference cases passed**, and Chromium passed visible explanations for a complex teacher comparison, no unnecessary explanation on the simple regional lookup, evidence links, collapsed technical details, mobile layout/history, unsupported/ambiguous states and HTML escaping with no browser errors. Existing wrong-critic tests continue to preserve the calculated answer. No live API quota was used. The previous full-suite and deployment checks are preserved below.
+
+[Examples, raw results and traces](../eval/results/explained-answer-review/results.md). Restart, press Ctrl+F5 and run a new question to see the changed presentation.
+
+## Previous verification
+
 # Current update: plain-language answers v5.1
 
 The main answer uses familiar words, short sentences and two-decimal display figures. Statistical methods, precise values, sample sizes and AI notes are in expandable sections. Important caveats stay in the main answer. Markdown export includes both the plain answer and cited technical details.

@@ -264,13 +264,17 @@ function renderReport(value, metrics = {}) {
   const cited = new Set((value.answer_sentences || []).flatMap(s=>s.finding_ids || []));
   const claims = [...(value.supporting_evidence || [])].sort((a,b)=>Number(cited.has(b.id))-Number(cited.has(a.id)));
   const citationButtons = ids => (ids || []).map(id=>`<button class="citation" data-cite="${esc(id)}">View evidence ${esc(id)}</button>`).join("");
-  const answer = value.answer_sentences?.length ? value.answer_sentences.map(s=>`<p>${esc(s.text)} ${citationButtons(s.evidence_ids)}</p>`).join("") : `<p>${esc(value.answer)}</p>`;
+  const paragraph = s => `<p>${esc(s.text)} ${citationButtons(s.evidence_ids)}</p>`;
+  const direct = (value.answer_sentences || []).filter(s=>s.role !== "explanation");
+  const explanation = (value.answer_sentences || []).filter(s=>s.role === "explanation");
+  const answer = direct.length ? direct.map(paragraph).join("") : `<p>${esc(value.answer)}</p>`;
   const findings = claims.map((c,i)=>`<article class="finding"><div class="finding-top"><span class="finding-number">${i+1}</span>${"Calculated from data"}${c.factor ? " | "+esc(c.factor.replaceAll("_"," ")) : ""}</div><p>${esc(c.claim)}</p>${citationButtons(c.evidence_ids)}</article>`).join("");
   const measurements = (value.measurements || []).map(m=>`<p class="report-section-title">${esc(m.operation)} | ${esc(m.step_id)}</p>${m.operation === "overview" && m.group ? groupChart(m.rows.filter(r=>!r.overall && r[m.statistic || "mean"] !== null).map(r=>({group:r.segment ?? "(missing)",mean:r[m.statistic || "mean"]}))) : ""}${table(m.rows)}${m.excluded_rows ? `<p class="muted">${number(m.excluded_rows)} rows excluded from this comparison.</p>` : ""}`).join("");
   $("report-content").innerHTML = `
     <div class="report-heading"><h2>Your answer</h2><span class="tag">${esc(value.cached ? "cached | " : "")}${esc(value.answer_source === "computed" ? "Calculated answer" : value.ai_status || "Previous report").replaceAll("_"," ")}</span></div>
     <p class="answer-question">${esc(value.question)}</p>
     <div class="answer natural-answer">${answer}</div>
+    ${explanation.length ? `<div class="answer-explanation"><p class="report-section-title">How to understand this result</p>${explanation.map(paragraph).join("")}</div>` : ""}
     ${claims.length || value.answer_details?.length ? `<details class="measurement-details" id="answer-evidence"><summary>See supporting findings and exact numbers</summary>
       ${(value.answer_details || []).map(s=>`<p>${esc(s.text)} ${citationButtons(s.evidence_ids)}</p>`).join("")}
       ${findings}

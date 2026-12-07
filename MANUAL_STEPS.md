@@ -1,6 +1,8 @@
-# Manual setup and deployment - plain-language answers v5.1
+# Manual setup and deployment - plain-language answers with explanations v5.2
 
-The main answer now uses plain language and numbers rounded to two decimal places. Statistical methods, exact figures, supporting findings and review notes are collapsed by default. Restart, press Ctrl+F5 and run your question again to see the new format; no package, key or environment changes are needed.
+The main answer now uses plain language and numbers rounded to two decimal places. Questions asking why, how, or what a comparison means also show a visible plain-language explanation. Simple lookups stay brief. Exact statistical details, supporting findings and review notes remain expandable. Restart, press Ctrl+F5 and run your question again to see the new format; no package, key or environment changes are needed.
+
+The explanation-depth update is described in [eval/results/explained-answer-review/results.md](eval/results/explained-answer-review/results.md).
 
 The screenshot review and repairs are complete. The wording update is in [eval/results/plain-language-review/results.md](eval/results/plain-language-review/results.md). The earlier numerical audit is in [eval/results/screenshot-review/results.md](eval/results/screenshot-review/results.md). Your keys and models were preserved; `MAX_LLM_CALLS` is now 3. No new packages or Ollama installation are needed for your working environment. Restart and hard-refresh before using the changed workflow.
 

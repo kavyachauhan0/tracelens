@@ -150,3 +150,49 @@ def test_simple_display_preserves_tiny_values_and_does_not_show_negative_zero():
     assert short_number(0.0001)=="less than 0.01"
     assert short_number(-0.0001)=="between -0.01 and 0"
     assert short_number(-0.0)=="0"
+
+
+@pytest.mark.parametrize("question,expected",[
+    ("What is the average score?",False),
+    ("How many tickets are missing resolution time?",False),
+    ("What percentage of subscriptions have churned?",False),
+    ("Why do scores differ?",True),
+    ("Compare study hours and attendance and explain the limits.",True),
+    ("How was the average score calculated?",True),
+    ("What does the churn rate mean?",True),
+    ("Could subject mix account for the difference?",True),
+])
+def test_explanation_depth_follows_the_question(question,expected):
+    from app.answering import wants_explanation
+    assert wants_explanation(question) is expected
+
+
+async def test_simple_lookup_stays_brief_but_calculation_question_gets_a_method(tmp_path):
+    simple=dict(CASES[0],question="What is the average score?")
+    detailed=dict(simple,question="What is the average score? How was this calculated?")
+    short=(await investigate(simple,tmp_path/"short"))["report"]
+    expanded=(await investigate(detailed,tmp_path/"expanded"))["report"]
+    assert len(short["answer_sentences"])==1
+    assert not any(s.get("role")=="explanation" for s in short["answer_sentences"])
+    explanation=[s for s in expanded["answer_sentences"] if s.get("role")=="explanation"]
+    assert explanation and "divided by 450" in explanation[0]["text"]
+    assert short["measurements"]==expanded["measurements"]
+    assert "69.42" in short["answer"] and "69.42" in expanded["answer"]
+
+
+async def test_factor_explanation_defines_groups_and_avoids_claiming_separate_effects(tmp_path):
+    report=(await investigate(CASES[1],tmp_path))["report"]
+    explanation=" ".join(s["text"] for s in report["answer_sentences"] if s.get("role")=="explanation")
+    assert "top quarter" in explanation and "same value" in explanation
+    assert "study hours per week had a clearer link" in explanation
+    assert "does not show which factor has a separate effect" in explanation
+    assert "Each factor was checked on its own" in explanation
+    assert all(s["finding_ids"] and s["evidence_ids"] for s in report["answer_sentences"])
+
+
+async def test_teacher_explanation_makes_unfair_comparison_clear(tmp_path):
+    report=(await investigate(CASES[2],tmp_path))["report"]
+    explanation=" ".join(s["text"] for s in report["answer_sentences"] if s.get("role")=="explanation")
+    assert "share some subjects" in explanation and "tangled together" in explanation
+    assert report["answer_status"]=="limited"
+    assert "no subjects in common" in report["answer"]

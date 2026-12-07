@@ -1,4 +1,4 @@
-# Current architecture: plain-answers-v5.1
+# Current architecture: explained-answers-v5.2
 
 The active path is bounded: profile -> baseline -> optional one follow-up -> arithmetic checks -> calculated answer -> optional advisory review. Models do not generate executable code or published numerical prose.
 
@@ -18,3 +18,5 @@ Factor screening checks up to five numeric/categorical fields. Numeric results i
 The frontend and API share one service, with optional CORS for a separate Vercel frontend. One investigation and one Uvicorn worker are intentional demo limits. SQLite, DuckDB, uploads, traces and cache are temporary on free Render hosting. The checked image uses pinned Linux dependencies, non-root execution and no embedded `.env`.
 
 Restricted Python, generic read-only SQL, statistics and plotting tools remain tested developer capabilities. The active public workflow uses fixed operations on the primary CSV and does not join secondary uploads automatically. Previous evaluation directories describe earlier versions; current evidence is in `eval/results/screenshot-review/`.
+
+Answer depth follows the question: short lookups receive the result; why/how/interpretation questions receive cited explanation sentences tagged with `role: explanation`. The UI shows these under How to understand this result, outside collapsed details. Composition explains the calculation and overlap limits; factor comparisons explain grouping and separate-factor limitations. These paragraphs come from validated results without another model call.

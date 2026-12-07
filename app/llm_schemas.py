@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-WORKFLOW_VERSION = "plain-answers-v5.1"
+WORKFLOW_VERSION = "explained-answers-v5.2"
 
 # --------------------------------------------------------------------------
 # Step 1: map the user's question onto the dataset's actual columns

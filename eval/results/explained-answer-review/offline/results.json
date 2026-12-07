@@ -1,0 +1,191 @@
+[
+  {
+    "case": "students_average",
+    "dataset": "student_grades",
+    "level": "easy",
+    "question": "What is the average score, and which subject has the highest average score?",
+    "passed": true,
+    "failures": [],
+    "answer": "The average score is 69.42. English has the highest average score: 70.43.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 2.49,
+    "investigation_id": "467f01141ed04952b47b6c5c2df5fb96"
+  },
+  {
+    "case": "students_factors",
+    "dataset": "student_grades",
+    "level": "hard",
+    "question": "How are study hours and attendance associated with scores? Compare the highest and lowest quartile groups and explain the limitations.",
+    "passed": true,
+    "failures": [],
+    "answer": "For study hours per week, the group with higher values had an average score of 72.84, versus 66.47 in the group with lower values. That's about 6.36 higher. For attendance percentage, the group with higher values had an average score of 69.38, versus 68.77 in the group with lower values. That's about 0.61 higher. For each number-based factor, I compared roughly the top quarter of its values with the bottom quarter. These groups can be larger than a quarter when several records have the same value. In the separate straight-line checks, study hours per week had a clearer link with score than attendance percentage. This compares how consistently the values go together; it does not show which factor has a separate effect. Each factor was checked on its own. Other differences between the groups could account for part of the result, and multiple records from one person should not be treated as different people. This shows a link in these records. It doesn't prove that changing these factors would change score; other differences between the groups could matter.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 4.6,
+    "investigation_id": "dd9bb6d393d34746b9c9553f47d08a03"
+  },
+  {
+    "case": "teachers",
+    "dataset": "student_grades",
+    "level": "hard",
+    "question": "Could subject mix account for average score differences between teachers? Compare the observed gap with the benchmark and explain what cannot be concluded.",
+    "passed": true,
+    "failures": [],
+    "answer": "Mr. Evans has an average score of 70.43, compared with 67.75 for Ms. Foster. The difference is 2.68. We can't tell whether subject accounts for this difference: these two groups have no subjects in common. The mix calculation also gives a difference of 2.68, but that match comes from reusing each group's own results. It doesn't show which teacher is better or what caused the difference. To build the mix comparison, I calculated the average score for each subject across the file, then combined those averages using each teacher's mix. This reuses the recorded data; it doesn't show what would happen if the mix were changed. A fairer comparison would need these groups to share some subjects. Without that overlap, differences between the teachers and differences between the subjects are tangled together.",
+    "answer_status": "limited",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 4.74,
+    "investigation_id": "61ad0a1312e349199d73b54c2f7c489d"
+  },
+  {
+    "case": "region_totals",
+    "dataset": "ecommerce_orders",
+    "level": "easy",
+    "question": "What is the total total_amount by region? Which region contributes the most?",
+    "passed": true,
+    "failures": [],
+    "answer": "The total amount is 334,011.09. North has the highest total amount: 106,188.36 (31.79% of the total). By region: North: 106,188.36; East: 78,083.68; South: 60,966.24; West: 50,549.02; Central: 38,223.79.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 2.52,
+    "investigation_id": "412c3090d8324f80affee830d923a87f"
+  },
+  {
+    "case": "region_mix",
+    "dataset": "ecommerce_orders",
+    "level": "hard",
+    "question": "How does average total_amount vary by region, and how does the product-category mix benchmark compare with the observed gap?",
+    "passed": true,
+    "failures": [],
+    "answer": "North has an average total amount of 635.86, compared with 495.58 for West. The difference is 140.28. A comparison using the product category mix gives a difference of 72.75. That leaves 67.53 not accounted for by this calculation. This comparison doesn't prove why the difference exists. Other differences between the groups could matter. To build the mix comparison, I calculated the average total amount for each product category across the file, then combined those averages using each region's mix. This reuses the recorded data; it doesn't show what would happen if the mix were changed. The 67.53 left over means the mix calculation does not reproduce the full difference. It does not identify another cause; that would need additional evidence.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 4.95,
+    "investigation_id": "cb53e74c466c46919a8688758489172f"
+  },
+  {
+    "case": "missing_tickets",
+    "dataset": "support_tickets",
+    "level": "easy",
+    "question": "How many tickets have missing resolution_time_hours, and what percentage of all tickets does that represent?",
+    "passed": true,
+    "failures": [],
+    "answer": "139 of 500 records are missing resolution time hours (27.8%).",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 2.56,
+    "investigation_id": "c86a979c339549f3a3b19980ad470d72"
+  },
+  {
+    "case": "churn",
+    "dataset": "subscription_churn",
+    "level": "easy",
+    "question": "What percentage of subscriptions have churned?",
+    "passed": true,
+    "failures": [],
+    "answer": "22.71% of records are marked churned (159 out of 700).",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 2.35,
+    "investigation_id": "bed04a83e51b47458da7f620b0bf435b"
+  },
+  {
+    "case": "traffic",
+    "dataset": "website_traffic",
+    "level": "easy",
+    "question": "Which Traffic Source has the highest average Conversions? Does this establish that the source causes more conversions?",
+    "passed": true,
+    "failures": [],
+    "answer": "Paid Ads has the highest average Conversions: 125.22. I added the usable Conversions values and divided by 365 records to get the average. I repeated this within each Traffic Source, so the comparison uses each group's own records. A group can have a higher average because its records differ in other ways. These group averages do not separate those influences or show what would happen if one thing were changed. This doesn't prove that one causes the other. Other differences between the groups could matter.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 2.39,
+    "investigation_id": "25b3e054ee034dd8a27af0fe2cfebeb6"
+  },
+  {
+    "case": "forecast",
+    "dataset": "subscription_churn",
+    "level": "unsupported",
+    "question": "Predict next month's Conversions.",
+    "passed": true,
+    "failures": [],
+    "answer": "I can't predict future results. Ask me to compare or summarize the data you already have instead.",
+    "answer_status": "unsupported",
+    "ai_status": "not_requested",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 0,
+      "tool_calls": 0,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.11,
+    "investigation_id": "6668d3c9fe164292a2d7f06317c240ab"
+  }
+]

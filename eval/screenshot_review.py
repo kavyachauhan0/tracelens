@@ -17,4 +17,4 @@ def verify_screenshot(case,report,raw):
 
 
 if __name__=="__main__":
-    asyncio.run(main(CASES,"plain-language-review",verify_screenshot))
+    asyncio.run(main(CASES,"explained-answer-review",verify_screenshot))
