@@ -42,3 +42,14 @@ playwright-report/
 *.sqlite3
 *.db-wal
 *.db-shm
+
+# Personal guides kept locally, excluded from the public repository
+/DEPLOYMENT_CHECKS.md
+/DEPLOY_TRACELENS.md
+/FREE_TIER_GUIDE.md
+/GITHUB_UPLOAD.md
+/LEARNING_GUIDE.md
+/MANUAL_STEPS.md
+/docs/verification.md
+/eval/results/explained-answer-review/results.md
+/docs/INTERVIEW_PREP.html

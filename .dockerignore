@@ -18,3 +18,6 @@ docs
 
 .local
 DEPLOYMENT_CHECKS.md
+
+# Local interview guide
+docs/INTERVIEW_PREP.html
