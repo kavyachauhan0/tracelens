@@ -1,15 +1,15 @@
-# Current architecture: bounded-v2
+# Current architecture: question-answer-v3
 
 Lens uses a bounded observe -> choose -> execute -> review workflow. The previous open-ended loop was removed from the active path because its multiple mapping, hypothesis, planning and report requests exhausted free quotas too quickly.
 
 1. Load/profile the selected primary CSV in DuckDB. Column-name/type matching suggests a numeric measure and dimension; explicit UI selections override the heuristic.
 2. Compute an overall and grouped baseline with controlled SQL. The finite-value denominator, total rows, summary statistics and displayed-group cap accompany every result.
-3. If AI is configured and available, send compact column metadata and the baseline to the investigator. Its typed choice is finish, another group comparison, a composition benchmark, or correlation. Execute at most one follow-up through the validated tool registry. Bad column choices produce an error observation without discarding the baseline.
-4. Format factual claims from the actual results in Python. Models do not generate numeric report prose.
-5. The independently prompted critic reviews only the claims and their cited observations. Accepted findings have separate review status; flagged findings and raw measurements remain inspectable. A missing critic is explicitly labelled.
+3. If AI is configured and available, send compact column metadata and the baseline to the investigator. Its typed choice is finish, another group comparison, a composition benchmark, or correlation. Execute at most one follow-up through the validated tool registry; factor screening can compare up to five measurements/categories in one bounded operation. Broad factor questions cannot finish with subject/region averages alone. Bad column choices produce an error observation without discarding the baseline.
+4. Format factual claims from the actual results in Python. The investigator then drafts a direct answer from those facts, with per-sentence finding IDs. Provenance/numeric checks discard unknown citations or invented numbers before review.
+5. The independently prompted critic reviews the computed findings and proposed answer sentences against cited observations, without the investigator conversation. Only accepted AI answer sentences are published; unavailable AI uses a clearly labelled local explanation. Accepted findings have separate review status; flagged findings and raw measurements remain inspectable. A missing critic is explicitly labelled.
 6. Stream events, save SQLite history and a version-2 JSON trace, and cache reviewed results for the same immutable dataset/question/selections/configuration.
 
-Normally two model requests are made. Three attempts is the shared ceiling including schema repair. Each request is capped at 12 seconds by default. Quota retries/provider switching are disabled on this path. A provider cooldown prevents repeated failed requests; failure falls back to local computations rather than a mock model answer. Disabling AI makes zero network requests.
+Normally three model requests are made: planning, answer drafting and independent review. Four attempts is the shared ceiling including schema repair. Each request is capped at 12 seconds by default. Quota retries/provider switching are disabled on this path. A provider cooldown prevents repeated failed requests; failure falls back to local computations rather than a mock model answer. Disabling AI makes zero network requests.
 
 Composition uses pooled control-level means weighted by each group's own observed control distribution. It reports observed, expected composition and remaining gaps, sample counts and excluded rows. This is a descriptive benchmark, not an adjusted treatment effect or proof of a cause. Pearson correlation uses finite pairs across the full dataset. The baseline displays up to 12 groups ordered by row count; when capped, extrema are only among displayed groups.
 

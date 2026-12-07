@@ -1,24 +1,15 @@
-# Verification - bounded-v2
+# Verification - question-answer-v3
 
-Date: 2026-12-07. These checks concern the simplified active workflow. Earlier checks are archived in [verification-legacy.md](verification-legacy.md).
+Date: 2026-12-07. The report now answers the question in natural language before showing supporting findings. Raw tables are expandable. Earlier evidence is archived in [verification-bounded-v2.md](verification-bounded-v2.md) and [verification-legacy.md](verification-legacy.md).
 
-## Automated checks
+- **146 offline tests passed** with one installed Starlette/httpx deprecation warning. The new regression reproduces the premature finish after subject averages and verifies that the student question instead checks study time/attendance and returns a cited answer. Tests also reject unknown finding IDs, invented numbers and explicit unsupported causal claims. Existing rate-limit, timeout, cache, SQL/Python isolation and API tests remain.
+- A real Groq run answered the exact question What is associated with higher student scores? in **5.75 seconds**, using **three successful requests** and **3,255 input + 662 output tokens**. Two controlled analyses completed with zero tool errors. The independent critic accepted four supporting findings and all three proposed answer sentences. [Full live record](../eval/results/question-answer-students/results.md).
+- Offline arithmetic/quota-failure evaluation passed **10/10 checks** over five schemas. It used no real API calls. [Results](../eval/results/question-answer-reliability/results.md).
+- Headless Chromium passed local report completion, replay/rendering of the actual saved Groq answer, sentence-level evidence navigation, collapsed raw tables, column controls, mobile history, HTML escaping and no horizontal overflow at 390 pixels. No JavaScript exceptions. The browser rendering check replayed the saved live trace and itself consumed no provider quota.
+- The Linux deployment image passed HTTP/SSE, SQLite history, version-2 trace export and restricted Python under `--memory=512m --cpus=1 --network=none`, with zero tool errors, non-root runtime and no `.env` in the image.
 
-- Full offline suite: **141 tests passed**, with one installed Starlette/httpx deprecation warning. Command: `.\venv\Scripts\python.exe -m pytest -q --disable-warnings`. Tests use real DuckDB calculations with injected provider behavior; no live requests.
-- Coverage includes temporary/daily quota errors, missing provider configuration, timeouts, invalid JSON and bounded repair, shared three-attempt ceiling, critic failure/rejection, independent critic context, cache reuse/corruption/content invalidation, exact numeric expectations, non-finite values, constant correlation, text-only data, quoted column names, five bundled schemas, upload limits, concurrent-run rejection, sample reuse and SSE resume. Existing SQL/Python isolation and resource-limit tests remain.
-- Offline reliability evaluation: **10/10 checks passed**, across five schemas in local mode and with injected daily quota exhaustion. Means match independent Python CSV/statistics calculations. It consumed zero real API calls. [Saved results](../eval/results/bounded-reliability/results.md).
-- JavaScript syntax check passed. Headless Chromium at desktop and 390-pixel mobile widths passed local report completion, main-report measurement tables, column controls, actual saved Groq-review rendering, step citations, history, HTML escaping and no horizontal overflow. No JavaScript exceptions. The saved Groq trace was replayed for the reviewed-report rendering check; that browser check itself did not make live model calls.
-- Linux Docker image built and passed `scripts/check_deployment.py` under `--memory=512m --cpus=1 --network=none`. Real HTTP/SSE, history, version-2 trace export, three computed findings, zero tool errors, non-root runtime, no `.env` in image, and restricted Python all passed.
-- Credential scan found no configured provider keys in source, documentation or saved evaluation evidence. `.env`, virtual environments and runtime data remain ignored.
+The exact same student request then returned the full cited answer from cache in **0.80 seconds with zero API calls**; see `eval/results/question-answer-students-cache/summary.json`.
 
-## Actual provider integration
+The normal workflow now has three requests: choose an analysis, draft an answer from computed facts, then review both the answer and findings independently. The shared ceiling is four attempts including repair. No extra request is used to prettify the report. Quota failure retains a clearly labelled local explanation. Old cached two-request reports are invalidated by the workflow-version key.
 
-One fresh Groq `openai/gpt-oss-20b` run on the 600-row ecommerce question completed in **6.48 seconds** using **two successful requests**, **2,229 input + 421 output tokens**, two controlled analyses, zero tool errors and three critic-accepted findings. The investigator selected the product-category composition check after seeing the baseline. Independent Python tests check the regional means and composition benchmark numerically.
-
-The same unchanged request then completed from cache in **1.08 seconds**, with **zero API attempts and zero recomputed tools**. Replayed evidence is marked cached. See [the live record](../eval/results/bounded-live/results.md), [fresh summary](../eval/results/bounded-live/summary.json), and [cached summary](../eval/results/bounded-cache/summary.json).
-
-## Practical limits
-
-These checks demonstrate the supported descriptive workflow and recovery from specified failures. They do not prove arbitrary-question accuracy, causal discovery, unbounded concurrency, unlimited free API use or uninterrupted hosting. Free-tier quotas remain enforceable. Provider unavailability returns clearly labelled local results; an unavailable server/network still requires recovery. Free-host cache/history/uploads are ephemeral.
-
-No cloud resources were published, and account billing tiers were not inspected. Restart your old local server and hard-refresh the page. Setup and cloud publication steps are in [MANUAL_STEPS.md](../MANUAL_STEPS.md). Ollama has not been added.
+These checks cover the demonstrated questions and specified failure modes. They do not prove arbitrary-question accuracy, causal identification, unlimited free quota or hosting uptime. Numeric/citation checks establish constrained provenance, not semantic truth; the critic is also fallible. Counts are rows, including repeated entities. No cloud resources were published. Restart the old server, hard-refresh the browser and run a new investigation using [MANUAL_STEPS.md](../MANUAL_STEPS.md).

@@ -131,7 +131,9 @@ class ReportDraft(BaseModel):
 
 class FinalReport(BaseModel):
     question: str
-    workflow_version: str = "bounded-v2"
+    workflow_version: str = "question-answer-v3"
+    answer_sentences: list[dict] = Field(default_factory=list)
+    answer_source: str = "local"
     analysis_scope: dict = Field(default_factory=dict)
     ai_status: str = "local_only"
     ai_note: str = ""

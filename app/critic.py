@@ -15,7 +15,10 @@ or windows, and aggregation/confounding (including Simpson's paradox). A correla
 establish a cause. Accept accurately scoped descriptive observations; request stratified evidence
 before accepting a driver explanation when confounding is plausible. Reject invented numbers and
 causal conclusions unsupported by a suitable design. Give a short reason and, when evidence is
-missing, a specific follow-up analysis. Do not assume a planted cause or invent data."""
+missing, a specific follow-up analysis. Claims with a-prefixed ids or local-answer are the proposed
+natural-language answer: check their meaning and every number against the cited evidence too.
+Reject an answer that presents an untested factor as an explanation. Keep each reason under 12 words.
+Do not assume a planted cause or invent data."""
 
 
 class CriticVerdict(BaseModel):

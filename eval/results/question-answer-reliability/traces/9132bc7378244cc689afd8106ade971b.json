@@ -1,0 +1,922 @@
+{
+  "version": 2,
+  "workflow": "question-answer-v3",
+  "investigation_id": "9132bc7378244cc689afd8106ade971b",
+  "question": "Summarise the available measure across groups",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "9132bc7378244cc689afd8106ade971b",
+      "question": "Summarise the available measure across groups",
+      "max_steps": 3,
+      "provider": "groq",
+      "critic_enabled": false,
+      "timestamp": "2026-12-07T07:27:34.111128+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "evaluation",
+        "source_filename": "subscription_churn.csv",
+        "row_count": 700,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "subscription_id",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 700,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "300001",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300002",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300003",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300004",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300005",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300006",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300007",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300008",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300009",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "300010",
+                "count": 1,
+                "frequency": 0.0014
+              }
+            ]
+          },
+          {
+            "name": "customer_email",
+            "duckdb_type": "VARCHAR",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 700,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "user0@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user1@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user2@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user3@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user4@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user5@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user6@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user7@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user8@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              },
+              {
+                "value": "user9@example.com",
+                "count": 1,
+                "frequency": 0.0014
+              }
+            ]
+          },
+          {
+            "name": "signup_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 374,
+            "unique_ratio": 0.5343,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2024-06-01",
+              "max_date": "2025-09-23",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "cancellation_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 77.29,
+            "unique_count": 143,
+            "unique_ratio": 0.2043,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2024-06-30",
+              "max_date": "2026-06-09",
+              "inferred_granularity": "irregular"
+            }
+          },
+          {
+            "name": "plan_type",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0043,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Basic",
+                "count": 348,
+                "frequency": 0.4971
+              },
+              {
+                "value": "Pro",
+                "count": 252,
+                "frequency": 0.36
+              },
+              {
+                "value": "Enterprise",
+                "count": 100,
+                "frequency": 0.1429
+              }
+            ]
+          },
+          {
+            "name": "monthly_revenue",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 613,
+            "unique_ratio": 0.8757,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 8.02,
+              "max": 199.31,
+              "mean": 37.834371428571444,
+              "median": 25.3,
+              "std": 44.17471840678991,
+              "p25": 11.265,
+              "p75": 38.86
+            }
+          },
+          {
+            "name": "user_country",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 10,
+            "unique_ratio": 0.0143,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "USA",
+                "count": 81,
+                "frequency": 0.1157
+              },
+              {
+                "value": "France",
+                "count": 77,
+                "frequency": 0.11
+              },
+              {
+                "value": "India",
+                "count": 76,
+                "frequency": 0.1086
+              },
+              {
+                "value": "Germany",
+                "count": 69,
+                "frequency": 0.0986
+              },
+              {
+                "value": "Mexico",
+                "count": 69,
+                "frequency": 0.0986
+              },
+              {
+                "value": "Japan",
+                "count": 68,
+                "frequency": 0.0971
+              },
+              {
+                "value": "UK",
+                "count": 67,
+                "frequency": 0.0957
+              },
+              {
+                "value": "Canada",
+                "count": 66,
+                "frequency": 0.0943
+              },
+              {
+                "value": "Brazil",
+                "count": 66,
+                "frequency": 0.0943
+              },
+              {
+                "value": "Australia",
+                "count": 61,
+                "frequency": 0.0871
+              }
+            ]
+          },
+          {
+            "name": "is_churned",
+            "duckdb_type": "BOOLEAN",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 2,
+            "unique_ratio": 0.0029,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "false",
+                "count": 541,
+                "frequency": 0.7729
+              },
+              {
+                "value": "true",
+                "count": 159,
+                "frequency": 0.2271
+              }
+            ]
+          },
+          {
+            "name": "support_tickets_count",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 6,
+            "unique_ratio": 0.0086,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "1",
+                "count": 243,
+                "frequency": 0.3471
+              },
+              {
+                "value": "0",
+                "count": 208,
+                "frequency": 0.2971
+              },
+              {
+                "value": "2",
+                "count": 158,
+                "frequency": 0.2257
+              },
+              {
+                "value": "3",
+                "count": 71,
+                "frequency": 0.1014
+              },
+              {
+                "value": "4",
+                "count": 17,
+                "frequency": 0.0243
+              },
+              {
+                "value": "5",
+                "count": 3,
+                "frequency": 0.0043
+              }
+            ]
+          },
+          {
+            "name": "login_frequency_per_week",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 92,
+            "unique_ratio": 0.1314,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 0.0,
+              "max": 9.9,
+              "mean": 3.9707142857142883,
+              "median": 3.9,
+              "std": 1.9852418502745788,
+              "p25": 2.6,
+              "p75": 5.3
+            }
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T07:27:34.143498+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "monthly_revenue",
+        "candidate_dimension_columns": [
+          "plan_type"
+        ]
+      },
+      "timestamp": "2026-12-07T07:27:34.143511+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "evaluation",
+        "metric": "monthly_revenue",
+        "group": "plan_type",
+        "action": "overview",
+        "column": null,
+        "columns": []
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T07:27:34.143897+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "monthly_revenue",
+        "group": "plan_type",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 700,
+            "valid": 700,
+            "mean": 37.834371428571444,
+            "median": 25.3,
+            "total": 26484.06000000001,
+            "minimum": 8.02,
+            "maximum": 199.31
+          },
+          {
+            "overall": false,
+            "segment": "Basic",
+            "rows": 348,
+            "valid": 348,
+            "mean": 11.362557471264363,
+            "median": 11.245000000000001,
+            "total": 3954.1699999999983,
+            "minimum": 8.02,
+            "maximum": 14.96
+          },
+          {
+            "overall": false,
+            "segment": "Pro",
+            "rows": 252,
+            "valid": 252,
+            "mean": 34.974563492063496,
+            "median": 34.925,
+            "total": 8813.59,
+            "minimum": 25.0,
+            "maximum": 44.93
+          },
+          {
+            "overall": false,
+            "segment": "Enterprise",
+            "rows": 100,
+            "valid": 100,
+            "mean": 137.16299999999998,
+            "median": 141.72,
+            "total": 13716.3,
+            "minimum": 80.27,
+            "maximum": 199.31
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T07:27:34.886990+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "evaluation",
+          "metric": "monthly_revenue",
+          "group": "plan_type",
+          "action": "overview",
+          "column": null,
+          "columns": []
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "monthly_revenue",
+          "group": "plan_type",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 700,
+              "valid": 700,
+              "mean": 37.834371428571444,
+              "median": 25.3,
+              "total": 26484.06000000001,
+              "minimum": 8.02,
+              "maximum": 199.31
+            },
+            {
+              "overall": false,
+              "segment": "Basic",
+              "rows": 348,
+              "valid": 348,
+              "mean": 11.362557471264363,
+              "median": 11.245000000000001,
+              "total": 3954.1699999999983,
+              "minimum": 8.02,
+              "maximum": 14.96
+            },
+            {
+              "overall": false,
+              "segment": "Pro",
+              "rows": 252,
+              "valid": 252,
+              "mean": 34.974563492063496,
+              "median": 34.925,
+              "total": 8813.59,
+              "minimum": 25.0,
+              "maximum": 44.93
+            },
+            {
+              "overall": false,
+              "segment": "Enterprise",
+              "rows": 100,
+              "valid": 100,
+              "mean": 137.16299999999998,
+              "median": 141.72,
+              "total": 13716.3,
+              "minimum": 80.27,
+              "maximum": 199.31
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T07:27:34.887043+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "finish",
+        "column": null,
+        "columns": [],
+        "reason": "The baseline already answers the descriptive question."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T07:27:34.887165+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "9132bc7378244cc689afd8106ade971b",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "Summarise the available measure across groups",
+        "workflow_version": "question-answer-v3",
+        "answer_sentences": [
+          {
+            "id": "local-answer",
+            "text": "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows. Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100).",
+            "finding_ids": [
+              "c1",
+              "c2"
+            ],
+            "evidence_ids": [
+              "s1"
+            ]
+          }
+        ],
+        "answer_source": "local",
+        "analysis_scope": {
+          "metric": "monthly_revenue",
+          "group": "plan_type",
+          "control": null
+        },
+        "ai_status": "local_only",
+        "ai_note": "Computed locally. AI assistance was not requested or no provider was configured.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "monthly_revenue",
+            "group": "plan_type",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 700,
+                "valid": 700,
+                "mean": 37.834371428571444,
+                "median": 25.3,
+                "total": 26484.06000000001,
+                "minimum": 8.02,
+                "maximum": 199.31
+              },
+              {
+                "overall": false,
+                "segment": "Basic",
+                "rows": 348,
+                "valid": 348,
+                "mean": 11.362557471264363,
+                "median": 11.245000000000001,
+                "total": 3954.1699999999983,
+                "minimum": 8.02,
+                "maximum": 14.96
+              },
+              {
+                "overall": false,
+                "segment": "Pro",
+                "rows": 252,
+                "valid": 252,
+                "mean": 34.974563492063496,
+                "median": 34.925,
+                "total": 8813.59,
+                "minimum": 25.0,
+                "maximum": 44.93
+              },
+              {
+                "overall": false,
+                "segment": "Enterprise",
+                "rows": 100,
+                "valid": 100,
+                "mean": 137.16299999999998,
+                "median": 141.72,
+                "total": 13716.3,
+                "minimum": 80.27,
+                "maximum": 199.31
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows.",
+          "Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100)."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100).",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "plan_type",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+        ],
+        "answer": "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows. Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100).",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "evaluation",
+              "metric": "monthly_revenue",
+              "group": "plan_type",
+              "action": "overview",
+              "column": null,
+              "columns": []
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T07:27:34.887454+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "evaluation",
+          "metric": "monthly_revenue",
+          "group": "plan_type",
+          "action": "overview",
+          "column": null,
+          "columns": []
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "monthly_revenue",
+          "group": "plan_type",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 700,
+              "valid": 700,
+              "mean": 37.834371428571444,
+              "median": 25.3,
+              "total": 26484.06000000001,
+              "minimum": 8.02,
+              "maximum": 199.31
+            },
+            {
+              "overall": false,
+              "segment": "Basic",
+              "rows": 348,
+              "valid": 348,
+              "mean": 11.362557471264363,
+              "median": 11.245000000000001,
+              "total": 3954.1699999999983,
+              "minimum": 8.02,
+              "maximum": 14.96
+            },
+            {
+              "overall": false,
+              "segment": "Pro",
+              "rows": 252,
+              "valid": 252,
+              "mean": 34.974563492063496,
+              "median": 34.925,
+              "total": 8813.59,
+              "minimum": 25.0,
+              "maximum": 44.93
+            },
+            {
+              "overall": false,
+              "segment": "Enterprise",
+              "rows": 100,
+              "valid": 100,
+              "mean": 137.16299999999998,
+              "median": 141.72,
+              "total": 13716.3,
+              "minimum": 80.27,
+              "maximum": 199.31
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T07:27:34.887043+00:00"
+    }
+  ],
+  "report": {
+    "question": "Summarise the available measure across groups",
+    "workflow_version": "question-answer-v3",
+    "answer_sentences": [
+      {
+        "id": "local-answer",
+        "text": "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows. Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100).",
+        "finding_ids": [
+          "c1",
+          "c2"
+        ],
+        "evidence_ids": [
+          "s1"
+        ]
+      }
+    ],
+    "answer_source": "local",
+    "analysis_scope": {
+      "metric": "monthly_revenue",
+      "group": "plan_type",
+      "control": null
+    },
+    "ai_status": "local_only",
+    "ai_note": "Computed locally. AI assistance was not requested or no provider was configured.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "monthly_revenue",
+        "group": "plan_type",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 700,
+            "valid": 700,
+            "mean": 37.834371428571444,
+            "median": 25.3,
+            "total": 26484.06000000001,
+            "minimum": 8.02,
+            "maximum": 199.31
+          },
+          {
+            "overall": false,
+            "segment": "Basic",
+            "rows": 348,
+            "valid": 348,
+            "mean": 11.362557471264363,
+            "median": 11.245000000000001,
+            "total": 3954.1699999999983,
+            "minimum": 8.02,
+            "maximum": 14.96
+          },
+          {
+            "overall": false,
+            "segment": "Pro",
+            "rows": 252,
+            "valid": 252,
+            "mean": 34.974563492063496,
+            "median": 34.925,
+            "total": 8813.59,
+            "minimum": 25.0,
+            "maximum": 44.93
+          },
+          {
+            "overall": false,
+            "segment": "Enterprise",
+            "rows": 100,
+            "valid": 100,
+            "mean": 137.16299999999998,
+            "median": 141.72,
+            "total": 13716.3,
+            "minimum": 80.27,
+            "maximum": 199.31
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows.",
+      "Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100)."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100).",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "plan_type",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+    ],
+    "answer": "Mean monthly_revenue: 37.834 across 700 finite values out of 700 rows. Across groups, mean monthly_revenue ranges from 11.363 in 'Basic' (n=348) to 137.163 in 'Enterprise' (n=100).",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric": "monthly_revenue",
+          "group": "plan_type",
+          "action": "overview",
+          "column": null,
+          "columns": []
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 0,
+    "by_provider": {},
+    "steps": 1,
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

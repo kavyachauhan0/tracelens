@@ -8,13 +8,13 @@ Understand the composition example: compute the mean for each product category a
 
 ## Midday: the two AI roles
 
-Read `app/bounded_workflow.py`. First calculate a baseline. The investigator receives the question, column metadata and actual aggregate results, then chooses finish, another group comparison, composition, or correlation. It gets one follow-up, not an unbounded tool loop. Code calculates and formats findings. The critic in `app/critic.py` receives only the claims and cited evidence, through a separate prompt/request. The same model may fill both roles; it is not an independent source of truth.
+Read `app/bounded_workflow.py`. First calculate a baseline. The investigator receives the question, column metadata and actual aggregate results, then chooses finish, another group comparison, composition, or correlation. It gets one follow-up, which can screen up to five plausible factors, rather than an unbounded tool loop. Broad association questions must check factors beyond an incidental baseline ranking. Code calculates and formats findings. In `app/answering.py`, the investigator writes a short answer to the exact question, citing computed finding IDs. Unknown citations and unsupported numbers are discarded. The critic in `app/critic.py` receives only the claims and cited evidence, through a separate prompt/request. The same model may fill both roles; it is not an independent source of truth.
 
-A valid JSON schema constrains the action shape; it cannot prove that a choice or interpretation is sensible. Validate columns and cite actual results. Critic accept/reject/needs-more-evidence labels remain visible. Raw measurements are retained for inspection even when a critic flags an interpretation. No critic feedback triggers another model loop.
+A valid JSON schema constrains the action shape; it cannot prove that a choice or interpretation is sensible. Validate columns and cite actual results. Critic accept/reject/needs-more-evidence labels remain visible. The critic checks answer sentences too; only accepted AI sentences are displayed. Raw measurements are retained for inspection even when a critic flags an interpretation. No critic feedback triggers another model loop.
 
 ## Afternoon: reliability and the web app
 
-Read the short provider cooldown and result-cache modules. Understand normal two-request behavior, the shared three-attempt ceiling, timeout, local fallback, and cache invalidation. Local fallback performs actual measurements, and is explicitly labelled. It does not simulate successful AI reasoning.
+Read the short provider cooldown and result-cache modules. Understand normal three-request behavior, the shared four-attempt ceiling, timeout, local fallback, and cache invalidation. Local fallback performs actual measurements, and is explicitly labelled. It does not simulate successful AI reasoning.
 
 Follow `app/main.py`: upload -> start -> background analysis -> SSE events -> SQLite history -> report/trace export. One active investigation keeps resource use bounded. In `frontend/app.js`, follow the start handler, streaming parser, event handler and report rendering. Untrusted text is escaped. Reconnection resumes after the last received event.
 

@@ -7,3 +7,5 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .analysis-options{margin:10px 0 14px}.analysis-options label{display:block;font-size:11px;margin:10px 0 4px}.analysis-options select{width:100%;padding:9px;border:1px solid #dce3f2;border-radius:7px;background:white;color:#17243c}.analysis-options p{font-size:10px;line-height:1.6}.ai-toggle{display:flex;align-items:center;gap:7px;font-size:11px;margin:14px 0}.analysis-scope{font-size:11px;line-height:1.8;color:#60718a}.review-note{padding:10px 13px;background:#f3f6fc;border-radius:8px;font-size:11px;line-height:1.7;color:#53627c} .answer{line-height:1.8}
+
+.natural-answer{font-size:14px;line-height:1.9}.natural-answer p{margin:0 0 12px}.natural-answer p:last-child{margin-bottom:0}.natural-answer .citation{font-size:10px;vertical-align:middle;margin-left:4px}.answer-question{font-size:13px;color:#52617a;line-height:1.7}.measurement-details{margin:24px 0;padding:16px;border:1px solid #e3e9f3;border-radius:10px;min-width:0}.measurement-details>summary{cursor:pointer;font-size:12px;color:#365bf5;font-weight:600}

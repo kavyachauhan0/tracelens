@@ -16,6 +16,6 @@ services:
       - key: LLM_REQUEST_TIMEOUT_SECONDS
         value: "12"
       - key: MAX_LLM_CALLS
-        value: "3"
+        value: "4"
       - key: GROQ_MAX_COMPLETION_TOKENS
         value: "1024"

@@ -1,6 +1,6 @@
 # Lens - Data Investigator
 
-Upload a CSV, choose a measure and grouping, and inspect calculated findings with step citations. An AI investigator chooses one follow-up from the real baseline results; a separately prompted critic checks the computed findings.
+Ask a question about a CSV and get a plain-language answer, backed by calculated findings and clickable evidence. An AI investigator chooses one follow-up from the real baseline results; a separately prompted critic checks the computed findings.
 
 The default workflow is deliberately small enough to explain in an interview and use with a free API quota. Calculations and report generation work without an API key.
 
@@ -17,7 +17,8 @@ flowchart TD
     D --> F[Validated comparison / composition / correlation]
     E --> F
     F --> G[Code formats claims from actual numbers]
-    G --> H{Independent critic available?}
+    G --> N[Investigator writes a cited natural-language answer]
+    N --> H{Independent critic available?}
     H -->|yes| I[Accept / reject / needs more evidence]
     H -->|no| J[Clearly labelled local findings]
     I --> K[Measurements + findings + review labels + trace]
@@ -29,8 +30,8 @@ A reviewed result for the same uploaded dataset, question and selections is cach
 ## Scope
 
 - Mean, median, totals, ranges and finite sample counts, overall and by group; at most 12 displayed groups.
-- One optional follow-up: another grouping, Pearson correlation, or a descriptive composition comparison using pooled control-level means.
-- Two separate AI roles, normally **two requests total**, with a shared hard maximum of three provider attempts including JSON repair. There are no automatic quota retry loops in this workflow.
+- One bounded follow-up: screen up to five candidate factors, compare another grouping, calculate a correlation, or check a descriptive composition benchmark. Broad factor questions cannot stop at unrelated group averages.
+- Two separate AI roles, normally **three requests total**, with a shared hard maximum of four provider attempts including JSON repair. There are no automatic quota retry loops in this workflow.
 - Rate limits, missing keys, timeouts and invalid model output retain local measurements. Local-only results are explicitly labelled and do not claim AI review.
 - Rejected or pending critic findings are marked separately from accepted findings. Raw measurements remain available for inspection.
 - Full-data aggregates over the primary CSV. Automatic joins, date filtering, forecasting and causal discovery are outside this workflow. Check the displayed scope; column selection is a transparent heuristic, not general language understanding.
@@ -44,6 +45,7 @@ FastAPI, DuckDB, SQLite/SQLAlchemy, Pydantic and plain HTML/CSS/JavaScript. No a
 | `app/main.py` | Upload, investigation, streaming, history and export API |
 | `app/bounded_workflow.py` | Baseline, one agent decision, follow-up, critic and report |
 | `app/analytics.py` | Column matching, typed operations, controlled SQL, numeric claim formatting |
+| `app/answering.py` | Question-focused answer drafting, fact references, numeric checks and local narration |
 | `app/critic.py` | Independent review using claims and cited evidence only |
 | `app/llm_client.py`, `app/llm_providers.py` | Provider adapters, JSON validation, request metrics and repair |
 | `app/provider_health.py`, `app/result_cache.py` | Provider cooldown and expiring reviewed-result cache |
@@ -51,7 +53,7 @@ FastAPI, DuckDB, SQLite/SQLAlchemy, Pydantic and plain HTML/CSS/JavaScript. No a
 | `app/tools.py`, `app/sandbox*.py` | Validated registry, bounded isolated SQL and restricted Python |
 | `frontend/` | Responsive studio, column selectors, charts, tables, citations and AI status |
 
-The existing SQL, restricted Python, statistics and plotting tools remain available for development. The public bounded workflow uses controlled analysis operations rather than model-generated code. The previous open-ended workflow and its evaluations are retained in Git history and historical result directories.
+The existing SQL, restricted Python, statistics and plotting tools remain available for development. The public bounded workflow uses controlled analysis operations rather than model-generated code. It leads with the reviewed natural-language answer, followed by its supporting findings. Raw tables are expandable; the model does not get to invent new numbers. The previous open-ended workflow and its evaluations are retained in Git history and historical result directories.
 
 ## Run and deploy
 
@@ -66,7 +68,7 @@ Open http://localhost:8000. No key is required for local calculations. To enable
 
 ## Verification
 
-See [the current verification record](docs/verification.md) and [the live integration evidence](eval/results/bounded-live/results.md). The live ecommerce check completed in 6.48 seconds with two Groq requests, 2,650 reported tokens, three critic-accepted findings and zero tool errors. An identical cached run used zero requests in 1.08 seconds. These are individual integration checks, not a general accuracy or uptime guarantee.
+See [the current verification record](docs/verification.md) and [the live integration evidence](eval/results/question-answer-students/results.md). The current student-question live check completed in 5.75 seconds with three Groq requests, 3,917 reported tokens, four supporting findings and three answer sentences accepted by the critic. Earlier ecommerce checks used the preceding workflow and are labelled historical. These are individual integration checks, not a general accuracy or uptime guarantee.
 
 ```powershell
 .\venv\Scripts\python.exe -m pytest -q

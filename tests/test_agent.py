@@ -44,6 +44,10 @@ class ScriptProvider(LLMProvider):
             if self.invalid:
                 return "not JSON"
             return json.dumps(self.choice)
+        if kwargs["schema_name"] == "NarrativeAnswer":
+            payload = json.loads(kwargs["user_prompt"])
+            fact = payload["computed_findings"][0]
+            return json.dumps({"sentences":[{"text":fact["text"],"finding_ids":[fact["id"]]}]})
         assert kwargs["schema_name"] == "CriticResponse"
         if self.critic_error:
             raise self.critic_error
@@ -75,12 +79,12 @@ async def test_local_report_uses_actual_values_and_no_api(context):
     assert trace["version"] == 2 and trace["steps"]
 
 
-async def test_two_roles_two_calls_and_separate_critic_context(context):
+async def test_two_roles_three_calls_and_separate_critic_context(context):
     provider = ScriptProvider()
     final = (await run(context, provider))[-1]
-    assert final["metrics"]["llm_calls"] == 2
+    assert final["metrics"]["llm_calls"] == 3
     assert final["report"]["ai_status"] == "reviewed" and final["report"]["reviewed_evidence"]
-    assert [p["schema_name"] for p in provider.inputs] == ["AnalysisChoice", "CriticResponse"]
+    assert [p["schema_name"] for p in provider.inputs] == ["AnalysisChoice", "NarrativeAnswer", "CriticResponse"]
     assert "Private question" not in provider.inputs[-1]["user_prompt"]
     assert "9.75" in provider.inputs[-1]["user_prompt"]
 
@@ -112,7 +116,7 @@ async def test_invalid_json_repairs_once_then_returns_local_result(context):
 
 async def test_critic_failure_preserves_measurements_without_false_review(context):
     final = (await run(context, ScriptProvider(critic_error=LLMProviderError("Quota"))))[-1]
-    assert final["metrics"]["llm_calls"] == 2 and final["report"]["ai_status"] == "investigator_only"
+    assert final["metrics"]["llm_calls"] == 3 and final["report"]["ai_status"] == "investigator_only"
     assert final["report"]["measurements"] and not final["report"]["reviewed_evidence"]
 
 
@@ -129,7 +133,7 @@ async def test_reviewed_cache_reuses_results_without_calls(context):
     await run(context, provider)
     final = (await run(context, provider))[-1]
     assert final["metrics"]["llm_calls"] == 0 and final["metrics"]["tool_calls"] == 0
-    assert final["report"]["cached"] and len(provider.inputs) == 2
+    assert final["report"]["cached"] and len(provider.inputs) == 3
     assert final["report"]["measurements"][0]["rows"][0]["mean"] == 9.75
 
 
@@ -141,7 +145,7 @@ async def test_changed_content_invalidates_cache(context, tmp_path):
     context.store.load_csv("odd", path)
     context._profile_cache.clear()
     final = (await run(context, provider))[-1]
-    assert not final["report"]["cached"] and final["metrics"]["llm_calls"] == 2
+    assert not final["report"]["cached"] and final["metrics"]["llm_calls"] == 3
     assert "150.5" in final["report"]["answer"]
 
 
@@ -150,7 +154,7 @@ async def test_corrupt_cache_is_ignored(context):
     await run(context, provider)
     next(context.settings.cache_dir.glob("*.json")).write_text("broken JSON")
     final = (await run(context, provider))[-1]
-    assert final["metrics"]["llm_calls"] == 2 and not final["report"]["cached"]
+    assert final["metrics"]["llm_calls"] == 3 and not final["report"]["cached"]
 
 
 async def test_invalid_followup_cannot_destroy_baseline(context):
@@ -168,7 +172,7 @@ async def test_global_request_budget_includes_critic_repairs(context):
                 return "not JSON"
             return await super().complete_json(**kwargs)
     final = (await run(context, InvalidCritic()))[-1]
-    assert final["metrics"]["llm_calls"] == 3 and final["report"]["measurements"]
+    assert final["metrics"]["llm_calls"] == 4 and final["report"]["measurements"]
 
 
 async def test_ai_can_choose_real_correlation(context):

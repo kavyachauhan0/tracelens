@@ -1,0 +1,1120 @@
+{
+  "version": 2,
+  "workflow": "question-answer-v3",
+  "investigation_id": "edbe125ebec24297b3f37d35edd98466",
+  "question": "Summarise the available measure across groups",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "edbe125ebec24297b3f37d35edd98466",
+      "question": "Summarise the available measure across groups",
+      "max_steps": 3,
+      "provider": "groq",
+      "critic_enabled": true,
+      "timestamp": "2026-12-07T07:27:29.699513+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "evaluation",
+        "source_filename": "ecommerce_orders.csv",
+        "row_count": 600,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "order_id",
+            "duckdb_type": "BIGINT",
+            "role": "identifier",
+            "null_percentage": 0.0,
+            "unique_count": 600,
+            "unique_ratio": 1.0,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "100001",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100002",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100003",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100004",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100005",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100006",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100007",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100008",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100009",
+                "count": 1,
+                "frequency": 0.0017
+              },
+              {
+                "value": "100010",
+                "count": 1,
+                "frequency": 0.0017
+              }
+            ]
+          },
+          {
+            "name": "order_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 240,
+            "unique_ratio": 0.4,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2025-01-02",
+              "max_date": "2025-09-30",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "customer_id",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 186,
+            "unique_ratio": 0.31,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "5013",
+                "count": 9,
+                "frequency": 0.015
+              },
+              {
+                "value": "5052",
+                "count": 9,
+                "frequency": 0.015
+              },
+              {
+                "value": "5152",
+                "count": 8,
+                "frequency": 0.0133
+              },
+              {
+                "value": "5061",
+                "count": 8,
+                "frequency": 0.0133
+              },
+              {
+                "value": "5185",
+                "count": 8,
+                "frequency": 0.0133
+              },
+              {
+                "value": "5051",
+                "count": 7,
+                "frequency": 0.0117
+              },
+              {
+                "value": "5067",
+                "count": 6,
+                "frequency": 0.01
+              },
+              {
+                "value": "5070",
+                "count": 6,
+                "frequency": 0.01
+              },
+              {
+                "value": "5008",
+                "count": 6,
+                "frequency": 0.01
+              },
+              {
+                "value": "5018",
+                "count": 6,
+                "frequency": 0.01
+              }
+            ]
+          },
+          {
+            "name": "product_category",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 6,
+            "unique_ratio": 0.01,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Electronics",
+                "count": 145,
+                "frequency": 0.2417
+              },
+              {
+                "value": "Apparel",
+                "count": 131,
+                "frequency": 0.2183
+              },
+              {
+                "value": "Home & Kitchen",
+                "count": 108,
+                "frequency": 0.18
+              },
+              {
+                "value": "Sports",
+                "count": 90,
+                "frequency": 0.15
+              },
+              {
+                "value": "Books",
+                "count": 68,
+                "frequency": 0.1133
+              },
+              {
+                "value": "Beauty",
+                "count": 58,
+                "frequency": 0.0967
+              }
+            ]
+          },
+          {
+            "name": "quantity",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0083,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "2",
+                "count": 132,
+                "frequency": 0.22
+              },
+              {
+                "value": "4",
+                "count": 131,
+                "frequency": 0.2183
+              },
+              {
+                "value": "1",
+                "count": 116,
+                "frequency": 0.1933
+              },
+              {
+                "value": "5",
+                "count": 113,
+                "frequency": 0.1883
+              },
+              {
+                "value": "3",
+                "count": 108,
+                "frequency": 0.18
+              }
+            ]
+          },
+          {
+            "name": "unit_price",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 597,
+            "unique_ratio": 0.995,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 6.39,
+              "max": 892.95,
+              "mean": 185.5831666666669,
+              "median": 104.095,
+              "std": 211.35843354273533,
+              "p25": 44.5275,
+              "p75": 224.2375
+            }
+          },
+          {
+            "name": "total_amount",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 596,
+            "unique_ratio": 0.9933,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 6.39,
+              "max": 4374.8,
+              "mean": 556.6851499999997,
+              "median": 259.41499999999996,
+              "std": 779.043731435947,
+              "p25": 101.46000000000001,
+              "p75": 621.3625
+            }
+          },
+          {
+            "name": "region",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0083,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "North",
+                "count": 167,
+                "frequency": 0.2783
+              },
+              {
+                "value": "East",
+                "count": 142,
+                "frequency": 0.2367
+              },
+              {
+                "value": "South",
+                "count": 118,
+                "frequency": 0.1967
+              },
+              {
+                "value": "West",
+                "count": 102,
+                "frequency": 0.17
+              },
+              {
+                "value": "Central",
+                "count": 71,
+                "frequency": 0.1183
+              }
+            ]
+          },
+          {
+            "name": "payment_method",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 4,
+            "unique_ratio": 0.0067,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Credit Card",
+                "count": 264,
+                "frequency": 0.44
+              },
+              {
+                "value": "PayPal",
+                "count": 147,
+                "frequency": 0.245
+              },
+              {
+                "value": "Debit Card",
+                "count": 141,
+                "frequency": 0.235
+              },
+              {
+                "value": "Gift Card",
+                "count": 48,
+                "frequency": 0.08
+              }
+            ]
+          },
+          {
+            "name": "is_returned",
+            "duckdb_type": "BOOLEAN",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 2,
+            "unique_ratio": 0.0033,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "false",
+                "count": 561,
+                "frequency": 0.935
+              },
+              {
+                "value": "true",
+                "count": 39,
+                "frequency": 0.065
+              }
+            ]
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T07:27:29.733057+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "unit_price",
+        "candidate_dimension_columns": [
+          "product_category"
+        ]
+      },
+      "timestamp": "2026-12-07T07:27:29.733070+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "evaluation",
+        "metric": "unit_price",
+        "group": "product_category",
+        "action": "overview",
+        "column": null,
+        "columns": []
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T07:27:29.733383+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "unit_price",
+        "group": "product_category",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 600,
+            "valid": 600,
+            "mean": 185.5831666666669,
+            "median": 104.095,
+            "total": 111349.90000000014,
+            "minimum": 6.39,
+            "maximum": 892.95
+          },
+          {
+            "overall": false,
+            "segment": "Electronics",
+            "rows": 145,
+            "valid": 145,
+            "mean": 465.09648275862054,
+            "median": 458.13,
+            "total": 67438.98999999998,
+            "minimum": 44.71,
+            "maximum": 892.95
+          },
+          {
+            "overall": false,
+            "segment": "Apparel",
+            "rows": 131,
+            "valid": 131,
+            "mean": 82.18587786259542,
+            "median": 78.08,
+            "total": 10766.35,
+            "minimum": 10.07,
+            "maximum": 149.81
+          },
+          {
+            "overall": false,
+            "segment": "Home & Kitchen",
+            "rows": 108,
+            "valid": 108,
+            "mean": 137.0076851851852,
+            "median": 132.065,
+            "total": 14796.830000000002,
+            "minimum": 15.54,
+            "maximum": 249.22
+          },
+          {
+            "overall": false,
+            "segment": "Sports",
+            "rows": 90,
+            "valid": 90,
+            "mean": 152.66733333333332,
+            "median": 153.975,
+            "total": 13740.06,
+            "minimum": 12.31,
+            "maximum": 291.0
+          },
+          {
+            "overall": false,
+            "segment": "Books",
+            "rows": 68,
+            "valid": 68,
+            "mean": 26.70117647058823,
+            "median": 25.89,
+            "total": 1815.6799999999996,
+            "minimum": 8.28,
+            "maximum": 44.98
+          },
+          {
+            "overall": false,
+            "segment": "Beauty",
+            "rows": 58,
+            "valid": 58,
+            "mean": 48.13775862068967,
+            "median": 45.045,
+            "total": 2791.9900000000007,
+            "minimum": 6.39,
+            "maximum": 88.21
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T07:27:30.626622+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "evaluation",
+          "metric": "unit_price",
+          "group": "product_category",
+          "action": "overview",
+          "column": null,
+          "columns": []
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "unit_price",
+          "group": "product_category",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 600,
+              "valid": 600,
+              "mean": 185.5831666666669,
+              "median": 104.095,
+              "total": 111349.90000000014,
+              "minimum": 6.39,
+              "maximum": 892.95
+            },
+            {
+              "overall": false,
+              "segment": "Electronics",
+              "rows": 145,
+              "valid": 145,
+              "mean": 465.09648275862054,
+              "median": 458.13,
+              "total": 67438.98999999998,
+              "minimum": 44.71,
+              "maximum": 892.95
+            },
+            {
+              "overall": false,
+              "segment": "Apparel",
+              "rows": 131,
+              "valid": 131,
+              "mean": 82.18587786259542,
+              "median": 78.08,
+              "total": 10766.35,
+              "minimum": 10.07,
+              "maximum": 149.81
+            },
+            {
+              "overall": false,
+              "segment": "Home & Kitchen",
+              "rows": 108,
+              "valid": 108,
+              "mean": 137.0076851851852,
+              "median": 132.065,
+              "total": 14796.830000000002,
+              "minimum": 15.54,
+              "maximum": 249.22
+            },
+            {
+              "overall": false,
+              "segment": "Sports",
+              "rows": 90,
+              "valid": 90,
+              "mean": 152.66733333333332,
+              "median": 153.975,
+              "total": 13740.06,
+              "minimum": 12.31,
+              "maximum": 291.0
+            },
+            {
+              "overall": false,
+              "segment": "Books",
+              "rows": 68,
+              "valid": 68,
+              "mean": 26.70117647058823,
+              "median": 25.89,
+              "total": 1815.6799999999996,
+              "minimum": 8.28,
+              "maximum": 44.98
+            },
+            {
+              "overall": false,
+              "segment": "Beauty",
+              "rows": 58,
+              "valid": 58,
+              "mean": 48.13775862068967,
+              "median": 45.045,
+              "total": 2791.9900000000007,
+              "minimum": 6.39,
+              "maximum": 88.21
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T07:27:30.626645+00:00"
+    },
+    {
+      "event": "PROGRESS",
+      "iteration": 1,
+      "message": "Investigator choosing one follow-up from the baseline evidence.",
+      "timestamp": "2026-12-07T07:27:30.626718+00:00"
+    },
+    {
+      "event": "AI_UNAVAILABLE",
+      "message": "The AI provider was unavailable or returned invalid output. The report uses local calculations and a bounded local follow-up.",
+      "timestamp": "2026-12-07T07:27:30.629396+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "finish",
+        "column": null,
+        "columns": [],
+        "reason": "The baseline already answers the descriptive question."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T07:27:30.629449+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "edbe125ebec24297b3f37d35edd98466",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "Summarise the available measure across groups",
+        "workflow_version": "question-answer-v3",
+        "answer_sentences": [
+          {
+            "id": "local-answer",
+            "text": "Mean unit_price: 185.583 across 600 finite values out of 600 rows. Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145).",
+            "finding_ids": [
+              "c1",
+              "c2"
+            ],
+            "evidence_ids": [
+              "s1"
+            ]
+          }
+        ],
+        "answer_source": "local",
+        "analysis_scope": {
+          "metric": "unit_price",
+          "group": "product_category",
+          "control": null
+        },
+        "ai_status": "local_only",
+        "ai_note": "The AI provider was unavailable or returned invalid output. The report uses local calculations and a bounded local follow-up.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "unit_price",
+            "group": "product_category",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 600,
+                "valid": 600,
+                "mean": 185.5831666666669,
+                "median": 104.095,
+                "total": 111349.90000000014,
+                "minimum": 6.39,
+                "maximum": 892.95
+              },
+              {
+                "overall": false,
+                "segment": "Electronics",
+                "rows": 145,
+                "valid": 145,
+                "mean": 465.09648275862054,
+                "median": 458.13,
+                "total": 67438.98999999998,
+                "minimum": 44.71,
+                "maximum": 892.95
+              },
+              {
+                "overall": false,
+                "segment": "Apparel",
+                "rows": 131,
+                "valid": 131,
+                "mean": 82.18587786259542,
+                "median": 78.08,
+                "total": 10766.35,
+                "minimum": 10.07,
+                "maximum": 149.81
+              },
+              {
+                "overall": false,
+                "segment": "Home & Kitchen",
+                "rows": 108,
+                "valid": 108,
+                "mean": 137.0076851851852,
+                "median": 132.065,
+                "total": 14796.830000000002,
+                "minimum": 15.54,
+                "maximum": 249.22
+              },
+              {
+                "overall": false,
+                "segment": "Sports",
+                "rows": 90,
+                "valid": 90,
+                "mean": 152.66733333333332,
+                "median": 153.975,
+                "total": 13740.06,
+                "minimum": 12.31,
+                "maximum": 291.0
+              },
+              {
+                "overall": false,
+                "segment": "Books",
+                "rows": 68,
+                "valid": 68,
+                "mean": 26.70117647058823,
+                "median": 25.89,
+                "total": 1815.6799999999996,
+                "minimum": 8.28,
+                "maximum": 44.98
+              },
+              {
+                "overall": false,
+                "segment": "Beauty",
+                "rows": 58,
+                "valid": 58,
+                "mean": 48.13775862068967,
+                "median": 45.045,
+                "total": 2791.9900000000007,
+                "minimum": 6.39,
+                "maximum": 88.21
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "Mean unit_price: 185.583 across 600 finite values out of 600 rows.",
+          "Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145)."
+        ],
+        "supporting_evidence": [
+          {
+            "id": "c1",
+            "claim": "Mean unit_price: 185.583 across 600 finite values out of 600 rows.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "id": "c2",
+            "claim": "Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145).",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "association",
+            "factor": "product_category",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+        ],
+        "answer": "Mean unit_price: 185.583 across 600 finite values out of 600 rows. Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145).",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "evaluation",
+              "metric": "unit_price",
+              "group": "product_category",
+              "action": "overview",
+              "column": null,
+              "columns": []
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 1,
+        "by_provider": {
+          "groq": 1
+        },
+        "requests": [
+          {
+            "provider": "groq",
+            "schema": "AnalysisChoice",
+            "success": false,
+            "error_category": "daily_quota_exhausted"
+          }
+        ],
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T07:27:30.629568+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "evaluation",
+          "metric": "unit_price",
+          "group": "product_category",
+          "action": "overview",
+          "column": null,
+          "columns": []
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "unit_price",
+          "group": "product_category",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 600,
+              "valid": 600,
+              "mean": 185.5831666666669,
+              "median": 104.095,
+              "total": 111349.90000000014,
+              "minimum": 6.39,
+              "maximum": 892.95
+            },
+            {
+              "overall": false,
+              "segment": "Electronics",
+              "rows": 145,
+              "valid": 145,
+              "mean": 465.09648275862054,
+              "median": 458.13,
+              "total": 67438.98999999998,
+              "minimum": 44.71,
+              "maximum": 892.95
+            },
+            {
+              "overall": false,
+              "segment": "Apparel",
+              "rows": 131,
+              "valid": 131,
+              "mean": 82.18587786259542,
+              "median": 78.08,
+              "total": 10766.35,
+              "minimum": 10.07,
+              "maximum": 149.81
+            },
+            {
+              "overall": false,
+              "segment": "Home & Kitchen",
+              "rows": 108,
+              "valid": 108,
+              "mean": 137.0076851851852,
+              "median": 132.065,
+              "total": 14796.830000000002,
+              "minimum": 15.54,
+              "maximum": 249.22
+            },
+            {
+              "overall": false,
+              "segment": "Sports",
+              "rows": 90,
+              "valid": 90,
+              "mean": 152.66733333333332,
+              "median": 153.975,
+              "total": 13740.06,
+              "minimum": 12.31,
+              "maximum": 291.0
+            },
+            {
+              "overall": false,
+              "segment": "Books",
+              "rows": 68,
+              "valid": 68,
+              "mean": 26.70117647058823,
+              "median": 25.89,
+              "total": 1815.6799999999996,
+              "minimum": 8.28,
+              "maximum": 44.98
+            },
+            {
+              "overall": false,
+              "segment": "Beauty",
+              "rows": 58,
+              "valid": 58,
+              "mean": 48.13775862068967,
+              "median": 45.045,
+              "total": 2791.9900000000007,
+              "minimum": 6.39,
+              "maximum": 88.21
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T07:27:30.626645+00:00"
+    }
+  ],
+  "report": {
+    "question": "Summarise the available measure across groups",
+    "workflow_version": "question-answer-v3",
+    "answer_sentences": [
+      {
+        "id": "local-answer",
+        "text": "Mean unit_price: 185.583 across 600 finite values out of 600 rows. Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145).",
+        "finding_ids": [
+          "c1",
+          "c2"
+        ],
+        "evidence_ids": [
+          "s1"
+        ]
+      }
+    ],
+    "answer_source": "local",
+    "analysis_scope": {
+      "metric": "unit_price",
+      "group": "product_category",
+      "control": null
+    },
+    "ai_status": "local_only",
+    "ai_note": "The AI provider was unavailable or returned invalid output. The report uses local calculations and a bounded local follow-up.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "unit_price",
+        "group": "product_category",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 600,
+            "valid": 600,
+            "mean": 185.5831666666669,
+            "median": 104.095,
+            "total": 111349.90000000014,
+            "minimum": 6.39,
+            "maximum": 892.95
+          },
+          {
+            "overall": false,
+            "segment": "Electronics",
+            "rows": 145,
+            "valid": 145,
+            "mean": 465.09648275862054,
+            "median": 458.13,
+            "total": 67438.98999999998,
+            "minimum": 44.71,
+            "maximum": 892.95
+          },
+          {
+            "overall": false,
+            "segment": "Apparel",
+            "rows": 131,
+            "valid": 131,
+            "mean": 82.18587786259542,
+            "median": 78.08,
+            "total": 10766.35,
+            "minimum": 10.07,
+            "maximum": 149.81
+          },
+          {
+            "overall": false,
+            "segment": "Home & Kitchen",
+            "rows": 108,
+            "valid": 108,
+            "mean": 137.0076851851852,
+            "median": 132.065,
+            "total": 14796.830000000002,
+            "minimum": 15.54,
+            "maximum": 249.22
+          },
+          {
+            "overall": false,
+            "segment": "Sports",
+            "rows": 90,
+            "valid": 90,
+            "mean": 152.66733333333332,
+            "median": 153.975,
+            "total": 13740.06,
+            "minimum": 12.31,
+            "maximum": 291.0
+          },
+          {
+            "overall": false,
+            "segment": "Books",
+            "rows": 68,
+            "valid": 68,
+            "mean": 26.70117647058823,
+            "median": 25.89,
+            "total": 1815.6799999999996,
+            "minimum": 8.28,
+            "maximum": 44.98
+          },
+          {
+            "overall": false,
+            "segment": "Beauty",
+            "rows": 58,
+            "valid": 58,
+            "mean": 48.13775862068967,
+            "median": 45.045,
+            "total": 2791.9900000000007,
+            "minimum": 6.39,
+            "maximum": 88.21
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "Mean unit_price: 185.583 across 600 finite values out of 600 rows.",
+      "Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145)."
+    ],
+    "supporting_evidence": [
+      {
+        "id": "c1",
+        "claim": "Mean unit_price: 185.583 across 600 finite values out of 600 rows.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "id": "c2",
+        "claim": "Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145).",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "association",
+        "factor": "product_category",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+    ],
+    "answer": "Mean unit_price: 185.583 across 600 finite values out of 600 rows. Across groups, mean unit_price ranges from 26.701 in 'Books' (n=68) to 465.096 in 'Electronics' (n=145).",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "evaluation",
+          "metric": "unit_price",
+          "group": "product_category",
+          "action": "overview",
+          "column": null,
+          "columns": []
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 1,
+    "by_provider": {
+      "groq": 1
+    },
+    "requests": [
+      {
+        "provider": "groq",
+        "schema": "AnalysisChoice",
+        "success": false,
+        "error_category": "daily_quota_exhausted"
+      }
+    ],
+    "steps": 1,
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

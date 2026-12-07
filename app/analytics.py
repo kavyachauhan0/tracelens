@@ -10,8 +10,9 @@ from app.tools import Tool, ToolContext, ToolError, ToolResult, _analytical_rows
 
 class AnalysisChoice(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    action: Literal["finish", "compare", "mix", "correlate"] = "finish"
+    action: Literal["finish", "compare", "mix", "correlate", "associations"] = "finish"
     column: str | None = Field(default=None, max_length=256)
+    columns: list[str] = Field(default_factory=list, max_length=5)
     reason: str = Field(default="The baseline already answers the descriptive question.", max_length=300)
 
 
@@ -20,8 +21,9 @@ class AnalysisParams(BaseModel):
     dataset_id: str
     metric: str | None = None
     group: str | None = None
-    action: Literal["overview", "mix", "correlate"] = "overview"
+    action: Literal["overview", "mix", "correlate", "associations"] = "overview"
     column: str | None = None
+    columns: list[str] = Field(default_factory=list, max_length=5)
 
 
 def is_numeric(col):
@@ -73,13 +75,29 @@ def local_followup(profile, question, scope):
         control = next((c["name"] for c in others), None)
     if control and scope["metric"] and scope["group"]:
         return AnalysisChoice(action="mix", column=control, reason="Check whether the composition of this column tracks the group difference.")
+    if asks_for_factors(question) and scope["metric"]:
+        candidates = association_candidates(profile, scope["metric"])
+        if candidates:
+            return AnalysisChoice(action="associations", columns=candidates[:5], reason="Compare candidate factors against the outcome; group averages alone do not answer this question.")
     return AnalysisChoice()
+
+
+def asks_for_factors(question):
+    return bool(re.search(r"\b(why|associat\w*|factor\w*|explain\w*|relat\w*|driver\w*|influenc\w*|affect\w*)\b", question.lower()))
+
+
+def association_candidates(profile, metric):
+    candidates = [c for c in profile["columns"] if c["name"] != metric and c["role"] not in {"identifier", "datetime"}
+                  and c["unique_count"] > 1 and not re.search(r"(^id$|_id$|^id_)", c["name"], re.I)]
+    numeric = [c["name"] for c in candidates if is_numeric(c)]
+    # Local mode favours measurements over category labels that may encode the outcome.
+    return numeric or [c["name"] for c in candidates if c["unique_count"] <= 12]
 
 
 def _analyse(p: AnalysisParams, context: ToolContext):
     profile = context.get_profile(p.dataset_id).to_llm_json()
     names = {c["name"]: c for c in profile["columns"]}
-    for name in (p.metric, p.group, p.column):
+    for name in (p.metric, p.group, p.column, *p.columns):
         if name is not None and name not in names:
             raise ToolError(f"Unknown column: {name}")
     table = quote_ident(context.store.table_for(p.dataset_id))
@@ -96,6 +114,43 @@ def _analyse(p: AnalysisParams, context: ToolContext):
     metric = quote_ident(p.metric)
     val = f"CASE WHEN isfinite(TRY_CAST({metric} AS DOUBLE)) THEN TRY_CAST({metric} AS DOUBLE) END"
     group = quote_ident(p.group) if p.group else None
+    if p.action == "associations":
+        selected = p.columns or association_candidates(profile, p.metric)[:5]
+        if not selected:
+            raise ToolError("No candidate factor columns are available for this measure.")
+        queries = []
+        for name in dict.fromkeys(selected):
+            col = names[name]
+            if name == p.metric or col["role"] in {"identifier", "datetime"} or re.search(r"(^id$|_id$|^id_)", name, re.I):
+                raise ToolError("Choose explanatory measurements or categories, not the outcome, identifier or date.")
+            x = quote_ident(name)
+            literal = "'" + name.replace("'", "''") + "'"
+            if is_numeric(col):
+                queries.append(f"""SELECT {literal} AS factor, 'numeric' AS factor_type, count(*) AS pairs,
+                    CASE WHEN stddev_pop(v)>0 AND stddev_pop(x)>0 THEN corr(v,x) END AS correlation,
+                    avg(v) FILTER(WHERE x<=q1) AS lower_mean, avg(v) FILTER(WHERE x>=q3) AS upper_mean,
+                    count(*) FILTER(WHERE x<=q1) AS lower_n, count(*) FILTER(WHERE x>=q3) AS upper_n,
+                    max(q1) AS lower_cutoff, max(q3) AS upper_cutoff,
+                    avg(v) FILTER(WHERE x>=q3)-avg(v) FILTER(WHERE x<=q1) AS gap,
+                    NULL::VARCHAR AS lower_group, NULL::VARCHAR AS upper_group
+                    FROM (SELECT *, quantile_cont(x,0.25) OVER() AS q1, quantile_cont(x,0.75) OVER() AS q3
+                      FROM (SELECT {val} AS v, TRY_CAST({x} AS DOUBLE) AS x FROM {table})
+                      WHERE v IS NOT NULL AND isfinite(x))""")
+            else:
+                if col["unique_count"] > 12:
+                    raise ToolError("Factor screening supports at most 12 levels per categorical column.")
+                queries.append(f"""SELECT {literal}, 'categorical', sum(n), NULL::DOUBLE,
+                    min(m), max(m), arg_min(n,m), arg_max(n,m), NULL::DOUBLE, NULL::DOUBLE,
+                    max(m)-min(m), arg_min(g,m), arg_max(g,m)
+                    FROM (SELECT CAST(g AS VARCHAR) AS g, count(*) AS n, avg(v) AS m
+                      FROM (SELECT {val} AS v, {x} AS g FROM {table})
+                      WHERE v IS NOT NULL AND g IS NOT NULL GROUP BY g HAVING count(*)>=5)""")
+        raw = _analytical_rows(context, p.dataset_id, " UNION ALL ".join(f"({q})" for q in queries), limit=5)
+        keys = ["factor", "factor_type", "pairs", "correlation", "lower_mean", "upper_mean", "lower_n", "upper_n", "lower_cutoff", "upper_cutoff", "gap", "lower_group", "upper_group"]
+        rows = [dict(zip(keys, row)) for row in raw]
+        return ToolResult(tool_name="bounded_analysis", success=True, summary="Screened candidate factors using correlations and outcome comparisons.", data={
+            "operation":"associations", "metric":p.metric, "rows":rows,
+            "tested_columns":selected, "method":"Unadjusted pairwise associations; numeric comparisons use the bottom/top factor quartiles. Categorical groups need at least five rows. Rows, not distinct people, are counted; no causal or significance inference."})
     if p.action == "overview":
         # UNION keeps the full-data denominator beside bounded group results.
         stats = "count(*) AS rows, count(v) AS valid, avg(v) AS mean, median(v) AS median, sum(v) AS total, min(v) AS minimum, max(v) AS maximum"
@@ -179,4 +234,20 @@ def computed_claims(observations):
             row = d["rows"][0]
             if row["pearson_r"] is not None:
                 add(f"Pearson correlation between {d['metric']} and {d['column']}: {fmt(row['pearson_r'])} across {row['pairs']:,} finite pairs. Correlation does not establish causation.", o, "association", d["column"])
+        elif d["operation"] == "associations":
+            rows = sorted(d["rows"], key=lambda r:abs(r["correlation"] or 0), reverse=True)
+            for row in rows[:3]:
+                if not row["pairs"] or row["pairs"] < 8 or row["lower_mean"] is None or row["upper_mean"] is None:
+                    continue
+                if row["factor_type"] == "numeric":
+                    if row["correlation"] is None or row["lower_cutoff"] == row["upper_cutoff"]:
+                        continue
+                    add(f"For {row['factor']}, Pearson correlation with {d['metric']} is {fmt(row['correlation'])} across {row['pairs']} records. "
+                        f"The highest quarter (at least {fmt(row['upper_cutoff'])}, n={row['upper_n']}) averages {fmt(row['upper_mean'])} {d['metric']}, "
+                        f"versus {fmt(row['lower_mean'])} in the lowest quarter (at most {fmt(row['lower_cutoff'])}, n={row['lower_n']}); "
+                        f"the upper-minus-lower difference is {fmt(row['gap'])}. This is an unadjusted association, not causation.", o, "association", row["factor"])
+                else:
+                    add(f"By {row['factor']}, average {d['metric']} is {fmt(row['upper_mean'])} for {row['upper_group']!r} (n={row['upper_n']}) "
+                        f"and {fmt(row['lower_mean'])} for {row['lower_group']!r} (n={row['lower_n']}), a difference of {fmt(row['gap'])}. "
+                        "These unadjusted groups each have at least five records; this does not establish causation.", o, "association", row["factor"])
     return claims

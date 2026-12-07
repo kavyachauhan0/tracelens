@@ -31,7 +31,7 @@ GROQ_MAX_COMPLETION_TOKENS=1024
 GROQ_REASONING_EFFORT=low
 LLM_MAX_RETRIES=1
 LLM_REQUEST_TIMEOUT_SECONDS=12
-MAX_LLM_CALLS=3
+MAX_LLM_CALLS=4
 GROQ_FALLBACK_ENABLED=false
 CACHE_ENABLED=true
 APP_ACCESS_TOKEN=
@@ -43,6 +43,11 @@ Keep your own model choice if different. `GROQ_FALLBACK_ENABLED=false` disables 
 `APP_ACCESS_TOKEN` stays blank: no demo password. Keep `.env` private. Restart after configuration changes. A variable set with `$env:LLM_PROVIDER=...` in the current terminal overrides `.env`; `Remove-Item Env:LLM_PROVIDER -ErrorAction SilentlyContinue` removes that terminal override, allowing the file setting to apply.
 
 ## 3. Try the demo
+
+The latest report starts with Your answer: a natural-language explanation with per-sentence evidence links. Findings follow it; raw tables are under Explore calculations and data tables. Old two-request reports remain in history but will not be reused by the new workflow cache. Run a new investigation after restarting and hard-refreshing.
+
+For Students, the question about higher scores now checks candidate factors such as study hours and attendance, rather than stopping after subject averages. A normal AI run uses three requests (analysis choice, answer draft, independent review), with four attempts maximum including repair.
+
 
 1. Choose Ecommerce, then Start investigation. Expected scope: `total_amount` by `region`.
 2. Confirm real measurement tables and the composition follow-up. The investigator normally selects `product_category` for this question.
