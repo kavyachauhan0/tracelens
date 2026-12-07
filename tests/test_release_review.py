@@ -5,7 +5,7 @@ import pytest
 
 from app.agent_engine import AgentLoop
 from app.analytics import resolve_columns
-from app.answering import NarrativeAnswer,validate_narrative
+from app.answering import calculation_issues
 from app.config import Settings
 from app.data import DatasetStore
 from app.llm_schemas import EvidenceItem
@@ -31,37 +31,6 @@ def test_unsupported_scope_is_detected(question):
     assert unsupported_request(question)
 
 
-@pytest.mark.parametrize("sentence,valid",[
-    ("Subject mix fully explains the gap.",False),
-    ("There remains no unexplained difference.",False),
-    ("The mean was 72.84.",True),
-    ("The mean was 72.83.",False),
-])
-def test_overclaims_and_correct_rounding(sentence,valid):
-    fact=EvidenceItem(id="c1",claim="Mean is 72.836. The benchmark is descriptive, not an explanation.",evidence_ids=["s1"])
-    draft=NarrativeAnswer.model_validate({"sentences":[{"text":sentence,"finding_ids":["c1"]}]})
-    assert bool(validate_narrative(draft,[fact]))==valid
-
-
-def test_missing_calculated_fact_citation_is_repaired_without_inventing_values():
-    facts=[EvidenceItem(id="c1",claim="The means range from 10 to 20.",evidence_ids=["s1"]),
-           EvidenceItem(id="c2",claim="The computed difference is 10.5.",evidence_ids=["s2"])]
-    draft=NarrativeAnswer.model_validate({"sentences":[{"text":"The computed difference is 10.5 (c1).","finding_ids":["c1"]}]})
-    result=validate_narrative(draft,facts)
-    assert result[0]["finding_ids"]==["c1","c2"]
-    assert result[0]["evidence_ids"]==["s1","s2"] and "(c1)" not in result[0]["text"]
-    capped=[facts[0],EvidenceItem(id="c2",claim="Among the displayed groups, the highest mean is 10.5.",evidence_ids=["s2"])]
-    unqualified=NarrativeAnswer.model_validate({"sentences":[{"text":"The highest mean is 10.5.","finding_ids":["c1"]}]})
-    assert not validate_narrative(unqualified,capped)
-
-
-def test_rate_difference_units_are_corrected_before_independent_review():
-    facts=[EvidenceItem(id="c1",claim="The benchmark gap is 0.346 percentage points, observed gap 25.938 percentage points, residual 25.592 percentage points.",evidence_ids=["s2"])]
-    draft=NarrativeAnswer.model_validate({"sentences":[{"text":"The benchmark predicts a 0.35% gap; the observed gap is 25.94%, with a 25.59% arithmetic residual.","finding_ids":["c1"]}]})
-    result=validate_narrative(draft,facts)[0]["text"]
-    assert "%" not in result and "percentage" in result and "predicts" not in result
-
-
 def test_outcome_like_grade_label_is_not_ranked_as_an_explanation(tmp_path):
     from app.analytics import computed_claims
     from app.llm_schemas import Observation
@@ -84,7 +53,7 @@ async def test_teacher_overlap_is_reported_even_without_model(tmp_path):
         context=ToolContext(store,settings)
         events=[e async for e in AgentLoop(None,build_default_registry(),settings).run("d","Could subjects account for the difference between teachers?",context,selections={"metric":"score","group":"teacher","control":"subject"})]
         report=events[-1]["report"]
-        assert report["answer_status"]=="limited" and "cannot separate" in report["answer"]
+        assert report["answer_status"]=="limited" and "cannot be separated" in report["answer"]
         mix=report["measurements"][1]
         assert mix["contrast"]["shared_control_levels"]==0
         assert len(mix["warnings"])==2

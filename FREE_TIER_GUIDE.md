@@ -1,17 +1,27 @@
 # Free API behavior
 
-The active workflow normally uses two or three requests (simple non-mean summaries skip the planning request): choose a relevant analysis, write a natural-language answer from the measured facts, then independently review the answer and findings. Calculations stay in controlled code. Each answer sentence references actual findings; unknown references, unsupported numbers and explicit causal overclaims are withheld before critic review. Only critic-accepted AI sentences appear in the final answer. A shared cap of four provider attempts includes JSON repair. Provider requests have a 12-second timeout by default. The application does not enable paid billing or upgrade accounts.
+The displayed answer comes from controlled calculations and a deterministic natural-language renderer. Model calls add analysis selection and advisory review; they do not write numerical answers.
 
-A quota failure does not trigger a long retry loop. The app keeps the baseline and any successful follow-up, marks AI assistance/review as unavailable, and uses a bounded local follow-up where applicable. A process-local cooldown avoids repeatedly contacting a failed provider: normally 30-120 seconds for a transient failure, one hour after daily quota exhaustion. This is a conservative cooldown, not a promise about the provider's actual reset time. A separate critic provider can still have its own quota; this workflow does not attempt another critic after the investigator provider fails.
+| Request type | Normal API calls |
+|---|---:|
+| AI disabled, missing key or provider cooling down | 0 |
+| Unsupported question or unmatched outcome | 0 |
+| Simple summary/ranking | 1 critic request |
+| Explanatory question needing a follow-up | 1 investigator + 1 critic request |
+| Cached completed review | 0 |
 
-Reviewed results are cached for 24 hours, capped at 50 entries, for the same uploaded dataset, question, selected columns and workflow configuration. They are labelled cached and use zero additional calls. A changed dataset fingerprint invalidates the entry. Failed-AI local reports do not get cached as completed AI reviews. Cache/history are temporary on free ephemeral hosting.
+Three attempts is the shared hard ceiling, including one JSON repair when needed. Provider requests have a maximum 12-second timeout by default. Quota errors do not trigger an automatic retry storm, provider/key rotation or a paid upgrade. Code cannot increase your account's actual quota.
 
-To test freely, uncheck Enable AI investigator and critic, run `python -m pytest -q` using the project's virtual environment, or run `python -m eval.reliability`. Those paths compute actual results without calling a model. This tests calculations and failure behavior; it does not prove real-model reasoning quality. Use the opt-in live check for a small real integration test.
+A process-local cooldown follows failures: normally 30-120 seconds for transient failures and one hour after detected daily quota exhaustion. This is a conservative policy, not a promise about the provider reset time. Calculations remain available in that period. The investigator and critic may use the same model with separate prompts and contexts; they still share that provider's quota.
 
-The current student-question live check completed with three requests, 3,917 reported tokens, three accepted answer sentences and zero tool errors in 5.75 seconds. See [the saved evidence](eval/results/question-answer-students/results.md). Earlier two-request ecommerce results are historical; the additional drafting request restores readable question-focused answers.
+Completed reviews are cached for 24 hours with a 50-entry cap. Keys include data content, question, selections, provider/model and workflow version. Changed content invalidates reuse. Failed-AI reports are not cached as successful reviews. Free ephemeral hosting may lose the cache/history/uploads on restart.
 
-The limits of your provider account still apply across other applications and visitors. A public demonstration may exhaust its free quota; useful local analysis continues, but AI features remain unavailable until the provider permits them again. Local Ollama has not been added; it would require running hardware and would not provide a public fallback while your laptop is off.
+The current nine-question screenshot audit used 11 live Groq calls and 15,840 provider-reported input/output tokens. Eight supported answers were identical with and without AI; the ninth request was declined as an unsupported forecast with zero calls. Live calls were deliberately paced; this total is not a guaranteed cost or rate for other data/questions. See [the audit](eval/results/screenshot-review/results.md).
 
-Follow [MANUAL_STEPS.md](MANUAL_STEPS.md) for current `.env` values and deployment.
+To test without spending quota, uncheck Enable AI investigator and critic, run the regression suite, or run `python -m eval.screenshot_review` using the project virtual environment. The `--live` flag explicitly opts in to actual model requests.
 
-The release audit exercised nine final live cases and focused retests using 34 total requests, paced to respect the free token window. See [the audit](eval/results/release-audit/results.md). Unsupported questions and unmatched measures spend no model quota. Cloud builds use the tested Linux dependency lock.
+Public visitors and other applications share your account limits. If the quota runs out, AI review/selection may be unavailable while supported local answers continue. No laptop-hosted Ollama fallback is needed; it would not run while your laptop is off.
+
+Render Free can sleep after idle periods and loses local filesystem changes on restarts/spin-downs. A sleeping or suspended server cannot serve calculations until it is available again. Check [Render's free service limits](https://render.com/docs/free) and [your Groq limits](https://console.groq.com/docs/rate-limits) before publication. A free-plan demo is possible within its allowances; code does not guarantee zero account charges under every billing configuration.
+
+Follow [MANUAL_STEPS.md](MANUAL_STEPS.md) for current settings and publication steps.

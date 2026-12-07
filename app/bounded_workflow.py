@@ -5,8 +5,8 @@ import logging
 import uuid
 from datetime import datetime, timezone
 
-from app.analytics import AnalysisChoice, computed_claims, local_followup, resolve_columns
-from app.answering import write_answer, validate_narrative, narrative_claims, local_answer, add_comparison_context
+from app.analytics import AnalysisChoice, computed_claims, local_followup, resolve_columns, asks_for_factors
+from app.answering import computed_answer, calculation_issues, narrative_claims
 from app.critic import Critic
 from app.llm_client import LLMClient
 from app.llm_schemas import FinalReport, Observation, WORKFLOW_VERSION
@@ -31,7 +31,7 @@ def save_trace(settings, run_id, question, events, report, metrics):
 
 def bounded_settings(settings):
     # Hard caps apply even when an older .env still contains the old loop budgets.
-    return settings.model_copy(update={"llm_max_retries": 1, "max_llm_calls": 4,
+    return settings.model_copy(update={"llm_max_retries": 1, "max_llm_calls": 3,
         "groq_fallback_enabled": False, "llm_request_timeout_seconds": min(12, settings.llm_request_timeout_seconds),
         "groq_max_completion_tokens": min(1024, settings.groq_max_completion_tokens)})
 
@@ -67,6 +67,10 @@ class AgentLoop:
             unsupported = "I could not confidently match the requested outcome to a numeric or boolean column. Choose Measure under analysis columns, then rerun so I do not answer using the wrong outcome."
         if scope.get("control") and scope["statistic"] != "mean":
             unsupported = "The composition benchmark compares means or binary rates. Remove the control selection to request a total, count or median."
+        if not unsupported and len(scope.get("requested_factors",[]))>5:
+            unsupported = "This demo screens at most five factors per question. Ask about up to five named factors at a time."
+        if not unsupported and scope["metric"] and scope["statistic"]=="mean" and asks_for_factors(question) and local_followup(profile,question,scope).action=="finish":
+            unsupported = "There are no eligible factor columns for this outcome. Identifier/date-only fields cannot explain it. Upload additional measurements or ask for an outcome summary."
         if unsupported:
             report=FinalReport(question=question,analysis_scope=scope,answer=unsupported,answer_status="needs_selection" if scope.get("needs_metric_selection") and not unsupported_request(question) else "unsupported",
                 answer_source="scope_notice",ai_status="not_requested",ai_note="No model request was made for this unsupported question.",
@@ -105,6 +109,11 @@ class AgentLoop:
                 params = {"dataset_id": dataset_id, "metric": scope["metric"], "group": group or scope["group"], "action": action, "column": column, "columns":columns or [],"statistic":scope["statistic"]}
                 yield event("TOOL_CALL", step_id=step_id, tool="bounded_analysis", parameters=params, reasoning="Compute validated aggregates from the selected CSV.", iteration=len(observations)+1)
                 result = await asyncio.to_thread(self.registry.invoke, "bounded_analysis", params, context=tool_context)
+                if result.success and result.data:
+                    issues = calculation_issues(result.data)
+                    if issues:
+                        result = result.model_copy(update={"success":False,"data":None,
+                            "summary":"Calculation consistency checks failed: "+"; ".join(issues)})
                 observation = Observation(step_id=step_id, tool="bounded_analysis", parameters=params,
                     success=result.success, result_summary=result.summary, data=result.data, truncated=result.truncated)
                 observations.append(observation)
@@ -119,7 +128,7 @@ class AgentLoop:
             if ai_ok and unavailable(self.planner.llm.settings):
                 ai_ok = False
                 ai_note = "The provider is cooling down after an earlier failure. Local calculations remain available."
-            if ai_ok and observations[0].success and scope["statistic"]=="mean":
+            if ai_ok and observations[0].success and fallback_choice.action!="finish":
                 yield event("PROGRESS", iteration=1, message="Investigator choosing one follow-up from the baseline evidence.")
                 # Only column metadata and bounded aggregates go to the model.
                 payload = {"question": question, "scope": scope, "columns": [{k:c[k] for k in ("name", "duckdb_type", "role", "unique_count")} for c in profile["columns"]],
@@ -137,6 +146,8 @@ class AgentLoop:
                     yield event("AI_UNAVAILABLE", message=ai_note)
             if scope.get("control") and scope["metric"] and scope["group"]:
                 choice = AnalysisChoice(action="mix", column=scope["control"], reason="Use the explicitly selected control column.")
+            elif len(scope.get("requested_factors",[]))>=2:
+                choice = AnalysisChoice(action="associations",columns=scope["requested_factors"][:5],reason="Check the factors explicitly named in the question.")
             elif fallback_choice.action!="finish" and (choice.action=="finish" or fallback_choice.action=="associations" and choice.action=="compare"):
                 choice = fallback_choice
             yield event("ANALYSIS_CHOICE", choice=choice.model_dump(), ai_selected=ai_status == "investigator_only")
@@ -148,26 +159,13 @@ class AgentLoop:
                 if not observations[-1].success:
                     limitations.append("The selected follow-up could not run. Baseline measurements are retained; inspect Evidence for the validation error.")
             claims = computed_claims(observations)
-            answer_sentences, answer_source = [], "local"
-            if ai_ok and claims and self.settings.critic_enabled:
-                yield event("PROGRESS", message="Writing a direct answer from the measured findings.", percent=75)
-                try:
-                    draft = await write_answer(self.planner.llm, question, scope, claims)
-                    answer_sentences = validate_narrative(draft, claims)
-                    if answer_sentences:
-                        answer_source = "ai_draft"
-                except Exception as exc:
-                    logger.info("Answer drafting unavailable: %s", type(exc).__name__)
-                    record_failure(self.planner.llm.settings, exc)
-                    ai_ok = False
-                    ai_note = "AI answer drafting was unavailable. The answer below is a local explanation of measured findings, without independent AI review."
-            if not answer_sentences:
-                answer_sentences = local_answer(question, observations, claims)
-            answer_sentences=add_comparison_context(answer_sentences,observations,claims)
-            answer_claims = narrative_claims(answer_sentences)
+            answer_sentences = computed_answer(question, scope, observations, claims)
+            answer_source = "computed"
+            answer_fact_ids={key for sentence in answer_sentences for key in sentence["finding_ids"]}
+            review_targets=[claim for claim in claims if claim.id in answer_fact_ids]
             reviewed, reviews = [], []
             if ai_ok and self.settings.critic_enabled and claims:
-                yield event("REPORT_STARTED", message="Independent critic reviewing the computed findings.")
+                yield event("REPORT_STARTED", message="Independent critic reviewing calculations and interpretation limits.")
                 try:
                     critic = self.critic
                     if critic is None:
@@ -179,27 +177,24 @@ class AgentLoop:
                         if unavailable(critic_settings):
                             raise RuntimeError("Critic provider cooldown")
                         critic = Critic(LLMClient(critic_settings, metrics=metrics))
-                    verdicts = await critic.review([*claims, *answer_claims], observations)
+                    verdicts = await critic.review([*review_targets, *narrative_claims(answer_sentences)], observations)
                     reviews = [v.model_dump() for v in verdicts.values()]
-                    reviewed = [c for c in claims if verdicts[c.id].verdict == "accept"]
-                    accepted_ids={c.id for c in reviewed}
-                    answer_sentences = [s for s in answer_sentences if verdicts[s["id"]].verdict == "accept" and set(s["finding_ids"]).issubset(accepted_ids)]
-                    answer_source = "ai_reviewed" if answer_source == "ai_draft" else "local_reviewed"
+                    reviewed = [c for c in review_targets if verdicts[c.id].verdict == "accept"]
                     ai_status = "reviewed"
-                    ai_note = f"Independent critic checked the answer and accepted {len(reviewed)} of {len(claims)} supporting findings."
-                    yield event("CRITIC_REVIEW", reviews=reviews, accepted=len(reviewed), total=len(claims))
+                    flags = sum(v.verdict != "accept" for v in verdicts.values())
+                    ai_note = "Answer calculated directly from the data; arithmetic checks passed. " + (
+                        f"The AI critic raised {flags} advisory comments; see Activity. AI feedback can be mistaken."
+                        if flags else "The AI critic returned no additional concerns.")
+                    yield event("CRITIC_REVIEW", reviews=reviews, accepted=len(reviewed), total=len(review_targets))
                 except Exception as exc:
                     logger.info("Critic unavailable: %s", type(exc).__name__)
-                    if 'critic_settings' in locals():
-                        record_failure(critic_settings, exc)
-                    ai_note = "AI investigator completed; independent critic was unavailable. Findings are locally computed and have no completed AI review."
-                    answer_sentences = local_answer(question, observations, claims)
-                    answer_source = "local"
+                    record_failure(critic.llm.settings if critic is not None else bounded_settings(self.settings), exc)
+                    ai_note = "Answer calculated directly from the data; arithmetic checks passed. AI review was unavailable."
                     yield event("AI_UNAVAILABLE", message=ai_note)
-            elif ai_status == "investigator_only" and not self.settings.critic_enabled:
-                ai_note = "AI investigator selected the follow-up. Independent critic is disabled; findings are locally computed."
-                answer_sentences = local_answer(question, observations, claims)
-                answer_source = "local"
+            else:
+                ai_note = "Answer calculated directly from the data; arithmetic checks passed. " + (
+                    "AI review is disabled." if not self.settings.critic_enabled else
+                    "AI review was not requested or is unavailable.")
             for o in observations:
                 if o.truncated:
                     limitations.append("Only the 12 largest groups by row count are displayed. Their extrema are not rankings of all groups.")
@@ -211,21 +206,22 @@ class AgentLoop:
                     limitations.append(f"Mix comparison excludes {o.data['excluded_rows']} rows with missing group/control or non-finite measure. Pooled control-level means are a descriptive benchmark, not an adjusted causal effect.")
                 if o.success and o.data.get("operation") == "associations":
                     limitations.append("Factor comparisons are unadjusted and may share confounders. Counts refer to records; repeated people or entities are not independent samples. Derived outcome labels may not be meaningful explanations.")
-            if any(r["verdict"] != "accept" for r in reviews):
-                limitations.append("Some computed findings were not accepted by the critic. Read its reasons before interpreting those comparisons.")
-            warning_observations=[o for o in observations if o.success and o.data and o.data.get("warnings")]
-            for o in warning_observations:
+            analysis_notes = list(dict.fromkeys(note for o in observations if o.success and o.data
+                                                for note in o.data.get("warnings",[]) if o.data.get("operation")!="mix"))
+            hard_warnings = [o for o in observations if o.success and o.data and o.data.get("operation")=="mix" and o.data.get("warnings")]
+            for o in hard_warnings:
                 limitations.extend(o.data["warnings"])
-                # Essential interpretation limits are guaranteed even if both models miss them.
-                ids=[c.id for c in claims if o.step_id in c.evidence_ids and c.kind=="observation"]
-                import re
-                if o.data.get("operation")=="mix" and answer_sentences and not any(re.search(r"cannot (be )?separate|cannot distinguish|can't distinguish|confounded|no (shared|overlap)",s["text"],re.I) for s in answer_sentences):
-                    text=f"The compared groups share no {o.data['control']} levels, so their group and control differences cannot be separated; a matching benchmark can occur by construction."
-                    answer_sentences.append({"id":"scope-caveat","text":text,"finding_ids":ids,"evidence_ids":[o.step_id]})
+            cited_ids = {key for sentence in answer_sentences for key in sentence["finding_ids"]}
+            published = [claim for claim in claims if claim.id in cited_ids]
+            followup_unanswered = len(observations)>1 and not any(observations[-1].step_id in sentence["evidence_ids"] for sentence in answer_sentences)
+            if followup_unanswered:
+                limitations.append("The follow-up did not yield a usable comparison; the answer covers baseline measurements only.")
             report = FinalReport(question=question, analysis_scope=scope, ai_status=ai_status, ai_note=ai_note,
-                answer_status="limited" if warning_observations or any(not o.success or o.truncated for o in observations) or any(r["verdict"]!="accept" for r in reviews) else "answered" if answer_sentences else "insufficient_evidence",
+                answer_status="limited" if followup_unanswered or hard_warnings or any(not o.success or o.truncated for o in observations) else "answered" if answer_sentences else "insufficient_evidence",
                 answer_sentences=answer_sentences, answer_source=answer_source,
-                supporting_evidence=claims, confirmed_findings=[c.claim for c in claims], reviewed_evidence=reviewed,
+                supporting_evidence=published, confirmed_findings=[c.claim for c in published], reviewed_evidence=reviewed,
+                analysis_notes=analysis_notes, calculation_validation={"status":"passed" if answer_sentences else "no_results",
+                    "observations_checked":sum(o.success for o in observations)},
                 measurements=[{"step_id":o.step_id, **o.data} for o in observations if o.success and o.data],
                 answer=" ".join(s["text"] for s in answer_sentences) or "I could not establish a supported answer to this question. The measurements below show what was checked.", limitations=limitations, critic_reviews=reviews,
                 confidence="moderate" if reviewed else "low", conclusion="evidence_found" if claims else "inconclusive",

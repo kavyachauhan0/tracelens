@@ -1,0 +1,191 @@
+[
+  {
+    "case": "students_average",
+    "dataset": "student_grades",
+    "level": "easy",
+    "question": "What is the average score, and which subject has the highest average score?",
+    "passed": true,
+    "failures": [],
+    "answer": "The overall average for score is 69.424 across 450 valid records. English has the highest average at 70.433.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.83,
+    "investigation_id": "ab2488404d4a452fb8a768b7db2e81c8"
+  },
+  {
+    "case": "students_factors",
+    "dataset": "student_grades",
+    "level": "hard",
+    "question": "How are study hours and attendance associated with scores? Compare the highest and lowest quartile groups and explain the limitations.",
+    "passed": true,
+    "failures": [],
+    "answer": "Study hours per week has a positive linear association with score (Pearson r=0.33). Records at or above 8.3 average 72.836, versus 66.474 at or below 3.5; the upper-minus-lower difference is 6.362. These groups contain 125 and 115 records respectively. Attendance percentage has little linear association with score (Pearson r=0.059). Records at or above 91.2 average 69.378, versus 68.773 at or below 83; the upper-minus-lower difference is 0.605. These groups contain 115 and 115 records respectively. These are unadjusted associations, not causal effects. Quartile-cutoff groups include tied values, so they need not contain exactly a quarter of the records. Repeated records may belong to the same person or entity.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 1.38,
+    "investigation_id": "b0a882106eeb4096825f9e29ac4a22fb"
+  },
+  {
+    "case": "teachers",
+    "dataset": "student_grades",
+    "level": "hard",
+    "question": "Could subject mix account for average score differences between teachers? Compare the observed gap with the benchmark and explain what cannot be concluded.",
+    "passed": true,
+    "failures": [],
+    "answer": "Mr. Evans averages 70.433 for score, compared with 67.754 for Ms. Foster. The observed gap is 2.679. The subject mix benchmark gives a gap of 2.679, leaving an arithmetic residual of 0. These groups share no subject levels, so their group and control differences cannot be separated. The matching benchmark is circular because each group supplies its own control-level mean. This cannot establish effectiveness or the cause of the difference.",
+    "answer_status": "limited",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 1.56,
+    "investigation_id": "531867aa4a5849b8a655d018a30762a0"
+  },
+  {
+    "case": "region_totals",
+    "dataset": "ecommerce_orders",
+    "level": "easy",
+    "question": "What is the total total_amount by region? Which region contributes the most?",
+    "passed": true,
+    "failures": [],
+    "answer": "The overall total for total amount is 334,011.09 across 600 valid records. North has the highest total at 106,188.36, representing 31.792% of the overall total. The region breakdown is North: 106,188.36; East: 78,083.68; South: 60,966.24; West: 50,549.02; Central: 38,223.79.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.86,
+    "investigation_id": "138a87af1b154700874d13850e2a4d09"
+  },
+  {
+    "case": "region_mix",
+    "dataset": "ecommerce_orders",
+    "level": "hard",
+    "question": "How does average total_amount vary by region, and how does the product-category mix benchmark compare with the observed gap?",
+    "passed": true,
+    "failures": [],
+    "answer": "North averages 635.858 for total amount, compared with 495.579 for West. The observed gap is 140.28. The product category mix benchmark gives a gap of 72.749, leaving an arithmetic residual of 67.53. This is a descriptive composition benchmark. It does not establish why the difference exists or rule out other influences.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 2,
+      "tool_calls": 2,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 1.61,
+    "investigation_id": "caca4a04706b4d10b87455389ca774e8"
+  },
+  {
+    "case": "missing_tickets",
+    "dataset": "support_tickets",
+    "level": "easy",
+    "question": "How many tickets have missing resolution_time_hours, and what percentage of all tickets does that represent?",
+    "passed": true,
+    "failures": [],
+    "answer": "There are 139 records with missing resolution time hours, representing 27.8% of all 500 records.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.8,
+    "investigation_id": "0af5da1ffa884313906da0b34e6c3ab5"
+  },
+  {
+    "case": "churn",
+    "dataset": "subscription_churn",
+    "level": "easy",
+    "question": "What percentage of subscriptions have churned?",
+    "passed": true,
+    "failures": [],
+    "answer": "The overall rate is 22.714%: 159 of 700 valid records have a true outcome for is churned.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.76,
+    "investigation_id": "2b3fae6f67d54e58837f5862483cae35"
+  },
+  {
+    "case": "traffic",
+    "dataset": "website_traffic",
+    "level": "easy",
+    "question": "Which Traffic Source has the highest average Conversions? Does this establish that the source causes more conversions?",
+    "passed": true,
+    "failures": [],
+    "answer": "The overall average for Conversions is 117.762 across 365 valid records. Paid Ads has the highest average at 125.222. These descriptive results do not establish causation or independent effectiveness.",
+    "answer_status": "answered",
+    "ai_status": "local_only",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.79,
+    "investigation_id": "198efb21dab94dcd934fb272704c01c6"
+  },
+  {
+    "case": "forecast",
+    "dataset": "subscription_churn",
+    "level": "unsupported",
+    "question": "Predict next month's Conversions.",
+    "passed": true,
+    "failures": [],
+    "answer": "This demo does not fit predictive models or forecast future values. Ask for a current-data comparison or association instead.",
+    "answer_status": "unsupported",
+    "ai_status": "not_requested",
+    "metrics": {
+      "llm_calls": 0,
+      "by_provider": {},
+      "steps": 0,
+      "tool_calls": 0,
+      "tool_errors": 0,
+      "cache_hit": false
+    },
+    "seconds": 0.04,
+    "investigation_id": "b16da17db45e468d8f17547aa4148f3e"
+  }
+]

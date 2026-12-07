@@ -1,64 +1,130 @@
-import asyncio
+"""Exact screenshot questions, independent CSV checks and adversarial AI reviews."""
+import csv
 import json
 from pathlib import Path
-
 import pytest
+from app.agent_engine import AgentLoop, Planner
+from app.answering import calculation_issues
+from app.config import Settings
+from app.critic import Critic
+from app.data import DatasetStore
+from app.llm_client import LLMClient
+from app.llm_providers import LLMProvider
+from app.tools import ToolContext, build_default_registry
+from eval.release_review import verify
 
-from app.answering import NarrativeAnswer, validate_narrative
-from app.llm_schemas import EvidenceItem
+from eval.screenshot_cases import CASES
 
+class RejectEverything(LLMProvider):
+    name="groq"
+    def __init__(self): self.calls=[]
+    async def complete_json(self,**kwargs):
+        self.calls.append(kwargs["schema_name"])
+        if kwargs["schema_name"]=="AnalysisChoice": return json.dumps({"action":"finish","reason":"Baseline enough"})
+        assert kwargs["schema_name"]=="CriticResponse"
+        from app.llm_providers import _find_first_json_object
+        batch=_find_first_json_object(kwargs["user_prompt"],required_key="claims")
+        return json.dumps({"reviews":[{"claim_id":x["claim"]["id"],"verdict":"needs_more_evidence","reason":"Only the overall total is provided."} for x in batch["claims"]]})
 
-@pytest.mark.parametrize("text,ids,valid", [
-    ("The measured average is 72.836.",["c1"],True),
-    ("The measured average is 9999.",["c1"],False),
-    ("More studying causes better scores.",["c1"],False),
-    ("The measured average is 72.836.",["invented"],False),
-])
-def test_narration_requires_known_facts_and_supported_numbers(text,ids,valid):
-    facts=[EvidenceItem(id="c1",claim="The average is 72.836 from 450 rows.",evidence_ids=["s2"])]
-    draft=NarrativeAnswer.model_validate({"sentences":[{"text":text,"finding_ids":ids}]})
-    assert bool(validate_narrative(draft,facts))==valid
-
-
-async def test_student_question_checks_study_and_attendance_and_cites_answer(tmp_path):
-    from app.agent_engine import AgentLoop,Planner
-    from app.config import Settings
-    from app.critic import Critic
-    from app.data import DatasetStore
-    from app.llm_client import LLMClient
-    from app.llm_providers import LLMProvider
-    from app.tools import ToolContext,build_default_registry
-    from app.provider_health import _cooldowns
-    _cooldowns.clear()
-    class Provider(LLMProvider):
-        name="groq"
-        async def complete_json(self, **kwargs):
-            schema=kwargs["schema_name"]
-            if schema=="AnalysisChoice":
-                # Reproduces the old premature finish after subject averages.
-                return '{"action":"finish","reason":"Subjects were compared."}'
-            payload=json.loads(kwargs["user_prompt"].split("\nEvidence is keyed")[0])
-            if schema=="NarrativeAnswer":
-                ids=[f["id"] for f in payload["computed_findings"] if "study_hours_per_week" in f["text"] or "attendance_percentage" in f["text"]]
-                return json.dumps({"sentences":[{"text":"More weekly study time was associated with higher scores, while attendance had a much weaker relationship. These observations do not prove causation.","finding_ids":ids}]})
-            return json.dumps({"reviews":[{"claim_id":c["claim"]["id"],"verdict":"accept","reason":"Supported by the measured associations."} for c in payload["claims"]]})
-    settings=Settings(_env_file=None,llm_provider="groq",cache_enabled=False,trace_dir=tmp_path/"traces",sandbox_dir=tmp_path/"sandbox")
-    store=DatasetStore()
+async def investigate(case,tmp_path,provider=None):
+    settings=Settings(_env_file=None,llm_provider="groq" if provider else "mock",groq_api_key="unused",cache_enabled=False,trace_dir=tmp_path/"traces",sandbox_dir=tmp_path/"sandbox")
+    store=DatasetStore();store.load_csv("d",Path("sample_data")/f"{case['dataset']}.csv")
     try:
-        store.load_csv("students",Path("sample_data/student_grades.csv"))
-        client=LLMClient(settings,primary=Provider())
-        critic=Critic(LLMClient(settings,primary=Provider(),metrics=client.metrics))
-        loop=AgentLoop(Planner(client),build_default_registry(),settings,critic)
-        events=[e async for e in loop.run("students","What is associated with higher student scores?",ToolContext(store,settings))]
+        planner=critic=None
+        if provider:
+            client=LLMClient(settings,primary=provider);planner=Planner(client)
+            critic=Critic(LLMClient(settings,primary=provider,metrics=client.metrics))
+        events=[e async for e in AgentLoop(planner,build_default_registry(),settings,critic=critic).run("d",case["question"],ToolContext(store,settings),selections=case.get("selections"))]
+        return events[-1]
+    finally:store.con.close()
+
+@pytest.mark.parametrize("case",CASES,ids=lambda c:c["id"])
+async def test_exact_screenshot_answers_against_independent_csv(case,tmp_path):
+    final=await investigate(case,tmp_path);report=final["report"]
+    with (Path("sample_data")/f"{case['dataset']}.csv").open(encoding="utf-8") as f:raw=list(csv.DictReader(f))
+    assert not verify(case,report,raw)
+    for expected in case["required"]:assert expected in report["answer"],report["answer"]
+    assert final["metrics"]["llm_calls"]==0
+    if not case.get("status"): assert report["calculation_validation"]["status"]=="passed"
+
+@pytest.mark.parametrize("case",CASES[:-1],ids=lambda c:c["id"])
+async def test_wrong_critic_cannot_delete_or_change_calculated_answers(case,tmp_path):
+    local=await investigate(case,tmp_path/"local")
+    provider=RejectEverything();ai=await investigate(case,tmp_path/"ai",provider)
+    assert ai["report"]["answer"]==local["report"]["answer"]
+    assert ai["report"]["answer_sentences"]==local["report"]["answer_sentences"]
+    assert ai["report"]["answer_source"]=="computed"
+    assert ai["report"]["ai_status"]=="reviewed"
+    assert "advisory" in ai["report"]["ai_note"]
+    assert 1<=len(provider.calls)<=2 and "NarrativeAnswer" not in provider.calls
+
+async def test_named_factors_limit_investigation_to_requested_columns(tmp_path):
+    report=(await investigate(CASES[1],tmp_path))["report"]
+    assert {r["factor"] for r in report["measurements"][1]["rows"]}=={"study_hours_per_week","attendance_percentage"}
+    assert "grade_letter" not in report["answer"]
+
+async def test_runtime_arithmetic_check_detects_tampered_values(tmp_path):
+    report=(await investigate(CASES[0],tmp_path))["report"]
+    data=report["measurements"][0]
+    assert calculation_issues(data)==[]
+    data["rows"][0]["mean"]=9999
+    assert "mean/total mismatch" in calculation_issues(data)
+    assert calculation_issues({"operation":"overview","rows":[{}]})
+
+
+async def test_inconsistent_tool_output_is_withheld(tmp_path):
+    from app.tools import ToolResult
+    class BrokenRegistry:
+        def invoke(self,*args,**kwargs):
+            return ToolResult(tool_name="bounded_analysis",success=True,summary="bad",data={"operation":"overview","rows":[{}]})
+    settings=Settings(_env_file=None,cache_enabled=False,trace_dir=tmp_path/"traces")
+    store=DatasetStore();store.load_csv("d",Path("sample_data/student_grades.csv"))
+    try:
+        events=[e async for e in AgentLoop(None,BrokenRegistry(),settings).run("d","What is the average score?",ToolContext(store,settings))]
+        final=events[-1]
+        assert final["metrics"]["tool_errors"]==1
+        assert final["report"]["measurements"]==[] and final["report"]["answer_sentences"]==[]
+        assert final["report"]["calculation_validation"]["status"]=="no_results"
+    finally:store.con.close()
+
+
+async def test_binary_association_rates_and_gaps_have_distinct_units(tmp_path):
+    path=tmp_path/"rates.csv"
+    path.write_text("plan,is_churned\n"+"a,true\n"*8+"b,false\n"*8,encoding="utf-8")
+    store=DatasetStore();store.load_csv("d",path)
+    settings=Settings(_env_file=None,cache_enabled=False,trace_dir=tmp_path/"traces")
+    try:
+        events=[e async for e in AgentLoop(None,build_default_registry(),settings).run("d","How is plan associated with is_churned?",ToolContext(store,settings))]
         report=events[-1]["report"]
-        assert "study" in report["answer"] and "attendance" in report["answer"]
-        assert "History" not in report["answer"] and "English" not in report["answer"]
-        assert report["answer_source"]=="ai_reviewed" and report["answer_sentences"][0]["evidence_ids"]==["s2"]
-        assert events[-1]["metrics"]["llm_calls"]==3
-        factors=report["measurements"][1]["rows"]
-        study=next(r for r in factors if r["factor"]=="study_hours_per_week")
-        assert study["upper_mean"]==pytest.approx(72.836,abs=.001)
-        assert study["lower_mean"]==pytest.approx(66.474,abs=.001)
-    finally:
-        store.con.close()
-        _cooldowns.clear()
+        assert "100%" in report["answer"] and "0%" in report["answer"] and "100 percentage points" in report["answer"]
+        assert any("100 percentage points" in c["claim"] for c in report["supporting_evidence"])
+    finally:store.con.close()
+
+
+async def test_all_five_requested_factors_can_have_cited_answers(tmp_path):
+    path=tmp_path/"five.csv"
+    path.write_text("score,alpha,beta,gamma,delta,epsilon\n"+"".join(f"{i+.1},{i+.2},{i*2+.3},{i*3+.4},{i*4+.5},{i*5+.6}\n" for i in range(20)),encoding="utf-8")
+    store=DatasetStore();store.load_csv("d",path)
+    settings=Settings(_env_file=None,cache_enabled=False,trace_dir=tmp_path/"traces")
+    try:
+        question="How are alpha, beta, gamma, delta and epsilon associated with score?"
+        events=[e async for e in AgentLoop(None,build_default_registry(),settings).run("d",question,ToolContext(store,settings))]
+        report=events[-1]["report"]
+        for factor in ["alpha","beta","gamma","delta","epsilon"]:
+            assert factor in report["answer"].lower()
+        assert len(report["supporting_evidence"])==5
+    finally:store.con.close()
+
+
+async def test_no_eligible_factors_declines_instead_of_substituting_a_mean(tmp_path):
+    path=tmp_path/"identifiers.csv"
+    path.write_text("score,row_id\n"+"".join(f"{i+.5},{i}\n" for i in range(20)),encoding="utf-8")
+    store=DatasetStore();store.load_csv("d",path)
+    settings=Settings(_env_file=None,cache_enabled=False,trace_dir=tmp_path/"traces")
+    try:
+        events=[e async for e in AgentLoop(None,build_default_registry(),settings).run("d","Which factors are associated with score?",ToolContext(store,settings))]
+        final=events[-1]
+        assert final["report"]["answer_status"]=="unsupported"
+        assert "eligible factor" in final["report"]["answer"]
+        assert final["metrics"]["llm_calls"]==0 and final["metrics"]["tool_calls"]==0
+    finally:store.con.close()

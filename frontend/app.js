@@ -236,7 +236,7 @@ function table(rows) {
 }
 function groupChart(groups) {
   const max = Math.max(...groups.map(g=>Math.abs(g.mean)),1);
-  return `<div class="chart" role="img" aria-label="Group means; negative values are labeled with their sign">${groups.slice(0,10).map(g=>`<div class="chart-row"><span class="chart-label" title="${esc(g.group)}">${esc(g.group)}</span><div class="bar-track"><div class="bar" style="width:${Math.max(1,Math.min(100,Math.abs(g.mean)/max*100))}%"></div></div><span>${esc(number(g.mean))}</span></div>`).join("")}</div>`;
+  return `<div class="chart" role="img" aria-label="Group values for the requested statistic; signs are shown in labels">${groups.slice(0,10).map(g=>`<div class="chart-row"><span class="chart-label" title="${esc(g.group)}">${esc(g.group)}</span><div class="bar-track"><div class="bar" style="width:${Math.max(1,Math.min(100,Math.abs(g.mean)/max*100))}%"></div></div><span>${esc(number(g.mean))}</span></div>`).join("")}</div>`;
 }
 function renderEvidence() {
   $("evidence-empty").classList.toggle("hidden",evidence.length>0); $("evidence-count").textContent = evidence.length;
@@ -252,27 +252,33 @@ function renderEvidence() {
 }
 function renderCritic(reviews, enabled) {
   const choices = new Set(["accept","reject","needs_more_evidence"]);
-  $("critic-content").innerHTML = `<p class="report-section-title">Independent critic</p>${!enabled ? '<p class="muted">Disabled for this run.</p>' : reviews.map(r=>`<div class="critic-item"><span class="status verdict-${choices.has(r.verdict)?r.verdict:"needs_more_evidence"}">${esc(r.verdict.replaceAll("_"," "))}</span> <strong>${esc(r.claim_id)}</strong><p>${esc(r.reason)}</p>${r.requested_analysis?`<p>${esc(r.requested_analysis)}</p>`:""}</div>`).join("") || '<p class="muted">No claims to review.</p>'}`;
+  $("critic-content").innerHTML = `<p class="report-section-title">AI review notes (advisory)</p>${!enabled ? '<p class="muted">Disabled for this run.</p>' : reviews.map(r=>`<div class="critic-item"><span class="status verdict-${choices.has(r.verdict)?r.verdict:"needs_more_evidence"}">${esc(r.verdict.replaceAll("_"," "))}</span> <strong>${esc(r.claim_id)}</strong><p>${esc(r.reason)}</p>${r.requested_analysis?`<p>${esc(r.requested_analysis)}</p>`:""}</div>`).join("") || '<p class="muted">No claims to review.</p>'}`;
 }
 function renderReport(value, metrics = {}) {
+  if (config.workflow_version && value.workflow_version !== config.workflow_version) {
+    $("empty-state").classList.add("hidden");
+    $("report-content").innerHTML = `<h2>Previous version report</h2><p>This saved investigation used an older answer workflow. Run the question again to get the current calculated answer.</p><p class="answer-question">${esc(value.question)}</p>`;
+    return;
+  }
   $("empty-state").classList.add("hidden"); $("stat-claims").textContent = value.supporting_evidence?.length || 0;
   const cited = new Set((value.answer_sentences || []).flatMap(s=>s.finding_ids || []));
   const claims = [...(value.supporting_evidence || [])].sort((a,b)=>Number(cited.has(b.id))-Number(cited.has(a.id)));
   const citationButtons = ids => (ids || []).map(id=>`<button class="citation" data-cite="${esc(id)}">View evidence ${esc(id)}</button>`).join("");
   const answer = value.answer_sentences?.length ? value.answer_sentences.map(s=>`<p>${esc(s.text)} ${citationButtons(s.evidence_ids)}</p>`).join("") : `<p>${esc(value.answer)}</p>`;
-  const findings = claims.map((c,i)=>`<article class="finding"><div class="finding-top"><span class="finding-number">${i+1}</span>${value.reviewed_evidence?.some(r=>r.id===c.id) ? "Evidence checked" : value.critic_reviews?.some(r=>r.claim_id===c.id && r.verdict!=="accept") ? "Review flagged - see Activity" : "Computed finding"}${c.factor ? " | "+esc(c.factor.replaceAll("_"," ")) : ""}</div><p>${esc(c.claim)}</p>${citationButtons(c.evidence_ids)}</article>`).join("");
-  const measurements = (value.measurements || []).map(m=>`<p class="report-section-title">${esc(m.operation)} | ${esc(m.step_id)}</p>${m.operation === "overview" && m.group ? groupChart(m.rows.filter(r=>!r.overall && r.mean !== null).map(r=>({group:r.segment ?? "(missing)",mean:r.mean}))) : ""}${table(m.rows)}${m.excluded_rows ? `<p class="muted">${number(m.excluded_rows)} rows excluded from this comparison.</p>` : ""}`).join("");
+  const findings = claims.map((c,i)=>`<article class="finding"><div class="finding-top"><span class="finding-number">${i+1}</span>${"Calculated from data"}${c.factor ? " | "+esc(c.factor.replaceAll("_"," ")) : ""}</div><p>${esc(c.claim)}</p>${citationButtons(c.evidence_ids)}</article>`).join("");
+  const measurements = (value.measurements || []).map(m=>`<p class="report-section-title">${esc(m.operation)} | ${esc(m.step_id)}</p>${m.operation === "overview" && m.group ? groupChart(m.rows.filter(r=>!r.overall && r[m.statistic || "mean"] !== null).map(r=>({group:r.segment ?? "(missing)",mean:r[m.statistic || "mean"]}))) : ""}${table(m.rows)}${m.excluded_rows ? `<p class="muted">${number(m.excluded_rows)} rows excluded from this comparison.</p>` : ""}`).join("");
   $("report-content").innerHTML = `
-    <div class="report-heading"><h2>Your answer</h2><span class="tag">${esc(value.cached ? "cached | " : "")}${esc(value.ai_status || "legacy report").replaceAll("_"," ")}</span></div>
+    <div class="report-heading"><h2>Your answer</h2><span class="tag">${esc(value.cached ? "cached | " : "")}${esc(value.answer_source === "computed" ? "Calculated answer" : value.ai_status || "Previous report").replaceAll("_"," ")}</span></div>
     <p class="answer-question">${esc(value.question)}</p>
     <div class="answer natural-answer">${answer}</div>
     <p class="review-note">${esc(value.ai_note || "")}</p>
     <p class="report-section-title">Findings behind this answer</p>
-    ${findings || '<p class="muted">The evidence was insufficient to answer this question.</p>'}
-    <details class="measurement-details"><summary>Explore calculations and data tables</summary>
+    ${findings || `<p class="muted">${value.answer_source === 'scope_notice' ? 'No analysis was run for this unsupported or ambiguous request.' : 'No usable calculated findings were available.'}</p>`}
+    ${value.measurements?.length ? `<details class="measurement-details"><summary>Explore calculations and data tables</summary>
       <p class="analysis-scope">Measure: <strong>${esc(value.analysis_scope?.metric || "Data quality")}</strong> | Initial comparison: <strong>${esc(value.analysis_scope?.group || "All rows")}</strong></p>
       ${measurements}
-    </details>
+    </details>` : ""}
+    ${value.analysis_notes?.length ? `<details class="measurement-details"><summary>Methods and excluded fields</summary><ul class="report-list">${value.analysis_notes.map(note=>`<li>${esc(note)}</li>`).join("")}</ul></details>` : ""}
     <p class="report-section-title">What this answer cannot establish</p>
     <ul class="report-list">${(value.limitations || []).map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
     <p class="muted" style="font-size:10px">${number(metrics.tool_calls || 0)} analyses | ${number(metrics.llm_calls || 0)} provider attempts | ${number(metrics.tool_errors || 0)} tool errors</p>

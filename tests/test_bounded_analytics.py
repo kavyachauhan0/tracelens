@@ -65,7 +65,7 @@ def test_text_only_csv_returns_quality_overview(context, tmp_path):
     profile=context.get_profile("d").to_llm_json()
     scope=resolve_columns(profile,"Summarise this data")
     assert scope["metric"] is None
-    result=invoke(context,**{k:v for k,v in scope.items() if k not in {"control","needs_metric_selection"}})
+    result=invoke(context,**{k:v for k,v in scope.items() if k not in {"control","needs_metric_selection","requested_factors"}})
     assert result.success and result.data["row_count"] == 2
 
 

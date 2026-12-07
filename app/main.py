@@ -25,6 +25,7 @@ from app.config import get_settings
 from app.data import DatasetStore, IngestionError, build_profile
 from app.db import InvestigationRecord, get_session
 from app.llm_client import LLMClient
+from app.llm_schemas import WORKFLOW_VERSION
 from app.tools import ToolContext, build_default_registry
 
 logger = logging.getLogger(__name__)
@@ -68,7 +69,7 @@ async def access_control(request: Request, call_next):
 
 @app.get("/config")
 def public_config():
-    return {"provider": settings.llm_provider, "critic_enabled": settings.critic_enabled,
+    return {"workflow_version": WORKFLOW_VERSION, "provider": settings.llm_provider, "critic_enabled": settings.critic_enabled,
             "critic_provider": settings.critic_provider or settings.llm_provider,
             "max_steps": 3, "max_upload_bytes": settings.max_upload_bytes,
             "max_files": settings.max_datasets_per_upload, "password_required": bool(settings.app_access_token)}

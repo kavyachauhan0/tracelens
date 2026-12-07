@@ -1,0 +1,1180 @@
+{
+  "version": 2,
+  "workflow": "computed-answers-v5.0",
+  "investigation_id": "ab2488404d4a452fb8a768b7db2e81c8",
+  "question": "What is the average score, and which subject has the highest average score?",
+  "events": [
+    {
+      "event": "STARTED",
+      "investigation_id": "ab2488404d4a452fb8a768b7db2e81c8",
+      "question": "What is the average score, and which subject has the highest average score?",
+      "max_steps": 3,
+      "provider": "mock",
+      "critic_enabled": false,
+      "timestamp": "2026-12-07T09:19:48.482356+00:00"
+    },
+    {
+      "event": "PROFILE",
+      "profile": {
+        "dataset_id": "release_students_average",
+        "source_filename": "student_grades.csv",
+        "row_count": 450,
+        "sampled": false,
+        "columns": [
+          {
+            "name": "student_id",
+            "duckdb_type": "BIGINT",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 90,
+            "unique_ratio": 0.2,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "1",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "2",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "3",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "4",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "5",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "6",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "7",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "8",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "9",
+                "count": 5,
+                "frequency": 0.0111
+              },
+              {
+                "value": "10",
+                "count": 5,
+                "frequency": 0.0111
+              }
+            ]
+          },
+          {
+            "name": "exam_date",
+            "duckdb_type": "DATE",
+            "role": "datetime",
+            "null_percentage": 0.0,
+            "unique_count": 21,
+            "unique_ratio": 0.0467,
+            "nonfinite_count": 0,
+            "datetime_stats": {
+              "min_date": "2025-05-01",
+              "max_date": "2025-05-21",
+              "inferred_granularity": "daily"
+            }
+          },
+          {
+            "name": "subject",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0111,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Math",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Science",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "English",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "History",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Art",
+                "count": 90,
+                "frequency": 0.2
+              }
+            ]
+          },
+          {
+            "name": "score",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 237,
+            "unique_ratio": 0.5267,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 40.8,
+              "max": 100.0,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "std": 8.167598039105199,
+              "p25": 64.1,
+              "p75": 74.0
+            }
+          },
+          {
+            "name": "grade_letter",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 5,
+            "unique_ratio": 0.0111,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "D",
+                "count": 194,
+                "frequency": 0.4311
+              },
+              {
+                "value": "C",
+                "count": 164,
+                "frequency": 0.3644
+              },
+              {
+                "value": "F",
+                "count": 50,
+                "frequency": 0.1111
+              },
+              {
+                "value": "B",
+                "count": 37,
+                "frequency": 0.0822
+              },
+              {
+                "value": "A",
+                "count": 5,
+                "frequency": 0.0111
+              }
+            ]
+          },
+          {
+            "name": "study_hours_per_week",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 54,
+            "unique_ratio": 0.12,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 0.5,
+              "max": 11.5,
+              "mean": 5.932222222222222,
+              "median": 5.85,
+              "std": 2.702008626426635,
+              "p25": 3.5,
+              "p75": 8.3
+            }
+          },
+          {
+            "name": "attendance_percentage",
+            "duckdb_type": "DOUBLE",
+            "role": "numeric_measure",
+            "null_percentage": 0.0,
+            "unique_count": 70,
+            "unique_ratio": 0.1556,
+            "nonfinite_count": 0,
+            "numeric_stats": {
+              "min": 73.1,
+              "max": 98.4,
+              "mean": 86.76444444444469,
+              "median": 87.25,
+              "std": 6.217918749891068,
+              "p25": 83.0,
+              "p75": 91.2
+            }
+          },
+          {
+            "name": "teacher",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 7,
+            "unique_ratio": 0.0156,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "Mr. Grant",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Ms. Foster",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Mr. Evans",
+                "count": 90,
+                "frequency": 0.2
+              },
+              {
+                "value": "Mr. Alan",
+                "count": 49,
+                "frequency": 0.1089
+              },
+              {
+                "value": "Ms. Diaz",
+                "count": 49,
+                "frequency": 0.1089
+              },
+              {
+                "value": "Ms. Brooks",
+                "count": 41,
+                "frequency": 0.0911
+              },
+              {
+                "value": "Dr. Chen",
+                "count": 41,
+                "frequency": 0.0911
+              }
+            ]
+          },
+          {
+            "name": "class_section",
+            "duckdb_type": "VARCHAR",
+            "role": "categorical_dimension",
+            "null_percentage": 0.0,
+            "unique_count": 3,
+            "unique_ratio": 0.0067,
+            "nonfinite_count": 0,
+            "top_values": [
+              {
+                "value": "C",
+                "count": 175,
+                "frequency": 0.3889
+              },
+              {
+                "value": "A",
+                "count": 160,
+                "frequency": 0.3556
+              },
+              {
+                "value": "B",
+                "count": 115,
+                "frequency": 0.2556
+              }
+            ]
+          }
+        ]
+      },
+      "timestamp": "2026-12-07T09:19:48.510571+00:00"
+    },
+    {
+      "event": "MAPPED",
+      "objective": {
+        "target_metric_column": "score",
+        "candidate_dimension_columns": [
+          "subject"
+        ]
+      },
+      "timestamp": "2026-12-07T09:19:48.510595+00:00"
+    },
+    {
+      "event": "TOOL_CALL",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "parameters": {
+        "dataset_id": "release_students_average",
+        "metric": "score",
+        "group": "subject",
+        "action": "overview",
+        "column": null,
+        "columns": [],
+        "statistic": "mean"
+      },
+      "reasoning": "Compute validated aggregates from the selected CSV.",
+      "iteration": 1,
+      "timestamp": "2026-12-07T09:19:48.512188+00:00"
+    },
+    {
+      "event": "TOOL_RESULT",
+      "step_id": "s1",
+      "tool": "bounded_analysis",
+      "success": true,
+      "summary": "Full-data summary and up to 12 groups.",
+      "data": {
+        "operation": "overview",
+        "metric": "score",
+        "group": "subject",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 450,
+            "valid": 450,
+            "mean": 69.42422222222218,
+            "median": 69.25,
+            "total": 31240.899999999983,
+            "minimum": 40.8,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 450,
+            "share_of_total_percent": 100.0
+          },
+          {
+            "overall": false,
+            "segment": "Art",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.0555555555556,
+            "median": 68.44999999999999,
+            "total": 6215.000000000004,
+            "minimum": 50.6,
+            "maximum": 87.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.893793072542746
+          },
+          {
+            "overall": false,
+            "segment": "English",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.43333333333334,
+            "median": 70.75,
+            "total": 6339.0,
+            "minimum": 40.8,
+            "maximum": 88.9,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.29070865436016
+          },
+          {
+            "overall": false,
+            "segment": "History",
+            "rows": 90,
+            "valid": 90,
+            "mean": 67.75444444444445,
+            "median": 67.7,
+            "total": 6097.900000000001,
+            "minimum": 49.9,
+            "maximum": 83.7,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.518963922294184
+          },
+          {
+            "overall": false,
+            "segment": "Math",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.63666666666667,
+            "median": 69.6,
+            "total": 6267.3,
+            "minimum": 51.2,
+            "maximum": 90.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.06120182197057
+          },
+          {
+            "overall": false,
+            "segment": "Science",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.24111111111114,
+            "median": 69.45,
+            "total": 6321.700000000003,
+            "minimum": 48.7,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.235332528832416
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "mean",
+        "binary_outcome": false,
+        "unit": "unspecified"
+      },
+      "truncated": false,
+      "timestamp": "2026-12-07T09:19:49.308370+00:00"
+    },
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_students_average",
+          "metric": "score",
+          "group": "subject",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "score",
+          "group": "subject",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 450,
+              "valid": 450,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "total": 31240.899999999983,
+              "minimum": 40.8,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 450,
+              "share_of_total_percent": 100.0
+            },
+            {
+              "overall": false,
+              "segment": "Art",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.0555555555556,
+              "median": 68.44999999999999,
+              "total": 6215.000000000004,
+              "minimum": 50.6,
+              "maximum": 87.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.893793072542746
+            },
+            {
+              "overall": false,
+              "segment": "English",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.43333333333334,
+              "median": 70.75,
+              "total": 6339.0,
+              "minimum": 40.8,
+              "maximum": 88.9,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.29070865436016
+            },
+            {
+              "overall": false,
+              "segment": "History",
+              "rows": 90,
+              "valid": 90,
+              "mean": 67.75444444444445,
+              "median": 67.7,
+              "total": 6097.900000000001,
+              "minimum": 49.9,
+              "maximum": 83.7,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.518963922294184
+            },
+            {
+              "overall": false,
+              "segment": "Math",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.63666666666667,
+              "median": 69.6,
+              "total": 6267.3,
+              "minimum": 51.2,
+              "maximum": 90.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.06120182197057
+            },
+            {
+              "overall": false,
+              "segment": "Science",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.24111111111114,
+              "median": 69.45,
+              "total": 6321.700000000003,
+              "minimum": 48.7,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.235332528832416
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "mean",
+          "binary_outcome": false,
+          "unit": "unspecified"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T09:19:49.308399+00:00"
+    },
+    {
+      "event": "ANALYSIS_CHOICE",
+      "choice": {
+        "action": "finish",
+        "column": null,
+        "columns": [],
+        "reason": "The baseline already answers the descriptive question."
+      },
+      "ai_selected": false,
+      "timestamp": "2026-12-07T09:19:49.308467+00:00"
+    },
+    {
+      "event": "FINISHED",
+      "investigation_id": "ab2488404d4a452fb8a768b7db2e81c8",
+      "status": "finished",
+      "reason": "Bounded analysis complete",
+      "report": {
+        "question": "What is the average score, and which subject has the highest average score?",
+        "workflow_version": "computed-answers-v5.0",
+        "answer_status": "answered",
+        "answer_sentences": [
+          {
+            "id": "answer-1",
+            "text": "The overall average for score is 69.424 across 450 valid records.",
+            "finding_ids": [
+              "c1"
+            ],
+            "evidence_ids": [
+              "s1"
+            ]
+          },
+          {
+            "id": "answer-2",
+            "text": "English has the highest average at 70.433.",
+            "finding_ids": [
+              "c2"
+            ],
+            "evidence_ids": [
+              "s1"
+            ]
+          }
+        ],
+        "answer_source": "computed",
+        "calculation_validation": {
+          "status": "passed",
+          "observations_checked": 1
+        },
+        "analysis_notes": [],
+        "analysis_scope": {
+          "metric": "score",
+          "group": "subject",
+          "control": null,
+          "statistic": "mean",
+          "needs_metric_selection": false,
+          "requested_factors": []
+        },
+        "ai_status": "local_only",
+        "ai_note": "Answer calculated directly from the data; arithmetic checks passed. AI review was not requested or is unavailable.",
+        "measurements": [
+          {
+            "step_id": "s1",
+            "operation": "overview",
+            "metric": "score",
+            "group": "subject",
+            "rows": [
+              {
+                "overall": true,
+                "segment": null,
+                "rows": 450,
+                "valid": 450,
+                "mean": 69.42422222222218,
+                "median": 69.25,
+                "total": 31240.899999999983,
+                "minimum": 40.8,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 450,
+                "share_of_total_percent": 100.0
+              },
+              {
+                "overall": false,
+                "segment": "Art",
+                "rows": 90,
+                "valid": 90,
+                "mean": 69.0555555555556,
+                "median": 68.44999999999999,
+                "total": 6215.000000000004,
+                "minimum": 50.6,
+                "maximum": 87.6,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 19.893793072542746
+              },
+              {
+                "overall": false,
+                "segment": "English",
+                "rows": 90,
+                "valid": 90,
+                "mean": 70.43333333333334,
+                "median": 70.75,
+                "total": 6339.0,
+                "minimum": 40.8,
+                "maximum": 88.9,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 20.29070865436016
+              },
+              {
+                "overall": false,
+                "segment": "History",
+                "rows": 90,
+                "valid": 90,
+                "mean": 67.75444444444445,
+                "median": 67.7,
+                "total": 6097.900000000001,
+                "minimum": 49.9,
+                "maximum": 83.7,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 19.518963922294184
+              },
+              {
+                "overall": false,
+                "segment": "Math",
+                "rows": 90,
+                "valid": 90,
+                "mean": 69.63666666666667,
+                "median": 69.6,
+                "total": 6267.3,
+                "minimum": 51.2,
+                "maximum": 90.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 20.06120182197057
+              },
+              {
+                "overall": false,
+                "segment": "Science",
+                "rows": 90,
+                "valid": 90,
+                "mean": 70.24111111111114,
+                "median": 69.45,
+                "total": 6321.700000000003,
+                "minimum": 48.7,
+                "maximum": 100.0,
+                "missing_count": 0,
+                "missing_percent": 0.0,
+                "nonfinite_count": 0,
+                "count": 90,
+                "share_of_total_percent": 20.235332528832416
+              }
+            ],
+            "group_limit": 12,
+            "groups_truncated": false,
+            "statistic": "mean",
+            "binary_outcome": false,
+            "unit": "unspecified"
+          }
+        ],
+        "reviewed_evidence": [],
+        "cached": false,
+        "confirmed_findings": [
+          "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+          "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90)."
+        ],
+        "supporting_evidence": [
+          {
+            "category": "overall",
+            "id": "c1",
+            "claim": "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": null,
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          },
+          {
+            "category": "groups",
+            "id": "c2",
+            "claim": "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90).",
+            "evidence_ids": [
+              "s1"
+            ],
+            "kind": "observation",
+            "factor": "subject",
+            "tool": "",
+            "result": "",
+            "hypothesis_id": ""
+          }
+        ],
+        "rejected_hypotheses": [],
+        "uncertain_hypotheses": [],
+        "limitations": [
+          "Observational group differences and correlations do not establish causation.",
+          "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+          "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+        ],
+        "answer": "The overall average for score is 69.424 across 450 valid records. English has the highest average at 70.433.",
+        "confidence": "low",
+        "conclusion": "evidence_found",
+        "ranked_causes": [],
+        "queries": [
+          {
+            "step_id": "s1",
+            "tool": "bounded_analysis",
+            "parameters": {
+              "dataset_id": "release_students_average",
+              "metric": "score",
+              "group": "subject",
+              "action": "overview",
+              "column": null,
+              "columns": [],
+              "statistic": "mean"
+            },
+            "success": true
+          }
+        ],
+        "critic_reviews": []
+      },
+      "metrics": {
+        "llm_calls": 0,
+        "by_provider": {},
+        "steps": 1,
+        "tool_calls": 1,
+        "tool_errors": 0,
+        "cache_hit": false
+      },
+      "timestamp": "2026-12-07T09:19:49.308909+00:00"
+    }
+  ],
+  "steps": [
+    {
+      "event": "TRACE_STEP",
+      "step_id": "s1",
+      "decision": {
+        "type": "tool_call",
+        "tool_name": "bounded_analysis",
+        "tool_parameters": {
+          "dataset_id": "release_students_average",
+          "metric": "score",
+          "group": "subject",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        }
+      },
+      "result": {
+        "tool_name": "bounded_analysis",
+        "success": true,
+        "summary": "Full-data summary and up to 12 groups.",
+        "data": {
+          "operation": "overview",
+          "metric": "score",
+          "group": "subject",
+          "rows": [
+            {
+              "overall": true,
+              "segment": null,
+              "rows": 450,
+              "valid": 450,
+              "mean": 69.42422222222218,
+              "median": 69.25,
+              "total": 31240.899999999983,
+              "minimum": 40.8,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 450,
+              "share_of_total_percent": 100.0
+            },
+            {
+              "overall": false,
+              "segment": "Art",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.0555555555556,
+              "median": 68.44999999999999,
+              "total": 6215.000000000004,
+              "minimum": 50.6,
+              "maximum": 87.6,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.893793072542746
+            },
+            {
+              "overall": false,
+              "segment": "English",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.43333333333334,
+              "median": 70.75,
+              "total": 6339.0,
+              "minimum": 40.8,
+              "maximum": 88.9,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.29070865436016
+            },
+            {
+              "overall": false,
+              "segment": "History",
+              "rows": 90,
+              "valid": 90,
+              "mean": 67.75444444444445,
+              "median": 67.7,
+              "total": 6097.900000000001,
+              "minimum": 49.9,
+              "maximum": 83.7,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 19.518963922294184
+            },
+            {
+              "overall": false,
+              "segment": "Math",
+              "rows": 90,
+              "valid": 90,
+              "mean": 69.63666666666667,
+              "median": 69.6,
+              "total": 6267.3,
+              "minimum": 51.2,
+              "maximum": 90.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.06120182197057
+            },
+            {
+              "overall": false,
+              "segment": "Science",
+              "rows": 90,
+              "valid": 90,
+              "mean": 70.24111111111114,
+              "median": 69.45,
+              "total": 6321.700000000003,
+              "minimum": 48.7,
+              "maximum": 100.0,
+              "missing_count": 0,
+              "missing_percent": 0.0,
+              "nonfinite_count": 0,
+              "count": 90,
+              "share_of_total_percent": 20.235332528832416
+            }
+          ],
+          "group_limit": 12,
+          "groups_truncated": false,
+          "statistic": "mean",
+          "binary_outcome": false,
+          "unit": "unspecified"
+        },
+        "truncated": false
+      },
+      "hypothesis_changes": [],
+      "timestamp": "2026-12-07T09:19:49.308399+00:00"
+    }
+  ],
+  "report": {
+    "question": "What is the average score, and which subject has the highest average score?",
+    "workflow_version": "computed-answers-v5.0",
+    "answer_status": "answered",
+    "answer_sentences": [
+      {
+        "id": "answer-1",
+        "text": "The overall average for score is 69.424 across 450 valid records.",
+        "finding_ids": [
+          "c1"
+        ],
+        "evidence_ids": [
+          "s1"
+        ]
+      },
+      {
+        "id": "answer-2",
+        "text": "English has the highest average at 70.433.",
+        "finding_ids": [
+          "c2"
+        ],
+        "evidence_ids": [
+          "s1"
+        ]
+      }
+    ],
+    "answer_source": "computed",
+    "calculation_validation": {
+      "status": "passed",
+      "observations_checked": 1
+    },
+    "analysis_notes": [],
+    "analysis_scope": {
+      "metric": "score",
+      "group": "subject",
+      "control": null,
+      "statistic": "mean",
+      "needs_metric_selection": false,
+      "requested_factors": []
+    },
+    "ai_status": "local_only",
+    "ai_note": "Answer calculated directly from the data; arithmetic checks passed. AI review was not requested or is unavailable.",
+    "measurements": [
+      {
+        "step_id": "s1",
+        "operation": "overview",
+        "metric": "score",
+        "group": "subject",
+        "rows": [
+          {
+            "overall": true,
+            "segment": null,
+            "rows": 450,
+            "valid": 450,
+            "mean": 69.42422222222218,
+            "median": 69.25,
+            "total": 31240.899999999983,
+            "minimum": 40.8,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 450,
+            "share_of_total_percent": 100.0
+          },
+          {
+            "overall": false,
+            "segment": "Art",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.0555555555556,
+            "median": 68.44999999999999,
+            "total": 6215.000000000004,
+            "minimum": 50.6,
+            "maximum": 87.6,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.893793072542746
+          },
+          {
+            "overall": false,
+            "segment": "English",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.43333333333334,
+            "median": 70.75,
+            "total": 6339.0,
+            "minimum": 40.8,
+            "maximum": 88.9,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.29070865436016
+          },
+          {
+            "overall": false,
+            "segment": "History",
+            "rows": 90,
+            "valid": 90,
+            "mean": 67.75444444444445,
+            "median": 67.7,
+            "total": 6097.900000000001,
+            "minimum": 49.9,
+            "maximum": 83.7,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 19.518963922294184
+          },
+          {
+            "overall": false,
+            "segment": "Math",
+            "rows": 90,
+            "valid": 90,
+            "mean": 69.63666666666667,
+            "median": 69.6,
+            "total": 6267.3,
+            "minimum": 51.2,
+            "maximum": 90.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.06120182197057
+          },
+          {
+            "overall": false,
+            "segment": "Science",
+            "rows": 90,
+            "valid": 90,
+            "mean": 70.24111111111114,
+            "median": 69.45,
+            "total": 6321.700000000003,
+            "minimum": 48.7,
+            "maximum": 100.0,
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "nonfinite_count": 0,
+            "count": 90,
+            "share_of_total_percent": 20.235332528832416
+          }
+        ],
+        "group_limit": 12,
+        "groups_truncated": false,
+        "statistic": "mean",
+        "binary_outcome": false,
+        "unit": "unspecified"
+      }
+    ],
+    "reviewed_evidence": [],
+    "cached": false,
+    "confirmed_findings": [
+      "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+      "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90)."
+    ],
+    "supporting_evidence": [
+      {
+        "category": "overall",
+        "id": "c1",
+        "claim": "Mean for score: 69.424. There are 450 finite values, 0 missing values and 0 non-finite values out of 450 records.",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": null,
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      },
+      {
+        "category": "groups",
+        "id": "c2",
+        "claim": "Across groups, mean for score ranges from 67.754 in 'History' (records=90, finite n=90) to 70.433 in 'English' (records=90, finite n=90).",
+        "evidence_ids": [
+          "s1"
+        ],
+        "kind": "observation",
+        "factor": "subject",
+        "tool": "",
+        "result": "",
+        "hypothesis_id": ""
+      }
+    ],
+    "rejected_hypotheses": [],
+    "uncertain_hypotheses": [],
+    "limitations": [
+      "Observational group differences and correlations do not establish causation.",
+      "This bounded analysis covers the selected columns and full-data aggregates; it does not answer arbitrary forecasts, time filters or causal questions.",
+      "Automatic column selection uses names and data types. Check the displayed scope and select columns explicitly if needed."
+    ],
+    "answer": "The overall average for score is 69.424 across 450 valid records. English has the highest average at 70.433.",
+    "confidence": "low",
+    "conclusion": "evidence_found",
+    "ranked_causes": [],
+    "queries": [
+      {
+        "step_id": "s1",
+        "tool": "bounded_analysis",
+        "parameters": {
+          "dataset_id": "release_students_average",
+          "metric": "score",
+          "group": "subject",
+          "action": "overview",
+          "column": null,
+          "columns": [],
+          "statistic": "mean"
+        },
+        "success": true
+      }
+    ],
+    "critic_reviews": []
+  },
+  "metrics": {
+    "llm_calls": 0,
+    "by_provider": {},
+    "steps": 1,
+    "tool_calls": 1,
+    "tool_errors": 0,
+    "cache_hit": false
+  }
+}

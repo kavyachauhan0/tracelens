@@ -58,7 +58,25 @@ def main():
                 trace = json.loads(fetch(f"/investigations/{run_id}/trace"))
                 assert trace["version"] == 2 and trace["steps"]
                 assert json.loads(fetch("/investigations"))[0]["id"] == run_id
+                cases = [
+                    ("orders", "What is the total total_amount by region? Which region contributes the most?", {}, ["North", "106,188.36", "31.792%", "Central"]),
+                    ("students", "How are study hours and attendance associated with scores? Compare the highest and lowest quartile groups and explain limitations.", {}, ["72.836", "66.474", "69.378", "68.773"]),
+                    ("students", "Could subject mix account for average score differences between teachers?", {"metric":"score","group":"teacher","control":"subject"}, ["2.679", "cannot be separated", "circular"]),
+                    ("support", "How many tickets have missing resolution_time_hours, and what percentage of all tickets does that represent?", {}, ["139", "27.8%", "500"]),
+                    ("churn", "What percentage of subscriptions have churned?", {}, ["22.714%", "159", "700"]),
+                    ("traffic", "Which Traffic Source has the highest average Conversions? Does this establish that the source causes more conversions?", {}, ["Paid Ads", "125.222", "do not establish causation"]),
+                    ("traffic", "Predict next month's Conversions.", {}, ["does not fit predictive models"]),
+                ]
+                for name, question, selections, required in cases:
+                    dataset=json.loads(fetch(f"/demo/{name}", {}))
+                    investigation=json.loads(fetch("/investigations", {"dataset_id":dataset["dataset_id"],"question":question,**selections}))
+                    lines=fetch(f"/investigations/{investigation['investigation_id']}/events").decode().splitlines()
+                    last=[json.loads(line[6:]) for line in lines if line.startswith("data: ")][-1]
+                    assert last["event"]=="FINISHED" and last["status"]=="finished", last
+                    assert last["metrics"]["llm_calls"]==0 and last["metrics"]["tool_errors"]==0,last
+                    assert all(value in last["report"]["answer"] for value in required),last["report"]["answer"]
                 summary = {"http_and_sse": "passed", "history_and_trace": "passed",
+                           "question_cases": len(cases)+1,
                            "claims": len(final["report"]["supporting_evidence"]),
                            "tool_errors": final["metrics"]["tool_errors"],
                            "non_root": os.geteuid() != 0 if hasattr(os, "geteuid") else None,

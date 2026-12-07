@@ -72,6 +72,12 @@ def verify(case, report, raw):
                 equal(row["mean"],statistics.mean(vals) if vals else None,"wrong mean")
                 equal(row["total"],sum(vals) if vals else None,"wrong total")
                 equal(row["median"],statistics.median(vals) if vals else None,"wrong median")
+                equal(row["minimum"],min(vals) if vals else None,"wrong minimum")
+                equal(row["maximum"],max(vals) if vals else None,"wrong maximum")
+                equal(row["missing_percent"],100*sum(not r[metric] for r in subset)/len(subset),"wrong missing percentage")
+                if row.get("share_of_total_percent") is not None:
+                    total=sum(numeric(r[metric],binary) or 0 for r in raw)
+                    equal(row["share_of_total_percent"],100*sum(vals)/total,"wrong share of total")
                 equal(row["missing_count"],sum(not r[metric] for r in subset),"wrong missing count")
                 if binary: equal(row["true_count"],sum(v==100 for v in vals),"wrong positive-outcome count")
         elif operation=="mix":
@@ -121,16 +127,16 @@ def verify(case, report, raw):
     return failures
 
 
-async def main():
+async def main(cases=CASES, destination="release-audit", verifier=verify):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live",action="store_true")
     parser.add_argument("--case",action="append",default=[])
     parser.add_argument("--resume",action="store_true")
     parser.add_argument("--rerun",action="store_true")
     args=parser.parse_args()
-    output=Path("eval/results/release-audit")/("live" if args.live else "offline")
+    output=Path("eval/results")/destination/("live" if args.live else "offline")
     output.mkdir(parents=True,exist_ok=True)
-    cases=[c for c in CASES if (not args.case or c["id"] in args.case) and (not args.live or c.get("live"))]
+    cases=[c for c in cases if (not args.case or c["id"] in args.case) and (not args.live or c.get("live"))]
     result_path=output/"results.json"
     results=json.loads(result_path.read_text(encoding="utf-8")) if args.resume and result_path.exists() else []
     cases=[c for c in cases if args.rerun or not any(r["case"]==c["id"] and r["passed"] for r in results)]
@@ -157,8 +163,8 @@ async def main():
             events=[e async for e in AgentLoop(planner,build_default_registry(),settings).run("release_"+case["id"],case["question"],ToolContext(store,settings),selections=case.get("selections"))]
             final=events[-1]; report=final["report"]
             with path.open(encoding="utf-8") as f: raw=list(csv.DictReader(f))
-            failures=verify(case,report,raw)
-            if args.live and report["ai_status"]!="reviewed": failures.append("live AI review unavailable; local result only")
+            failures=verifier(case,report,raw)
+            if args.live and not case.get("status") and report["ai_status"]!="reviewed": failures.append("live AI review unavailable; local result only")
             if final["metrics"]["tool_errors"]: failures.append("tool error")
             item={"case":case["id"],"dataset":case["dataset"],"level":case["level"],"question":case["question"],"passed":not failures,"failures":failures,
                   "answer":report["answer"],"answer_status":report["answer_status"],"ai_status":report["ai_status"],"metrics":final["metrics"],"seconds":round(time.monotonic()-started,2),"investigation_id":final["investigation_id"]}

@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     llm_retry_max_wait_seconds: float = 20.0
     llm_rate_limit_max_wait_seconds: float = Field(default=75, gt=0, le=180)
     llm_request_timeout_seconds: float = Field(default=12, gt=0, le=120)
-    max_llm_calls: int = Field(default=4, ge=1, le=100)
+    max_llm_calls: int = Field(default=3, ge=1, le=100)
 
     critic_enabled: bool = True
     critic_provider: Literal["gemini", "groq", "mock"] | None = None

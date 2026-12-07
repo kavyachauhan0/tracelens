@@ -1,6 +1,6 @@
-# Manual setup and deployment - current bounded workflow
+# Manual setup and deployment - calculated answers v5
 
-The release audit is complete: 168 tests, 15 offline question cases and nine final live cases passed. The project has been updated locally. Your provider keys and model choices were preserved. Operational limits in your existing `.env` were adjusted to the bounded workflow. No Ollama installation is needed.
+The screenshot review and repairs are complete. The current audit is in [eval/results/screenshot-review/results.md](eval/results/screenshot-review/results.md). Your keys and models were preserved; `MAX_LLM_CALLS` is now 3. No new packages or Ollama installation are needed for your working environment. Restart and hard-refresh before using the changed workflow.
 
 ## 1. Restart locally
 
@@ -31,7 +31,7 @@ GROQ_MAX_COMPLETION_TOKENS=1024
 GROQ_REASONING_EFFORT=low
 LLM_MAX_RETRIES=1
 LLM_REQUEST_TIMEOUT_SECONDS=12
-MAX_LLM_CALLS=4
+MAX_LLM_CALLS=3
 GROQ_FALLBACK_ENABLED=false
 CACHE_ENABLED=true
 APP_ACCESS_TOKEN=
@@ -44,16 +44,15 @@ Keep your own model choice if different. `GROQ_FALLBACK_ENABLED=false` disables 
 
 ## 3. Try the demo
 
-The final workflow cache version invalidates earlier reports; old history is retained. All five sample datasets (Ecommerce, Support, Students, Churn, Traffic) are available in the UI.
+The new workflow version invalidates earlier cached results; old history is retained. All five sample datasets (Ecommerce, Support, Students, Churn, Traffic) are available in the UI.
 
-The latest report starts with Your answer: a natural-language explanation with per-sentence evidence links. Findings follow it; raw tables are under Explore calculations and data tables. Old two-request reports remain in history but will not be reused by the new workflow cache. Run a new investigation after restarting and hard-refreshing.
+The report starts with Your answer: a complete natural-language answer built directly from calculations and per-sentence evidence links. The AI critic adds advisory comments; an incorrect rejection cannot remove measured facts. Findings follow, while raw tables and method notes are expandable. Old reports are labelled Previous version report and must be rerun. They are preserved for history, but are not reused as current answers.
 
-For Students, the question about higher scores now checks candidate factors such as study hours and attendance, rather than stopping after subject averages. A normal AI run uses two or three requests: direct non-mean summaries skip planning; harder questions choose a follow-up before drafting and independent review. Four attempts is the maximum including repair. Totals/counts/rates now use the requested statistic. Teacher/subject overlap warnings, outcome-like labels and missing outcomes are explicit. A limited comparison is a valid scoped result, not evidence that a cause has been established.
-
+A normal run uses one critic request for a direct summary or two requests for an explanatory question (investigator + critic). Three attempts is the hard maximum including JSON repair. There is no model answer-writing request. The two roles may use the same model through separate prompts; critic feedback is not a guarantee of correctness.
 
 1. Choose Ecommerce, then Start investigation. Expected scope: `total_amount` by `region`.
-2. Confirm real measurement tables and the composition follow-up. The investigator normally selects `product_category` for this question.
-3. Inspect the AI status: `reviewed`, `investigator_only`, or `local_only`. Click a finding's step citation and inspect Activity for critic verdicts.
+2. Try `What is the total total_amount by region? Which region contributes the most?` Confirm all five regional totals, North at 106,188.36 and its 31.792% share of the 334,011.09 overall total.
+3. The Calculated answer badge identifies the answer source. Read the note for whether AI review ran; click an evidence link and inspect Activity for advisory critic verdicts.
 4. Repeat the same investigation: a reviewed cached result should use zero API calls.
 5. Uncheck Enable AI investigator and critic: the same calculations should work without quota. You can explicitly choose the measure, group and composition control under Choose analysis columns.
 6. Download the report or JSON trace if you want to retain it.
@@ -64,12 +63,12 @@ The comparison uses all rows in the primary CSV. Dates, filters and arbitrary ca
 
 ```powershell
 .\venv\Scripts\python.exe -m pytest -q
-.\venv\Scripts\python.exe -m eval.release_review
+.\venv\Scripts\python.exe -m eval.screenshot_review
 # One opt-in live check; consumes API quota unless cached:
 .\venv\Scripts\python.exe -m scripts.check_live --allow-network
 ```
 
-The reliability evaluation uses injected failures and does not contact an API. No Docker is needed for these commands. The live check and a Linux container smoke test have already been run; see `docs/verification.md`.
+The default screenshot evaluation recomputes reference statistics from the CSVs and does not contact an API. The regression tests also inject failures and incorrect critic verdicts. No Docker is needed for these commands. The live check and a Linux container smoke test have already been run; see `docs/verification.md`.
 
 ## 5. Put the code on GitHub
 

@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-WORKFLOW_VERSION = "release-v4.1"
+WORKFLOW_VERSION = "computed-answers-v5.0"
 
 # --------------------------------------------------------------------------
 # Step 1: map the user's question onto the dataset's actual columns
@@ -108,6 +108,7 @@ class AgentDecisionEnvelope(BaseModel):
 # --------------------------------------------------------------------------
 
 class EvidenceItem(BaseModel):
+    category: str = ""
     id: str = ""
     claim: str
     evidence_ids: list[str] = Field(default_factory=list)
@@ -137,6 +138,8 @@ class FinalReport(BaseModel):
     answer_status: str = "answered"
     answer_sentences: list[dict] = Field(default_factory=list)
     answer_source: str = "local"
+    calculation_validation: dict = Field(default_factory=dict)
+    analysis_notes: list[str] = Field(default_factory=list)
     analysis_scope: dict = Field(default_factory=dict)
     ai_status: str = "local_only"
     ai_note: str = ""

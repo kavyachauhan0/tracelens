@@ -1,41 +1,41 @@
-# Learn Lens in one day
+# Understand and defend Lens in one day
 
-## Morning: data and calculations
+Lens is a bounded data-investigation demo: CSV + question -> controlled calculations -> a readable cited answer, with optional investigator and critic roles. You should be able to explain every step without claiming it is a general data scientist.
 
-Start with `app/data.py`: a CSV is loaded into DuckDB and profiled. Shape/type heuristics suggest columns, but the UI allows explicit choices. Content fingerprints identify changed data. Read `app/analytics.py`: column selection, the typed operation schema, controlled SQL, then `computed_claims`. Every number in a claim comes directly from a successful result.
+## Morning: follow the numbers
 
-Understand the composition example: compute the mean for each product category across all orders. For each region, weight those pooled category means by that region's observed order mix. Compare this expected regional gap with the observed gap. The remaining difference is descriptive; neither part establishes causation. Missing group/control/non-finite measure rows are excluded and counted.
+Start with an Ecommerce sample and ask: What is the total total_amount by region? Which region contributes the most? Read the direct answer and follow its evidence citation. North contributes 106,188.36 out of 334,011.09, about 31.792%. Open the calculations and inspect the total column; the chart uses the requested statistic rather than always showing means.
+
+Read `app/data.py`, then `app/question_scope.py` and `app/analytics.py`. Understand ingestion, numeric/boolean types, column matching, requested statistic and the controlled SQL operations. Explicit UI choices override automatic matching. All rows in the primary CSV are used; arbitrary row/date filters are not applied.
+
+Read `app/answering.py`. First check count/mean/total identities, ranges and gap arithmetic. Then choose a small renderer based on the operation. These renderers produce actual natural-language answers from typed results, not a dump of generic statistics. Each sentence links to calculated findings and tool steps. No model writes or approves the displayed numbers.
 
 ## Midday: the two AI roles
 
-Read `app/bounded_workflow.py`. First calculate a baseline. The investigator receives the question, column metadata and actual aggregate results, then chooses finish, another group comparison, composition, or correlation. It gets one follow-up, which can screen up to five plausible factors, rather than an unbounded tool loop. Broad association questions must check factors beyond an incidental baseline ranking. Code calculates and formats findings. In `app/answering.py`, the investigator writes a short answer to the exact question, citing computed finding IDs. Unknown citations and unsupported numbers are discarded. The critic in `app/critic.py` receives only the claims and cited evidence, through a separate prompt/request. The same model may fill both roles; it is not an independent source of truth.
+Read `app/bounded_workflow.py`. The baseline is calculated first. For an explanatory question, the investigator sees column metadata, the question and compact baseline results, then selects one typed follow-up. Available choices are another group comparison, factor screening, composition or correlation. It cannot emit executable SQL/Python. Explicit controls and requested named factors are respected. A local policy provides the bounded follow-up when AI is unavailable.
 
-A valid JSON schema constrains the action shape; it cannot prove that a choice or interpretation is sensible. Validate columns and cite actual results. Critic accept/reject/needs-more-evidence labels remain visible. The critic checks answer sentences too; only accepted AI sentences are displayed. Raw measurements are retained for inspection even when a critic flags an interpretation. No critic feedback triggers another model loop.
+The critic in `app/critic.py` receives only the proposed findings/answer and cited observations through a separate prompt. It does not see the investigator conversation. The same model can fill both roles; a separate prompt does not make it an independent source of truth. Its feedback is advisory. A wrong rejection once hid the correct regional ranking: that failure is now a regression test, and review feedback cannot delete or alter a calculated answer.
+
+Simple questions skip the investigator: one critic call is enough. Explanatory questions normally use two model calls total. The shared cap of three includes JSON repair. Neither role starts another open-ended reasoning loop.
 
 ## Afternoon: reliability and the web app
 
-Read the short provider cooldown and result-cache modules. Understand normal three-request behavior, the shared four-attempt ceiling, timeout, local fallback, and cache invalidation. Local fallback performs actual measurements, and is explicitly labelled. It does not simulate successful AI reasoning.
+Read `app/provider_health.py` and `app/result_cache.py`: failures cause cooldowns, completed reviews use a versioned content-keyed cache, and cached repeats use no calls. Missing keys, rate limits, invalid JSON and timeouts retain local calculations with a clear review-status note. This does not create extra provider quota or keep a stopped server available.
 
-Follow `app/main.py`: upload -> start -> background analysis -> SSE events -> SQLite history -> report/trace export. One active investigation keeps resource use bounded. In `frontend/app.js`, follow the start handler, streaming parser, event handler and report rendering. Untrusted text is escaped. Reconnection resumes after the last received event.
+Follow `app/main.py`: upload -> start -> background analysis -> SSE events -> SQLite history -> report/trace export. One investigation at a time bounds demo resource use. Follow `frontend/app.js` for streaming, rendering and citations. Untrusted question/CSV/model text is escaped. Old workflow reports are archived visibly and must be rerun.
 
-SQL runs on authorized Parquet snapshots in a child process with output/memory/time limits. Restricted Python is an existing developer tool; the bounded public workflow uses fixed analytical operations and does not ask models to generate code. The FastAPI service serves the frontend too, so one Render deployment is enough.
+The API and frontend share one Render service. The hosted machine runs the code; your laptop is not part of the request path. Docker specifies the Linux environment; local Docker is optional. The checked image runs as a non-root user and excludes `.env`. Runtime storage on free hosting is temporary.
 
-## Evening: demonstrate and defend
+## Evening: demonstrate the tradeoffs
 
-Run the tests and offline reliability evaluation from `MANUAL_STEPS.md`, then one live sample. Explain the exact computation, show a step citation, switch AI off, and repeat a reviewed request to demonstrate cache reuse.
+Run the tests and screenshot evaluation from `MANUAL_STEPS.md`. Show a supported question, a cited result, AI-off behavior, a cached repeat and an unsupported forecast. Read [the audit](eval/results/screenshot-review/results.md), including the independent CSV checks and deliberately incorrect critic test.
+
+Explain the composition calculation: calculate each subject's pooled average, weight those averages by each teacher's subject mix, and compare the benchmark gap with the observed gap. In the sample, Mr. Evans and Ms. Foster teach different subjects and share none. Their gap is 2.679 and the benchmark matches it by construction. The zero residual cannot establish that subject mix explains the gap or which teacher is better.
+
+Study-hours and attendance comparisons are unadjusted correlations and high/low quartile-cutoff means. Tied values can produce groups larger than one quarter of the rows. Multiple records may describe the same student. A small correlation is not proof of no relationship; these calculations cannot establish causality or adjusted importance. Grade letters may encode the score itself and should not be called an explanatory driver.
 
 A concise interview explanation:
 
-> I built a bounded data-investigation agent with separate investigator and critic roles. The investigator chooses one analytical follow-up using actual results. Validated code computes the numbers and generates cited findings. An independent prompt reviews them. Request budgets, caching and an explicitly labelled local fallback make the demo usable under free API quotas.
+> I built a bounded data-investigation application with separate investigator and critic prompts. The investigator chooses one validated analytical follow-up. Controlled SQL computes the results, and code builds a readable answer with evidence links. The critic adds advisory review. I tested against independent CSV calculations and injected API failures and wrong critic verdicts, so free API failures do not remove supported answers.
 
-Be candid about tradeoffs: the workflow covers descriptive group comparisons, correlations and composition checks. It does not answer arbitrary questions, infer causality, or guarantee hosting uptime. A critic can miss mistakes. The tests measure specific arithmetic and failure behavior; one successful live run is not a general reasoning benchmark.
-
-## Release audit lessons
-
-Read `app/question_scope.py`: a request for a total is different from a mean, and unsupported forecasts/date filters are declined before any model call. Boolean outcomes are represented as true-outcome percentages; differences use percentage points. An unmatched outcome asks the user to choose a measure.
-
-For teacher/subject comparisons, check shared control levels. If each compared teacher is the sole contributor to a different subject mean, the pooled benchmark reproduces the gap by construction. A zero arithmetic residual is not a complete explanation. Numeric facts, overlap warnings and independent Python checks therefore matter even when the critic says accept.
-
-Factor screening includes numeric and categorical candidates. Ordered outcome bands are flagged as possible label leakage; that heuristic is not proof that a field was derived from the outcome. Pairwise correlations and categorical mean gaps cannot be ranked as a single adjusted predictor-importance measure.
-
-The [release audit](eval/results/release-audit/results.md) shows actual questions, fixes, reference calculations and live usage. In an interview, explain these boundaries directly. The Docker dependency lock makes the verified Linux build reproducible; your laptop is not part of the hosted request path.
+Be ready to explain why you chose this scope. Reliability, traceability and defensible computations matter more than claiming unrestricted autonomy. The tests support specific behavior; they do not prove arbitrary-language accuracy or guaranteed cloud uptime. To extend it, add one typed operation, its renderer and independent reference tests before making broader claims.

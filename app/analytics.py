@@ -78,7 +78,9 @@ def resolve_columns(profile, question, selections=None):
     statistic = requested_statistic(question, metric, bool(metric and by_name[metric]["duckdb_type"] == "BOOLEAN"))
     ambiguous=bool(not selections.get("metric") and len(candidates)>1 and metric and score(by_name[metric])==0
                    and not re.search(r"\b(summari[sz]e|overview|describe|available measure)\b",question,re.I))
-    return {"metric": metric, "group": group, "control": control, "statistic":statistic,"needs_metric_selection":ambiguous}
+    requested=association_candidates(profile,metric,question) if metric and asks_for_factors(question) else []
+    default=association_candidates(profile,metric) if metric else []
+    return {"metric": metric, "group": group, "control": control, "statistic":statistic,"needs_metric_selection":ambiguous,"requested_factors":requested if requested!=default else []}
 
 
 def local_followup(profile, question, scope):
@@ -93,21 +95,30 @@ def local_followup(profile, question, scope):
     if control and scope["metric"] and scope["group"]:
         return AnalysisChoice(action="mix", column=control, reason="Check whether the composition of this column tracks the group difference.")
     if asks_for_factors(question) and scope["metric"]:
-        candidates = association_candidates(profile, scope["metric"])
+        candidates = association_candidates(profile, scope["metric"], question)
         if candidates:
             return AnalysisChoice(action="associations", columns=candidates[:5], reason="Compare candidate factors against the outcome; group averages alone do not answer this question.")
     return AnalysisChoice()
 
 
 def asks_for_factors(question):
-    return bool(re.search(r"\b(why|associat\w*|factor\w*|explain\w*|relat\w*|driver\w*|influenc\w*|affect\w*)\b", question.lower()))
+    return bool(re.search(r"\b(why|associat\w*|correlat\w*|factor\w*|explain\w*|relat\w*|driver\w*|influenc\w*|affect\w*)\b", question.lower()))
 
 
-def association_candidates(profile, metric):
+def association_candidates(profile, metric, question=None):
     candidates = [c for c in profile["columns"] if c["name"] != metric and c["role"] not in {"identifier", "datetime"}
                   and c["unique_count"] > 1 and not re.search(r"(^id$|_id$|^id_)", c["name"], re.I)]
     numeric = [c["name"] for c in candidates if is_numeric(c)]
     categorical=[c["name"] for c in candidates if not is_numeric(c) and c["unique_count"]<=12]
+    if question:
+        words=set(re.findall(r"[a-z]+",question.lower()))
+        matched=[]
+        for c in candidates:
+            tokens=set(re.findall(r"[a-z]+",c["name"].lower()))-{"is","per","the","of"}
+            if tokens and len(tokens & words)/len(tokens)>=.5:
+                matched.append(c["name"])
+        if matched:
+            return matched
     return numeric[:3]+categorical[:2]
 
 
@@ -187,6 +198,7 @@ def _analyse(p: AnalysisParams, context: ToolContext):
         rows = [dict(zip(["overall", "segment", "rows", "valid", "mean", "median", "total", "minimum", "maximum", "missing_count", "missing_percent", "nonfinite_count"], r)) for r in raw]
         for row in rows:
             row["count"] = row["rows"]
+            row["share_of_total_percent"] = 100*row["total"]/rows[0]["total"] if row["total"] is not None and rows[0]["total"] and rows[0]["total"]>0 and all((r["total"] or 0)>=0 for r in rows) else None
             if binary:
                 row["true_count"] = round(row["total"]/100) if row["total"] is not None else 0
         truncated = len(rows) > 13
@@ -247,8 +259,8 @@ def computed_claims(observations):
     """Every numeric sentence is formatted directly from the cited tool result."""
     from app.llm_schemas import EvidenceItem
     claims = []
-    def add(text, obs, kind="observation", factor=None):
-        claims.append(EvidenceItem(id=f"c{len(claims)+1}", claim=text, evidence_ids=[obs.step_id], kind=kind, factor=factor))
+    def add(text, obs, kind="observation", factor=None, category=""):
+        claims.append(EvidenceItem(id=f"c{len(claims)+1}", claim=text, evidence_ids=[obs.step_id], kind=kind, factor=factor,category=category))
     def fmt(x):
         if round(x,3)==0:
             return "0"
@@ -265,15 +277,18 @@ def computed_claims(observations):
             stat=d.get("statistic","mean")
             label={"mean":"Mean","median":"Median","total":"Total","count":"Record count","true_count":"True-outcome count","maximum":"Maximum","minimum":"Minimum","missing_count":"Missing-value count","missing_percent":"Missing-value percentage"}[stat]
             if overall["valid"] or stat in {"count","true_count","missing_count","missing_percent"}:
-                suffix="%" if stat=="missing_percent" or (d.get("binary_outcome") and stat=="mean") else ""
+                suffix="%" if stat=="missing_percent" or (d.get("binary_outcome") and stat in {"mean","median","maximum","minimum"}) else ""
                 label="Percentage of true outcomes" if d.get("binary_outcome") and stat=="mean" else label
-                add(f"{label} for {d['metric']}: {fmt(overall[stat])}{suffix}. There are {overall['valid']:,} finite values, {overall.get('missing_count',0):,} missing values and {overall.get('nonfinite_count',0):,} non-finite values out of {overall['rows']:,} records.", o)
+                add(f"{label} for {d['metric']}: {fmt(overall[stat])}{suffix}. There are {overall['valid']:,} finite values, {overall.get('missing_count',0):,} missing values and {overall.get('nonfinite_count',0):,} non-finite values out of {overall['rows']:,} records.", o,category="overall")
                 groups = [r for r in d["rows"][1:] if r.get(stat) is not None]
                 if groups:
                     hi, lo = max(groups, key=lambda r:r[stat]), min(groups, key=lambda r:r[stat])
                     scope = "Among the displayed groups" if o.truncated else "Across groups"
                     label = lambda r: "(missing)" if r["segment"] is None else repr(r["segment"])
-                    add(f"{scope}, {stat.replace('_',' ')} for {d['metric']} ranges from {fmt(lo[stat])}{suffix} in {label(lo)} (records={lo['rows']}, finite n={lo['valid']}) to {fmt(hi[stat])}{suffix} in {label(hi)} (records={hi['rows']}, finite n={hi['valid']}).", o, "association", d["group"])
+                    add(f"{scope}, {stat.replace('_',' ')} for {d['metric']} ranges from {fmt(lo[stat])}{suffix} in {label(lo)} (records={lo['rows']}, finite n={lo['valid']}) to {fmt(hi[stat])}{suffix} in {label(hi)} (records={hi['rows']}, finite n={hi['valid']}).", o, "observation", d["group"],"groups")
+                    values="; ".join(f"{label(r)}: {fmt(r[stat])}{suffix}" for r in sorted(groups,key=lambda r:r[stat],reverse=True))
+                    shares=f" The highest group's share of the overall total is {fmt(hi['share_of_total_percent'])}%." if stat=="total" and hi.get("share_of_total_percent") is not None else ""
+                    add(f"{stat.replace('_',' ').capitalize()} by {d['group']}: {values}.{shares}",o,factor=d["group"],category="breakdown")
             else:
                 add(f"{d['metric']} has no finite numeric values across {overall['rows']:,} rows; no mean can be computed.", o)
         elif d["operation"] == "mix" and d["contrast"]:
@@ -288,20 +303,21 @@ def computed_claims(observations):
                 add(f"Pearson correlation between {d['metric']} and {d['column']}: {fmt(row['pearson_r'])} across {row['pairs']:,} finite pairs. Correlation does not establish causation.", o, "association", d["column"])
         elif d["operation"] == "associations":
             rows = sorted([r for r in d["rows"] if not r.get("possible_outcome_label")], key=lambda r:abs(r["correlation"] or 0), reverse=True)
-            for row in rows[:3]:
+            for row in rows[:5]:
                 if not row["pairs"] or row["pairs"] < 8 or row["lower_mean"] is None or row["upper_mean"] is None:
                     continue
                 if row["factor_type"] == "numeric":
                     if row["correlation"] is None or row["lower_cutoff"] == row["upper_cutoff"]:
                         continue
+                    units=" percentage points" if d.get("binary_outcome") else ""
                     add(f"For {row['factor']}, Pearson correlation with {measure} is {fmt(row['correlation'])} across {row['pairs']} records. "
                         f"The highest quarter (at least {fmt(row['upper_cutoff'])}, n={row['upper_n']}) averages {fmt(row['upper_mean'])} {measure}, "
                         f"versus {fmt(row['lower_mean'])} in the lowest quarter (at most {fmt(row['lower_cutoff'])}, n={row['lower_n']}); "
-                        f"the upper-minus-lower difference is {fmt(row['gap'])}. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.", o, "association", row["factor"])
+                        f"the upper-minus-lower difference is {fmt(row['gap'])}{units}. Quartile-cutoff groups include ties. This is an unadjusted association, not causation.", o, "association", row["factor"])
                 else:
-                    add(f"By {row['factor']}, average {d['metric']} is {fmt(row['upper_mean'])} for {row['upper_group']!r} (n={row['upper_n']}) "
-                        f"and {fmt(row['lower_mean'])} for {row['lower_group']!r} (n={row['lower_n']}), a difference of {fmt(row['gap'])}. "
+                    suffix="%" if d.get("binary_outcome") else ""
+                    units=" percentage points" if d.get("binary_outcome") else ""
+                    add(f"By {row['factor']}, average {d['metric']} is {fmt(row['upper_mean'])}{suffix} for {row['upper_group']!r} (n={row['upper_n']}) "
+                        f"and {fmt(row['lower_mean'])}{suffix} for {row['lower_group']!r} (n={row['lower_n']}), a difference of {fmt(row['gap'])}{units}. "
                         "These unadjusted groups each have at least five records; this does not establish causation.", o, "association", row["factor"])
-            if d.get("warnings"):
-                add(" ".join(d["warnings"]),o)
     return claims
