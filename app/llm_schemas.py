@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-WORKFLOW_VERSION = "explained-answers-v5.2"
+WORKFLOW_VERSION = "groq-gemini-v6.0"
 
 # --------------------------------------------------------------------------
 # Step 1: map the user's question onto the dataset's actual columns
@@ -143,6 +143,7 @@ class FinalReport(BaseModel):
     analysis_notes: list[str] = Field(default_factory=list)
     analysis_scope: dict = Field(default_factory=dict)
     ai_status: str = "local_only"
+    ai_usage: dict[str,str] = Field(default_factory=dict)
     ai_note: str = ""
     measurements: list[dict] = Field(default_factory=list)
     reviewed_evidence: list[EvidenceItem] = Field(default_factory=list)

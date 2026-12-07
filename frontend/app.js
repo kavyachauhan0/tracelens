@@ -37,7 +37,7 @@ async function connect() {
     if (!config.password_required) { password = ""; $("access-password").value = ""; }
     $("connection-status").innerHTML = `<i class="dot"></i>${esc(config.provider === "mock" ? "Local analysis" : config.provider + " configured")}`;
     $("stat-steps").textContent = "0";
-    $("mode-note").textContent = config.provider === "mock" ? "Local mode computes real results without API calls. Configure a provider to enable the AI investigator and critic." : `Data profiles and bounded analysis results are sent to ${config.provider}${config.critic_enabled ? " and the critic" : ""}. Use non-sensitive demo data.`;
+    $("mode-note").textContent = config.provider === "mock" ? "Local mode computes real results without API calls. Configure a provider to enable the AI investigator and critic." : `Data profiles and bounded results may be sent to ${config.provider}${config.fallback_provider ? " or fallback " + config.fallback_provider : ""}. Use non-sensitive demo data.`;
     $("use-ai").checked = config.provider !== "mock";
     await loadHistory();
     if (config.password_required && !password) notice("This workspace needs a demo password. Enter it in Settings.");
@@ -195,6 +195,7 @@ function handleEvent(event) {
     case "MAPPED_QUESTION": addActivity("QUESTION MAPPED", `${event.objective.objective} Metric: ${event.objective.target_metric_column || "not selected"}.`); break;
     case "GENERATING_HYPOTHESES": case "HYPOTHESIS_UPDATE": renderHypotheses(event.hypotheses); break;
     case "PROGRESS": progress(event.message || event.stage,event.percent || 40); break;
+    case "PROVIDER_FALLBACK": addActivity("API FALLBACK",`${event.from_provider} unavailable; trying ${event.to_provider}.`); break;
     case "AI_UNAVAILABLE": addActivity("LOCAL RESULTS RETAINED",event.message); break;
     case "CACHE_HIT": addActivity("CACHED RESULT",event.message); break;
     case "ANALYSIS_CHOICE": $("hypotheses").innerHTML = `<p><strong>${esc(event.choice.action)}</strong> | ${esc(event.choice.column || "baseline sufficient")}</p><p class="muted">${esc(event.choice.reason)}</p>`; addActivity(event.ai_selected ? "AI FOLLOW-UP" : "LOCAL FOLLOW-UP",event.choice.reason); break;
@@ -268,11 +269,14 @@ function renderReport(value, metrics = {}) {
   const direct = (value.answer_sentences || []).filter(s=>s.role !== "explanation");
   const explanation = (value.answer_sentences || []).filter(s=>s.role === "explanation");
   const answer = direct.length ? direct.map(paragraph).join("") : `<p>${esc(value.answer)}</p>`;
+  const usedProviders = Object.entries(value.ai_usage || {}).map(([role,provider])=>`${role}: ${provider}`).join("; ");
+  const aiStatus = usedProviders ? `${value.cached ? "Cached AI result" : "AI completed"} (${usedProviders})` : value.ai_status === "not_requested" ? "AI was not requested for this question." : "Local calculations; no successful AI stage recorded.";
   const findings = claims.map((c,i)=>`<article class="finding"><div class="finding-top"><span class="finding-number">${i+1}</span>${"Calculated from data"}${c.factor ? " | "+esc(c.factor.replaceAll("_"," ")) : ""}</div><p>${esc(c.claim)}</p>${citationButtons(c.evidence_ids)}</article>`).join("");
   const measurements = (value.measurements || []).map(m=>`<p class="report-section-title">${esc(m.operation)} | ${esc(m.step_id)}</p>${m.operation === "overview" && m.group ? groupChart(m.rows.filter(r=>!r.overall && r[m.statistic || "mean"] !== null).map(r=>({group:r.segment ?? "(missing)",mean:r[m.statistic || "mean"]}))) : ""}${table(m.rows)}${m.excluded_rows ? `<p class="muted">${number(m.excluded_rows)} rows excluded from this comparison.</p>` : ""}`).join("");
   $("report-content").innerHTML = `
     <div class="report-heading"><h2>Your answer</h2><span class="tag">${esc(value.cached ? "cached | " : "")}${esc(value.answer_source === "computed" ? "Calculated answer" : value.ai_status || "Previous report").replaceAll("_"," ")}</span></div>
     <p class="answer-question">${esc(value.question)}</p>
+    <p class="ai-status-note muted" style="font-size:11px">${esc(aiStatus)}</p>
     <div class="answer natural-answer">${answer}</div>
     ${explanation.length ? `<div class="answer-explanation"><p class="report-section-title">How to understand this result</p>${explanation.map(paragraph).join("")}</div>` : ""}
     ${claims.length || value.answer_details?.length ? `<details class="measurement-details" id="answer-evidence"><summary>See supporting findings and exact numbers</summary>

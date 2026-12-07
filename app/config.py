@@ -1,7 +1,7 @@
 """
 All tunable values in one place, loaded from environment variables / .env
 via pydantic-settings. Every default here is sane, so the app runs with no
-.env at all (LLM_PROVIDER defaults to the network-free mock).
+.env at all (missing credentials retain local analysis; mock explicitly disables AI).
 """
 
 from functools import lru_cache
@@ -16,10 +16,13 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
     # --- LLM provider ---
-    llm_provider: Literal["gemini", "groq", "mock"] = "mock"
+    llm_provider: Literal["gemini", "groq", "mock"] = "groq"
     gemini_api_key: str | None = None
     groq_api_key: str | None = None
-    groq_fallback_enabled: bool = True
+    groq_fallback_enabled: bool = False
+    gemini_fallback_enabled: bool = True
+    gemini_max_output_tokens: int = Field(default=2048, ge=256, le=4096)
+    gemini_request_timeout_seconds: float = Field(default=25, gt=0, le=60)
     # Free-tier model names change every few months on both providers. If you
     # get a "model not found" error, check https://ai.google.dev/gemini-api/docs/pricing
     # and https://console.groq.com/docs/models and update these.

@@ -1,4 +1,4 @@
-# Current architecture: explained-answers-v5.2
+# Current architecture: groq-gemini-v6.0
 
 The active path is bounded: profile -> baseline -> optional one follow-up -> arithmetic checks -> calculated answer -> optional advisory review. Models do not generate executable code or published numerical prose.
 
@@ -9,7 +9,7 @@ The active path is bounded: profile -> baseline -> optional one follow-up -> ari
 5. The critic receives computed findings, answer sentences and their evidence, without the investigator conversation. Verdicts and reasons are advisory and visible in Activity. They cannot suppress facts or rewrite answers. Optional review failure changes the status note, not the calculated answer.
 6. Stream SSE events, persist SQLite history and a version-2 trace containing the workflow version, and cache completed reviews. Old workflow reports are visibly archived in the UI. Cache keys include data fingerprints, selections, question, workflow and model configuration; entries expire after 24 hours and are capped at 50.
 
-Simple summaries use one critic call; explanatory questions normally use investigator plus critic calls. The shared hard ceiling is three attempts including schema repair. Requests have at most 12 seconds each by default. Rate-limit retry loops/provider switching are disabled on this path, and a process-local cooldown prevents repeated failures. AI-off mode makes zero calls and computes real results.
+Simple summaries use one critic call; explanatory questions normally use investigator plus critic calls. The shared hard ceiling is three attempts including schema repair. Groq requests have a 12-second deadline; Gemini requests have a separate 25-second deadline. Rate-limit retry loops are disabled on this path. Groq is primary; Gemini is the configured fallback. A per-provider cooldown prevents repeated failures and allows the second role to use the healthy fallback within the same three-attempt budget. AI-off mode makes zero calls and computes real results.
 
 Composition uses pooled control-level means weighted by each group's observed control distribution. It reports the observed gap, benchmark gap, arithmetic residual, missing/excluded rows and overlap. No common control levels prevents separation of group/control effects. Sole-contributor cells may reproduce the gap by construction. A zero residual is not a causal explanation. Boolean rates use percent and gaps use percentage points.
 
@@ -20,3 +20,5 @@ The frontend and API share one service, with optional CORS for a separate Vercel
 Restricted Python, generic read-only SQL, statistics and plotting tools remain tested developer capabilities. The active public workflow uses fixed operations on the primary CSV and does not join secondary uploads automatically. Previous evaluation directories describe earlier versions; current checked evidence is in `eval/results/current-summary.json` and `eval/results/explained-answer-review/`. Fresh generated evaluations go under ignored `data/evaluations/`.
 
 Answer depth follows the question: short lookups receive the result; why/how/interpretation questions receive cited explanation sentences tagged with `role: explanation`. The UI shows these under How to understand this result, outside collapsed details. Composition explains the calculation and overlap limits; factor comparisons explain grouping and separate-factor limitations. These paragraphs come from validated results without another model call.
+
+Provider metrics distinguish attempted requests from schema-validated responses. Reports store ai_usage for completed investigator/critic roles and display it visibly. If neither provider can complete the stage, the report identifies local calculations instead of implying AI success.

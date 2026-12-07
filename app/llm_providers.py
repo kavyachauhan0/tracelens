@@ -6,10 +6,10 @@ Pydantic model (that's app/llm_client.py's job, shared across every
 provider so validation + repair-retry logic isn't duplicated three times)
 and it does NOT know anything about datasets, tools, or the agent loop.
 
-Three implementations: MockLLMProvider (default — zero dependencies,
+Three implementations: MockLLMProvider (explicit offline mode — zero dependencies,
 network-free, derives every response from the real DatasetProfile embedded
 in the prompt so it's a meaningful generality check, not a rubber stamp),
-GeminiProvider (primary real backend), GroqProvider (fallback).
+GroqProvider (primary real backend), GeminiProvider (fallback).
 """
 
 import asyncio
@@ -115,7 +115,7 @@ def _gemini_compatible_schema(value):
 
 
 # ============================================================================
-# Mock provider — default, zero dependencies, network-free
+# Mock provider — explicit offline mode, zero dependencies, network-free
 # ============================================================================
 
 
@@ -164,9 +164,8 @@ def _default_for_json_type(json_type: str | None):
 
 
 class MockLLMProvider(LLMProvider):
-    """Deterministic stand-in for a real LLM — see module docstring. Used
-    as the default provider so the whole app, its tests, and the
-    evaluation harness never need an API key or network call."""
+    """Deterministic stand-in for a real LLM — see module docstring. Selected explicitly for tests,
+    evaluations and offline mode; no API key or network call is needed."""
 
     name = "mock"
 
@@ -311,17 +310,23 @@ class MockLLMProvider(LLMProvider):
 class GeminiProvider(LLMProvider):
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str):
+    def __init__(self, api_key: str, model: str, max_output_tokens: int = 2048, timeout_seconds: float = 25):
         if not api_key:
             raise LLMProviderError("GEMINI_API_KEY is not set.")
         try:
             from google import genai
         except ImportError as exc:
             raise LLMProviderError("The 'google-genai' package isn't installed. Run: pip install google-genai") from exc
-        self._client = genai.Client(api_key=api_key, http_options={"timeout": 35000})
+        self._client = genai.Client(api_key=api_key, http_options={"timeout": round(timeout_seconds*1000),"retry_options":{"attempts":1}})
         self._model = model
+        self._max_output_tokens = max_output_tokens
 
     async def complete_json(self, *, system_prompt: str, user_prompt: str, json_schema: dict, schema_name: str) -> str:
+        self.last_usage = None
+        config = {"response_mime_type":"application/json","response_json_schema":_gemini_compatible_schema(json_schema),
+                  "max_output_tokens":getattr(self,"_max_output_tokens",2048)}
+        if self._model.startswith("gemini-3"):
+            config["thinking_config"] = {"thinking_level":"low"}
         try:
             # google-genai's client is synchronous; run off-thread so this
             # provider is awaitable like the others.
@@ -329,10 +334,7 @@ class GeminiProvider(LLMProvider):
                 self._client.models.generate_content,
                 model=self._model,
                 contents=f"{system_prompt}\n\n{user_prompt}",
-                config={
-                    "response_mime_type": "application/json",
-                    "response_json_schema": _gemini_compatible_schema(json_schema),
-                },
+                config=config,
             )
         except Exception as exc:
             # Deliberately broad — without a live account to verify
@@ -342,11 +344,15 @@ class GeminiProvider(LLMProvider):
 
         if not response.text:
             raise LLMProviderError("Gemini returned an empty response (commonly means content-filtered).")
+        usage = getattr(response,"usage_metadata",None)
+        if usage:
+            self.last_usage = {"input_tokens":getattr(usage,"prompt_token_count",0) or 0,
+                               "output_tokens":(getattr(usage,"candidates_token_count",0) or 0)+(getattr(usage,"thoughts_token_count",0) or 0)}
         return response.text
 
 
 # ============================================================================
-# Groq — fallback provider, used when Gemini's retries are exhausted
+# Groq — primary provider, with Gemini fallback in the client
 #
 # OpenAI-compatible API; the official `groq` package mirrors `openai`'s
 # client design. Uses "strict": false (best-effort) structured output
@@ -368,7 +374,7 @@ class GroqProvider(LLMProvider):
             from groq import Groq
         except ImportError as exc:
             raise LLMProviderError("The 'groq' package isn't installed. Run: pip install groq") from exc
-        self._client = Groq(api_key=api_key, timeout=35, max_retries=0)
+        self._client = Groq(api_key=api_key, timeout=12, max_retries=0)
         self._model = model
         self._max_completion_tokens = max_completion_tokens
         self._reasoning_effort = reasoning_effort

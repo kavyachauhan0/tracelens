@@ -71,6 +71,7 @@ async def access_control(request: Request, call_next):
 def public_config():
     return {"workflow_version": WORKFLOW_VERSION, "provider": settings.llm_provider, "critic_enabled": settings.critic_enabled,
             "critic_provider": settings.critic_provider or settings.llm_provider,
+            "fallback_provider": "gemini" if settings.llm_provider=="groq" and settings.gemini_fallback_enabled else None,
             "max_steps": 3, "max_upload_bytes": settings.max_upload_bytes,
             "max_files": settings.max_datasets_per_upload, "password_required": bool(settings.app_access_token)}
 

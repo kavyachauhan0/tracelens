@@ -16,7 +16,9 @@ def run_worker(payload, settings, output_limit=None):
     output_limit = output_limit or settings.max_tool_output_bytes
     # Provider secrets and the parent's environment are not inherited.
     env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR", "PATH") if k in os.environ}
-    env.update({"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MPLBACKEND": "Agg"})
+    # Limit glibc arenas: idle arenas otherwise consume the Linux worker's
+    # address-space allowance before even a small DuckDB query can allocate.
+    env.update({"MALLOC_ARENA_MAX": "2", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MPLBACKEND": "Agg"})
     with tempfile.TemporaryDirectory(dir=settings.sandbox_dir.resolve()) as task_dir:
         env.update({"TEMP": task_dir, "TMP": task_dir, "HOME": task_dir})
         try:

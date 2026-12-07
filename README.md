@@ -45,16 +45,19 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Open **http://localhost:8000**. On an existing checkout, keep your `.env` instead of copying over it. The default `LLM_PROVIDER=mock` uses real local calculations with zero model calls. To enable both AI roles, set these values in the server's `.env` and restart:
+Open **http://localhost:8000**. On an existing checkout, keep your `.env` instead of copying over it. `LLM_PROVIDER=mock` explicitly disables model calls. The configured AI architecture uses Groq first, then Gemini when Groq is unavailable; without valid credentials, calculations still work locally. To enable both AI roles, set these values in the server's `.env` and restart:
 
 ```dotenv
 LLM_PROVIDER=groq
 GROQ_API_KEY=your_key_here
 GROQ_MODEL=openai/gpt-oss-20b
+GEMINI_FALLBACK_ENABLED=true
+GEMINI_API_KEY=your_gemini_key_here
+GEMINI_MODEL=gemini-3-flash-preview
 CRITIC_ENABLED=true
 ```
 
-Blank critic provider/model settings reuse the investigator's provider/model through a separate prompt. API limits still apply. Never put the key in frontend files or commit `.env`.
+Blank critic provider/model settings use the same Groq-first, Gemini-fallback routing through a separate prompt. A failed provider is put on cooldown so the critic can use Gemini without retrying Groq. All requests, including failover and repair, share the three-attempt maximum. The report shows which provider actually completed each AI role. API limits still apply. Never put the key in frontend files or commit `.env`.
 
 ## Try it
 
@@ -74,7 +77,7 @@ The sample total is **334,011.09**. North contributes **106,188.36**, about **31
 
 Tests cover analytical results, input validation, wrong critic verdicts, API failures, cache behavior, streaming/history and isolated tool execution. The question evaluation checks results against independent Python CSV/statistics calculations and verifies evidence references. Generated results go to ignored `data/evaluations/`.
 
-The full regression suite passed 193 tests after the release cleanup. See the [checked sample results](eval/results/current-summary.json). These checks cover the supported workflow; they are not a universal accuracy benchmark.
+The regression suite includes provider failover, shared request budgets and separate provider deadlines. See the [checked sample results](eval/results/current-summary.json). These checks cover the supported workflow; they are not a universal accuracy benchmark.
 
 ## Stack and structure
 
@@ -91,8 +94,10 @@ The full regression suite passed 193 tests after the release cleanup. See the [c
 
 ## Deploy and boundaries
 
-The API serves the frontend, so one Render Docker web service is enough. The image uses `requirements-linux.lock`; your laptop and local Docker can be off after deployment. Connect this repository to Render as a Blueprint using the root `render.yaml`. The service starts with `LLM_PROVIDER=mock`; add `GROQ_API_KEY`, `GROQ_MODEL` and `LLM_PROVIDER=groq` privately in the hosting environment to enable AI assistance. Keep the UI Backend URL empty when it runs with this API.
+The API serves the frontend, so one Render Docker web service is enough. The image uses `requirements-linux.lock`; your laptop and local Docker can be off after deployment. Connect this repository to Render as a Blueprint using the root `render.yaml`. The service starts with Groq primary and Gemini fallback configured; add `GROQ_API_KEY` and `GEMINI_API_KEY` privately in Render's environment settings to enable AI assistance. Keep the UI Backend URL empty when it runs with this API.
 
 This is a shared portfolio demo with one investigation at a time. Use synthetic data. It analyses the primary CSV and does not perform automatic joins, question-driven row/date filtering, forecasting or causal inference. Column matching is a heuristic; explicit column selections are available. AI-assisted runs send metadata and bounded aggregates to the provider. Free hosting can sleep and lose temporary uploads/history/cache; provider quotas and account billing rules still apply.
 
 [Architecture](docs/architecture.md) | [MIT license](LICENSE)
+
+Gemini 3 Flash Preview has a free-tier text offering, subject to account eligibility and quotas; it also has paid-tier pricing. See [Google's pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3-flash-preview). The application does not enable billing or change account plans.

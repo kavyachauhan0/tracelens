@@ -6,7 +6,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: LLM_PROVIDER
-        value: mock
+        value: groq
       - key: CRITIC_ENABLED
         value: "true"
       - key: APP_ACCESS_TOKEN
@@ -19,3 +19,11 @@ services:
         value: "3"
       - key: GROQ_MAX_COMPLETION_TOKENS
         value: "1024"
+      - key: GEMINI_FALLBACK_ENABLED
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-3-flash-preview
+      - key: GROQ_FALLBACK_ENABLED
+        value: "false"
+      - key: GEMINI_REQUEST_TIMEOUT_SECONDS
+        value: "25"
